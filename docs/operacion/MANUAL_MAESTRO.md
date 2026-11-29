@@ -409,3 +409,68 @@ Se confirma el formato horizontal 16:9, imagen documental sin textos editoriales
 - **Protección:** el manual es un documento central y protegido. No se puede borrar, mover, renombrar, sustituir ni vaciar sin autorización explícita de Will Molina.
 
 **Fin del Manual Maestro de Operación — ENIGMA CIENCIA.**
+
+
+## 17. Instrucción operativa «PUBLICA» — autorización editorial integral por artículo
+
+### 17.1 Condición de entrada
+
+Cuando Will entregue un tema acompañado de la instrucción explícita **PUBLICA**, se entenderá que:
+
+- El tema ya pasó por una auditoría científica/editorial previa.
+- Las fuentes principales ya fueron localizadas y verificadas por Will o por el agente que preparó el expediente.
+- El material entregado constituye la base documental de la redacción.
+- Will autoriza al agente que recibe la instrucción a completar la publicación editorial de ese artículo, sin solicitar confirmaciones intermedias para cada paso ordinario.
+
+El agente no debe reiniciar desde cero la búsqueda de noticias ni repetir una auditoría completa si el expediente está completo y no presenta contradicciones. Debe leer y utilizar las fuentes y conclusiones aportadas.
+
+### 17.2 Comprobación editorial proporcional
+
+La autorización no elimina el control de calidad. El agente debe realizar una comprobación final enfocada en:
+1. Que el texto no exceda lo que sostienen las fuentes entregadas.
+2. Que cifras, fechas, nombres, unidades y estado de evidencia se hayan trasladado correctamente.
+3. Que no se hayan convertido hipótesis, proyecciones o resultados preliminares en hechos demostrados.
+4. Que el artículo cumpla la extensión y estructura del Manual.
+5. Que las fuentes principales estén enlazadas correctamente y correspondan a las afirmaciones.
+6. Que no exista un duplicado sustancial en el sitio.
+7. Que la miniatura represente fielmente el tema y cumpla las reglas institucionales.
+
+Solo se ampliará la investigación cuando falte una fuente esencial, haya una contradicción material, una afirmación importante no esté respaldada o el estado del tema pueda haber cambiado de forma relevante. Si el problema no puede resolverse con las fuentes entregadas, se detendrá únicamente ese punto y se informará con precisión; no se inventarán datos ni se bloqueará el resto del trabajo por dudas menores que puedan expresarse como límites.
+
+### 17.3 Alcance de la autorización
+
+La instrucción **PUBLICA**, vinculada a un tema concreto, constituye autorización expresa de Will para completar el flujo editorial de ese artículo, incluyendo:
+- Redacción y edición final.
+- Preparación de miniatura y recursos editoriales.
+- Cambios limitados a la entrada correspondiente de `data/articulos.json`, su miniatura en `img/` y los archivos editoriales generados por el proceso normal del sitio.
+- Commit y push de los cambios editoriales.
+- Creación y revisión del Pull Request.
+- Merge a `main` y despliegue de producción del artículo, una vez superados los controles del proceso.
+
+Esta autorización no permite modificar código, plantillas, diseño, configuración, infraestructura, dependencias, el Manual Maestro ni artículos ajenos. Cualquier cambio técnico requiere autorización técnica específica. La modificación del propio Manual requiere autorización expresa independiente.
+
+### 17.4 Flujo sin confirmaciones innecesarias
+
+Al recibir **PUBLICA**, el agente debe:
+1. Leer el Manual Maestro y consultar el estado remoto actual de `main`.
+2. Revisar el expediente y los enlaces aportados, sin rehacer la investigación completa si están verificados.
+3. Comprobar duplicados y metadatos.
+4. Redactar el artículo con las reglas de extensión y estructura vigentes.
+5. preparar la miniatura institucional y verificar logo, pie, formato, ruta y correspondencia visual.
+6. Actualizar solo los archivos editoriales del artículo autorizado.
+7. Revisar el diff completo, generar el preview y comprobar portada y página individual.
+8. Fusionar y desplegar el cambio editorial autorizado si todas las verificaciones son satisfactorias.
+9. Verificar la URL pública y comunicar el resultado con enlaces y estado real.
+
+No solicitar aprobaciones repetidas para título, cuerpo, miniatura o pasos rutinarios cuando Will ya haya usado **PUBLICA**. Preguntar solo si falta un dato indispensable, existe una contradicción material, se requiere una decisión editorial no definida o una operación técnica queda fuera del alcance autorizado.
+
+### 17.5 Imposibilidad técnica o fallo de verificación
+
+La autorización **PUBLICA** no obliga a fingir que una operación se completó. Si las herramientas disponibles no permiten subir un archivo binario, generar el sitio, acceder al preview o verificar el despliegue:
+- No declarar el artículo publicado.
+- No sustituir silenciosamente la miniatura por otra.
+- No modificar código para sortear el problema.
+- Informar el bloqueo concreto y el único paso necesario para resolverlo.
+- Continuar automáticamente cuando el bloqueo quede resuelto, sin volver a pedir autorizaciones ya concedidas.
+
+El estado final debe distinguir entre PR abierto, merge realizado, despliegue exitoso y verificación efectiva en producción.
