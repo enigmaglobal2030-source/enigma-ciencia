@@ -1,21 +1,5 @@
 [
   {
-    "id": 354,
-    "slug": "brasier-huella-dactilar-prototipo-broma-japon",
-    "title": "EL BRASIER CON HUELLA DACTILAR QUE SE VOLVIÓ VIRAL: EL PROTOTIPO JAPONÉS QUE NACIÓ COMO BROMA",
-    "category": "Tecnología",
-    "date": "2026-11-29",
-    "summary": "Un creador japonés construyó un brasier con un broche biométrico funcional. El prototipo se difundió como una broma y nunca se convirtió en un producto comercial.",
-    "content": "<p>En julio de 2024, el creador japonés que publica como ZAWAWORKS compartió en X un video de un brasier cuyo broche se libera mediante reconocimiento de huella dactilar. La ocurrencia se viralizó como «brasier antiinfidelidad», pero su origen fue humorístico, no una propuesta comercial.</p>\n<h3>¿Cómo funciona?</h3>\n<p>El cierre incorpora un lector biométrico. En una entrevista con Snopes, el creador confirmó que construyó un prototipo funcional con un módulo M5Stack Hat Finger y un pequeño ordenador. El sensor reconoce una huella registrada y activa el mecanismo de apertura. No se han publicado especificaciones completas ni pruebas independientes de su funcionamiento.</p>\n<h3>¿QUÉ SE HA LOGRADO?</h3>\n<p>Se demostró que un lector de huellas y un cierre electrónico pueden integrarse en una prenda. El autor confirmó que el prototipo funcionaba, pero fue una pieza experimental creada para una publicación humorística. No hay evidencia de fabricación en serie ni comercialización.</p>\n<h3>RIGOR CIENTÍFICO:</h3>\n<p>El video original apareció el 19 de julio de 2024: no es un invento reciente. La confirmación de su funcionamiento procede del creador, entrevistado por Snopes; no equivale a una auditoría independiente. No hay datos públicos para afirmar que el sistema resista la apertura forzada o la suplantación de huellas. Tampoco está verificado cuántas huellas puede almacenar.</p>\n<p>Es una curiosidad de electrónica aplicada a la ropa, no una tecnología de seguridad validada. Su viralidad convirtió una broma de ingeniería en una historia sobre biometría, privacidad y confianza.</p>",
-    "sources": "ZAWAWORKS, publicación original en X, 19 de julio de 2024: https://x.com/zawa_works/status/1814268957807051071. Snopes, «Did a Japanese Inventor Create an Anti-Cheating Bra?», 6 de abril de 2025 (entrevista al creador y confirmación del prototipo): https://www.snopes.com/news/2025/04/06/japan-bra-anti-cheating/. Documentación oficial M5Stack Hat Finger: https://docs.m5stack.com/ja/hat/hat-finger.",
-    "image": "/img/brasier-huella-dactilar.jpg",
-    "imageCaption": "Recreación conceptual del prototipo; no es una fotografía del dispositivo original.",
-    "metaTitle": "El brasier con huella dactilar que se volvió viral | Enigma Ciencia",
-    "metaDescription": "El prototipo biométrico creado por un inventor japonés en 2024: cómo funcionaba, qué confirmó su autor y cuáles son sus límites.",
-    "publicado": true,
-    "estado": "publicado"
-  },
-  {
     "id": 353,
     "slug": "corazon-no-se-repara-contraccion-frena-division-celular",
     "title": "EL CORAZÓN NO SE REPARA PORQUE LATE: LA CONTRACCIÓN FRENA LA DIVISIÓN DE SUS CÉLULAS",
