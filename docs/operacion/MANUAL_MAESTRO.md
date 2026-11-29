@@ -43,8 +43,8 @@ Este documento es la referencia operativa del proyecto. Debe consultarse antes d
 - Evitar tecnicismos innecesarios; explicar los imprescindibles.
 - Mantener tono informativo, sobrio y comprensible.
 - Estructura editorial habitual: título en mayúsculas; contexto o entrada breve; explicación del avance; sección **¿Qué se ha logrado?**; sección **RIGOR CIENTÍFICO:** con estado, límites y preguntas abiertas; cierre y fuentes.
-- Medicina y salud: mínimo 2.000 caracteres. No hay máximo fijo si la complejidad lo exige.
-- Otros temas científicos y tecnológicos: entre 1.200 y 1.800 caracteres.
+- Medicina y salud: mínimo 2.000 palabras. No hay máximo fijo si la complejidad lo exige.
+- Otros temas científicos y tecnológicos: entre 1.200 y 1.800 palabras.
 - No completar la extensión con relleno: cada párrafo debe aportar información verificable, contexto o explicación.
 - Los titulares deben despertar expectativa sin presentar promesas como resultados demostrados. Las limitaciones de estudios en laboratorio o animales se explican en el cuerpo y en **RIGOR CIENTÍFICO:**. Cuando existan ensayos en seres humanos, indicar la fase clínica en el titular cuando sea relevante, sin confundirla con aprobación o disponibilidad.
 - No ocultar información esencial ni atribuir capacidades que no estén respaldadas por pruebas.
@@ -369,7 +369,7 @@ Cada artículo debe presentarse para revisión con:
 1. Título.
 2. Bajada, cuando corresponda al formato editorial.
 3. Texto completo.
-4. Conteo de palabras y caracteres.
+4. Conteo de palabras del cuerpo del artículo.
 5. Categoría y fecha propuesta.
 6. Fuentes primarias y enlaces directos.
 7. Estado de evidencia y limitaciones.
@@ -383,13 +383,13 @@ La entrega debe indicar expresamente que es un borrador y que no se ha publicado
 
 ### 15.1 Extensión editorial — DECISIÓN CONFIRMADA
 
-Se mantiene la regla de extensión expresada en caracteres:
-- **Medicina y salud:** mínimo 2.000 caracteres. No hay máximo fijo si la complejidad lo exige.
-- **Otros temas científicos y tecnológicos:** entre 1.200 y 1.800 caracteres.
+La regla de extensión se expresa en palabras, y se aplica igual a medicina y a tecnología:
+- **Medicina y salud:** mínimo 2.000 palabras. No hay máximo fijo si la complejidad lo exige.
+- **Otros temas científicos y tecnológicos:** entre 1.200 y 1.800 palabras.
 
 La regla de máximo 200 palabras no se aplica a los artículos del sitio web. Si se utiliza para publicaciones de redes sociales u otros formatos, debe identificarse como una regla independiente de esos formatos y no reducir la extensión de los artículos web.
 
-El agente debe comprobar y comunicar el conteo de caracteres antes de entregar cada artículo para aprobación. El conteo corresponde al cuerpo editorial del artículo y no debe inflarse contando títulos, fuentes, metadatos o etiquetas de publicación.
+El agente debe comprobar y comunicar el conteo de palabras antes de entregar cada artículo para aprobación. El conteo corresponde solo al cuerpo editorial: no incluye el título, el pie de imagen, las fuentes ni los metadatos o etiquetas de publicación.
 
 ### 15.2 Bajada y cierre — DECISIÓN PENDIENTE
 
@@ -404,7 +404,7 @@ Se confirma el formato horizontal 16:9, imagen documental sin textos editoriales
 ## 16. Registro de decisiones confirmadas por Will
 
 - **Identidad:** este manual, sus contenidos, procedimientos e identidad visual pertenecen únicamente a ENIGMA CIENCIA.
-- **Extensión:** medicina y salud, mínimo 2.000 caracteres; otros temas científicos y tecnológicos, entre 1.200 y 1.800 caracteres. No aplicar el límite de 200 palabras a los artículos del sitio.
+- **Extensión:** medicina y salud, mínimo 2.000 palabras; otros temas científicos y tecnológicos, entre 1.200 y 1.800 palabras. El conteo excluye título, pie de imagen y fuentes. No aplicar el límite de 200 palabras a los artículos del sitio.
 - **Miniaturas:** formato horizontal 16:9, imagen documental/fotorrealista, sin textos editoriales sobre la escena y con identidad institucional exclusiva de ENIGMA CIENCIA: su logo oficial, “WEB OFICIAL ENIGMA CIENCIA”, “VISÍTANOS” y `www.enigmaciencia.com`.
 - **Protección:** el manual es un documento central y protegido. No se puede borrar, mover, renombrar, sustituir ni vaciar sin autorización explícita de Will Molina.
 
