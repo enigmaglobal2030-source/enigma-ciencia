@@ -97,7 +97,7 @@
     <header class="space-y-3 mb-6">
       <span class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-sky-100 text-[#0284c7]">Tecnología</span>
       <h1 class="editorial-serif text-3xl sm:text-5xl font-bold text-slate-900 leading-tight">CISA SUMA TRES VULNERABILIDADES YA EXPLOTADAS: DOS EN GEOSERVER Y UNA EN DRUPAL</h1>
-      <p class="flex items-center gap-2 text-sm font-semibold text-green-600"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path stroke-linecap="round" d="M12 7v5l3 2"></path></svg>2 minutos de lectura</p>
+      <p class="flex items-center gap-2 text-sm font-semibold text-green-600"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path stroke-linecap="round" d="M12 7v5l3 2"></path></svg>3 minutos de lectura</p>
       <p class="text-sm text-slate-500">La agencia de ciberseguridad de EE. UU. incorporó al catálogo KEV dos fallos de GeoServer y uno de Drupal Core con evidencia de explotación activa.</p>
       <time datetime="2026-11-29" class="block text-xs font-mono text-slate-500">29 NOV 2026 · Enigma Ciencia</time>
     </header>
@@ -114,7 +114,7 @@
 <p>El aviso no incluye puntuaciones CVSS propias ni detalles técnicos de explotación, y tampoco identifica víctimas, sectores ni número de sistemas comprometidos. En esta revisión no se localizaron fichas del NVD publicadas para las dos vulnerabilidades de GeoServer, de modo que su severidad no está confirmada por una fuente independiente.</p>
 <h3>Qué hacer</h3>
 <p>La medida útil es concreta y aburrida: identificar si hay instancias de GeoServer o Drupal accesibles desde internet, aplicar las actualizaciones disponibles y revisar registros en busca de actividad anómala previa al parche. El aviso de CISA no permite saber si un sistema concreto fue atacado.</p>
-<h3>Rigor científico</h3>
+<h3>Para entender el contexto</h3><p>Un identificador CVE solo indica que una falla fue catalogada. Que aparezca en el catálogo KEV significa algo distinto: hay evidencia de que alguien la está usando contra sistemas reales. Ese catálogo se creó con la directiva operativa BOD 22-01, y su utilidad depende de que las organizaciones prioricen las entradas que tienen explotación confirmada sobre las que solo tienen una puntuación alta de gravedad.</p><p>En la práctica, la respuesta empieza por un inventario: saber qué instancias de un producto existen, cuáles están expuestas a internet y cuáles tienen cuentas o servicios que el atacante podría usar después de entrar. Un fallo de autorización en un servidor de mapas puede parecer menor, pero si ese servidor es accesible públicamente y guarda datos sensibles, la combinación cambia el riesgo. Por eso el aviso oficial es útil aunque no contenga detalles técnicos ni de víctimas.</p><h3>Rigor científico</h3>
 <p>Aviso oficial primario con identificadores CVE y fecha verificable. Limitaciones: sin CVSS propio, sin detalles de explotación y sin datos de impacto. Por criterio editorial no se reproducen vectores de ataque ni instrucciones operativas de explotación.</p>
 <p><strong>Nota editorial:</strong> la imagen de portada es una ilustración generada con IA; no es una fotografía verificable del estudio, del equipo ni de las personas o lugares mencionados.</p></div>
     <div class="mt-10 p-6 bg-slate-50 border border-slate-200 rounded-2xl space-y-2">
