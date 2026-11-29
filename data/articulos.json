@@ -1,5 +1,21 @@
 [
   {
+    "id": 355,
+    "slug": "japon-baterias-lfp-suzuki-eliiy-produccion-local",
+    "title": "JAPÓN IMPULSA SUS PROPIAS BATERÍAS LFP: SUZUKI Y ELIIY POWER APUESTAN POR FABRICAR EN CASA",
+    "category": "Tecnología",
+    "date": "2026-11-29",
+    "summary": "Japón busca producir en casa baterías de litio-ferrofosfato para reducir su dependencia de proveedores extranjeros. Suzuki ya usa esta química en su minicoche eléctrico e SKY.",
+    "content": "<p>Japón quiere fabricar en casa baterías de litio-ferrofosfato (LFP), una química que usa litio, hierro y fosfato y que el sector automotriz y el almacenamiento de energía estudian cada vez más. La apuesta busca reducir la dependencia de cadenas de suministro extranjeras.</p>\n<h3>Una alianza con historia</h3>\n<p>Suzuki y ELIIY Power llevan años trabajando juntas. En 2012, Suzuki invirtió 1.000 millones de yenes en ELIIY para intercambiar tecnología. En noviembre de 2023 anunció una inversión adicional de 10.000 millones, que la convirtió en la mayor accionista de la empresa, con 21,59 % de las acciones. Ambas compañías acordaron desarrollar baterías de litio aptas para movilidad y para almacenamiento.</p>\n<h3>La química LFP llega a un coche real</h3>\n<p>Suzuki eligió baterías LFP para su e SKY, un minicoche eléctrico con una batería de 26 kWh y hasta 310 km según el ciclo WLTC.</p>\n<h3>¿QUÉ SE HA LOGRADO?</h3>\n<p>Un vehículo de producción con batería LFP y una alianza de capital entre un fabricante de autos y un fabricante de baterías. Lo que aún no está demostrado es que la producción local de celdas en Japón vaya a bajar costos o a reducir importaciones a corto plazo.</p>\n<h3>RIGOR CIENTÍFICO:</h3>\n<p>Estado: la química LFP es comercial desde hace años y no es una novedad científica. Límites: la alianza y el modelo e SKY están confirmados por comunicados y medios especializados, pero los planes de fabricación de celdas en Japón no se incluyen porque sus cifras no quedaron verificadas. Pregunta abierta: si la fabricación local de LFP se traducirá en precios más bajos y en una cadena de suministro menos dependiente de otros países.</p>\n<p>Es una señal industrial, no un avance técnico. Lo que vale la pena seguir es si estas plantas llegan a producir a escala.</p>",
+    "sources": "Suzuki Motor Corporation y ELIIY Power, comunicado conjunto «ELIIY Power and Suzuki Announce Conclusion of Additional Investment and Business Alliance Agreement», 14 de noviembre de 2023 (globalsuzuki.com y eliiypower.co.jp). DigitalToday, «Suzuki unveils e SKY mini EV in Japan», octubre de 2026, con los datos de la batería LFP de 26 kWh, 310 km WLTC y venta a partir del 16 de noviembre.",
+    "image": "/img/japon-baterias-lfp-suzuki.jpg",
+    "imageCaption": "Ilustración creada para este artículo; no es una fotografía de una planta real.",
+    "metaTitle": "Japón impulsa sus propias baterías LFP | Enigma Ciencia",
+    "metaDescription": "Suzuki y ELIIY Power avanzan en baterías de litio-ferrofosfato fabricadas en Japón: qué está confirmado, qué no y por qué importa.",
+    "publicado": true,
+    "estado": "publicado"
+  },
+  {
     "id": 353,
     "slug": "corazon-no-se-repara-contraccion-frena-division-celular",
     "title": "EL CORAZÓN NO SE REPARA PORQUE LATE: LA CONTRACCIÓN FRENA LA DIVISIÓN DE SUS CÉLULAS",
