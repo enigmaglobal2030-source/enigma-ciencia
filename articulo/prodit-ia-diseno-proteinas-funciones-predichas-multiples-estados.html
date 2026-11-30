@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ProDiT: una IA diseña proteínas con funciones predichas y dos formas | Enigma Ciencia</title>
+  <meta name="description" content="El modelo ProDiT generó proteínas con 463 funciones predichas por computadora y enzimas que cambiarían de forma con calcio. Qué se comprobó y qué no.">
+  <link rel="canonical" href="https://enigmaciencia.com/articulo/prodit-ia-diseno-proteinas-funciones-predichas-multiples-estados">
+  <meta name="google-site-verification" content="60OQwXNBe3P9nVm1IpDHfyjJXsXt2p-ibGQ8s8H_Hz8">
+  <meta property="og:title" content="ProDiT: una IA diseña proteínas con funciones predichas y dos formas | Enigma Ciencia">
+  <meta property="og:description" content="El modelo ProDiT generó proteínas con 463 funciones predichas por computadora y enzimas que cambiarían de forma con calcio. Qué se comprobó y qué no.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://enigmaciencia.com/articulo/prodit-ia-diseno-proteinas-funciones-predichas-multiples-estados">
+  <meta property="og:image" content="/img/357-prodit-diseno-proteinas-multimodal.jpg">
+  <link rel="preload" as="image" href="/img/357-prodit-diseno-proteinas-multimodal.jpg" fetchpriority="high">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ProDiT: una IA diseña proteínas con funciones predichas y dos formas | Enigma Ciencia">
+  <meta name="twitter:description" content="El modelo ProDiT generó proteínas con 463 funciones predichas por computadora y enzimas que cambiarían de forma con calcio. Qué se comprobó y qué no.">
+  <meta name="twitter:image" content="/img/357-prodit-diseno-proteinas-multimodal.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Crect x='2' y='4' width='6' height='22' rx='3' fill='%23f07150'/%3E%3Crect x='12' y='4' width='6' height='22' rx='3' fill='%2338bdf8'/%3E%3Crect x='22' y='4' width='6' height='22' rx='3' fill='%233b82f6'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Lora:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+  <script>(function(){try{if(localStorage.getItem("theme")==="dark"){document.documentElement.setAttribute("data-theme","dark")}}catch(e){}})();</script>
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    html[data-theme="dark"] body { background-color: #0b1f3a; color: #e6f0fb; }
+    html[data-theme="dark"] header { background-color: rgba(11,31,58,.95) !important; border-color: #1f3a60 !important; }
+    html[data-theme="dark"] .bg-white { background-color: #12294a !important; }
+    html[data-theme="dark"] [class*="bg-white/"] { background-color: rgba(18,41,74,.9) !important; }
+    html[data-theme="dark"] .bg-slate-50 { background-color: #0f2544 !important; }
+    html[data-theme="dark"] .bg-slate-100, html[data-theme="dark"] .bg-slate-200 { background-color: #1f3a60 !important; }
+    html[data-theme="dark"] .bg-slate-900 { background-color: #061426 !important; }
+    html[data-theme="dark"] .text-slate-900 { color: #e6f0fb !important; }
+    html[data-theme="dark"] .text-slate-700, html[data-theme="dark"] .text-slate-800 { color: #c3d3e8 !important; }
+    html[data-theme="dark"] .text-slate-600, html[data-theme="dark"] .text-slate-500 { color: #9fb4cf !important; }
+    html[data-theme="dark"] .text-slate-400 { color: #7f93ad !important; }
+    html[data-theme="dark"] .border-slate-200, html[data-theme="dark"] .border-slate-300 { border-color: #1f3a60 !important; }
+    html[data-theme="dark"] .article-body p { color: #c3d3e8; }
+    html[data-theme="dark"] .article-body h2, html[data-theme="dark"] .article-body h3, html[data-theme="dark"] .article-body strong { color: #e6f0fb; }
+    .theme-toggle { border: 1px solid #94a3b8; border-radius: 999px; padding: 4px 10px; font-size: 12px; font-weight: 700; color: #0f172a; background: transparent; cursor: pointer; white-space: nowrap; }
+    html[data-theme="dark"] .theme-toggle { color: #e6f0fb; border-color: #3b5a85; }
+    html[data-theme="dark"] [class*="text-[#0b1f3a]"], html[data-theme="dark"] [class*="text-[#0f172a]"], html[data-theme="dark"] [class*="text-[#1e1b18]"] { color: #e6f0fb !important; }
+    html[data-theme="dark"] [class*="bg-slate-200/"] { background-color: rgba(31,58,96,.75) !important; }
+    html[data-theme="dark"] .hover:bg-slate-200:hover { background-color: #2a4a75 !important; }
+    body { font-family: 'Inter', sans-serif; background-color: #f1f5f9; color: #0b1f3a; }
+    .editorial-serif { font-family: 'Lora', serif; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .article-body p { margin-bottom: 1.5rem; line-height: 1.85; font-size: 1.125rem; color: #334155; }
+    .article-body h2, .article-body h3 { font-family: 'Lora', serif; font-weight: 700; color: #0f172a; margin-top: 2.5rem; margin-bottom: 1rem; }
+    .article-body h2 { font-size: 1.75rem; }
+    .article-body h3 { font-size: 1.5rem; }
+    .article-body strong { color: #0f172a; }
+    .article-body a { color: #0284c7; text-decoration: underline; }
+    img { max-width: 100%; height: auto; display: block; }
+    .article-card { content-visibility: auto; contain-intrinsic-size: 420px; }
+    img[src*="/thumb/"], img[src*="placehold.co"], img[src*="upload.wikimedia.org"] { max-height: 280px; width: 100%; object-fit: cover; }
+    @media (min-width: 768px) { img[src*="/thumb/"], img[src*="placehold.co"], img[src*="upload.wikimedia.org"] { max-height: 420px; } }
+  </style>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6763372649272480" crossorigin="anonymous"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-VCJDRN3D3Y"></script>
+  <script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-VCJDRN3D3Y');</script>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#0284c7">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon-180.png">
+  <script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js");</script>
+  <script>document.addEventListener("DOMContentLoaded",function(){var b=document.getElementById("theme-toggle");if(!b)return;function isDark(){return document.documentElement.getAttribute("data-theme")==="dark"}function sync(){var d=isDark();b.textContent=d?"Modo claro":"Modo oscuro";b.setAttribute("aria-label",d?"Cambiar a modo claro":"Cambiar a modo oscuro")}sync();b.addEventListener("click",function(){var d=isDark();if(d){document.documentElement.removeAttribute("data-theme")}else{document.documentElement.setAttribute("data-theme","dark")}try{localStorage.setItem("theme",d?"light":"dark")}catch(e){}sync()})});</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"NewsArticle","headline":"UNA INTELIGENCIA ARTIFICIAL DISEÑA PROTEÍNAS CON FUNCIONES PREDICHAS POR COMPUTADORA Y DOS FORMAS DISTINTAS","description":"El modelo ProDiT generó proteínas con 463 funciones predichas por computadora y enzimas que cambiarían de forma con calcio. Qué se comprobó y qué no.","image":["/img/357-prodit-diseno-proteinas-multimodal.jpg"],"datePublished":"2026-11-30","dateModified":"2026-11-30","author":{"@type":"Organization","name":"Enigma Ciencia"},"publisher":{"@type":"Organization","name":"Enigma Ciencia","email":"enigmaglobal2030@gmail.com"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://enigmaciencia.com/articulo/prodit-ia-diseno-proteinas-funciones-predichas-multiples-estados"}}</script>
+</head>
+<body class="min-h-screen flex flex-col">
+
+<header class="sticky top-0 z-50 bg-[#f1f5f9]/95 backdrop-blur border-b border-slate-200">
+  <div class="max-w-7xl mx-auto px-4 sm:px-8 py-3 sm:py-0 sm:h-20 flex flex-wrap items-center justify-between gap-y-2">
+    <a href="/" class="flex items-center space-x-3" aria-label="Enigma Ciencia, inicio">
+      <div class="flex items-center space-x-1 h-6">
+        <div class="w-1.5 h-full bg-[#f07150] rounded-full -skew-x-12"></div>
+        <div class="w-1.5 h-full bg-[#38bdf8] rounded-full -skew-x-12"></div>
+        <div class="w-1.5 h-full bg-[#3b82f6] rounded-full -skew-x-12"></div>
+      </div>
+      <span class="text-sm sm:text-xl font-black tracking-tight text-slate-900 font-mono uppercase">Enigma Ciencia</span>
+    </a>
+    <nav class="flex flex-wrap gap-y-2 w-full sm:w-auto items-center justify-between sm:justify-end gap-x-4 sm:gap-x-6 text-xs sm:text-sm font-semibold text-slate-700">
+      <a href="/#articulos" class="hover:text-[#0284c7]">Artículos</a>
+      <a href="/acerca" class="hover:text-[#0284c7]">Acerca</a>
+      <a href="/criterios-editoriales" class="hover:text-[#0284c7]">Criterios editoriales</a>
+      <a href="/contacto" class="hover:text-[#0284c7]">Contacto</a>
+      <a href="https://www.facebook.com/profile.php?id=61581561126366" target="_blank" rel="noopener noreferrer" class="text-[#1877F2] hover:underline">Facebook</a>
+      <a href="https://www.youtube.com/channel/UC3ipBC64xkxwqhT9S4ZBRfA" target="_blank" rel="noopener noreferrer" class="text-[#FF0000] hover:underline">YouTube</a>
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Cambiar a modo oscuro">Modo oscuro</button>
+    </nav>
+  </div>
+</header>
+<main class="max-w-3xl mx-auto px-4 sm:px-8 py-10 sm:py-14 w-full">
+  <nav class="text-xs text-slate-500 mb-6"><a href="/" class="hover:text-[#0284c7]">Inicio</a> / <span>Inteligencia Artificial</span></nav>
+  <article>
+    <header class="space-y-3 mb-6">
+      <span class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-sky-100 text-[#0284c7]">Inteligencia Artificial</span>
+      <h1 class="editorial-serif text-3xl sm:text-5xl font-bold text-slate-900 leading-tight">UNA INTELIGENCIA ARTIFICIAL DISEÑA PROTEÍNAS CON FUNCIONES PREDICHAS POR COMPUTADORA Y DOS FORMAS DISTINTAS</h1>
+      <p class="flex items-center gap-2 text-sm font-semibold text-green-600"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path stroke-linecap="round" d="M12 7v5l3 2"></path></svg>7 minutos de lectura</p>
+      <p class="text-sm text-slate-500">ProDiT genera secuencia y estructura a la vez y acertó en 463 de 915 funciones evaluadas por computadora. También diseñó enzimas que cambiarían de forma al unir calcio. Ninguna se ha probado en laboratorio.</p>
+      <time datetime="2026-11-30" class="block text-xs font-mono text-slate-500">30 NOV 2026 · Enigma Ciencia</time>
+    </header>
+    <div class="mb-6"><button type="button" id="escuchar" class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-slate-300 bg-white text-slate-700 hover:border-[#0284c7] hover:text-[#0284c7] text-sm font-semibold">Escuchar artículo</button></div>
+    <figure class="mb-8"><div class="rounded-2xl overflow-hidden shadow-sm"><img src="/img/357-prodit-diseno-proteinas-multimodal.jpg" alt="UNA INTELIGENCIA ARTIFICIAL DISEÑA PROTEÍNAS CON FUNCIONES PREDICHAS POR COMPUTADORA Y DOS FORMAS DISTINTAS" class="w-full h-80 object-cover" width="800" height="600" loading="eager" fetchpriority="high" decoding="async" onerror="this.src='https://placehold.co/800x600/f1f5f9/334155?text=Inteligencia%20Artificial'"></div><figcaption class="text-slate-500 mt-2" style="font-size:9px;line-height:1.3">Ilustración creada para este artículo; no es una imagen de los diseños del estudio.</figcaption></figure>
+    
+    <div class="article-body"><p>Diseñar una proteína desde cero significa inventar una cadena de aminoácidos que no existe en la naturaleza y que, al plegarse, adopte exactamente la forma necesaria para hacer un trabajo concreto: romper una molécula, transportar oxígeno, reconocer un virus. Los programas que mejor lo hacen hoy trabajan sobre una sola cara del problema. Unos generan la estructura tridimensional y dejan la secuencia para después. Otros escriben la secuencia y confían en que el plegamiento salga bien.</p>
+<p>Un equipo del Instituto Tecnológico de Massachusetts y de la Universidad de Texas en Austin presentó un modelo que intenta trabajar las dos caras a la vez. Se llama ProDiT, de <em>protein diffusion transformer</em>, y se publicó el 27 de noviembre de 2026 en la revista <em>Nature Machine Intelligence</em>. Su objetivo declarado no es solo generar proteínas plausibles, sino generarlas con una función pedida de antemano y, en algunos casos, con más de una forma estable.</p>
+<h3>Qué hace distinto a este modelo</h3>
+<p>ProDiT usa difusión, la misma familia de técnicas detrás de los generadores de imágenes. El método parte de ruido y lo va limpiando paso a paso hasta que aparece algo coherente. La particularidad aquí es que el modelo limpia dos cosas al mismo tiempo y en su formato nativo: las coordenadas tridimensionales de los átomos de carbono alfa, que son números continuos, y las letras de la secuencia de aminoácidos, que son símbolos discretos.</p>
+<p>Durante el entrenamiento, el nivel de ruido de la estructura y el de la secuencia se eligen por separado. Esa decisión técnica tiene una consecuencia práctica: el mismo modelo sirve para generar solo secuencia, solo estructura, o las dos juntas, sin reentrenarlo. También acepta restricciones de entrada, ya sea un motivo estructural concreto o una etiqueta de función molecular.</p>
+<p>El entrenamiento se hizo con secuencias, estructuras tridimensionales y anotaciones de ciento veintiocho millones de proteínas. Ese volumen es posible porque los autores no se limitaron al Protein Data Bank, el repositorio de estructuras resueltas experimentalmente, que es comparativamente pequeño. Recurrieron a AlphaFoldDB, que contiene más de doscientos catorce millones de estructuras predichas por computadora, y al conjunto completo de anotaciones funcionales de UniProtKB.</p>
+<h3>¿Qué se ha logrado?</h3>
+<p>Para comprobar si el modelo obedece cuando se le pide una función, los autores usaron el vocabulario de Gene Ontology, un sistema estándar que nombra funciones moleculares con códigos. Seleccionaron los novecientos quince términos de función molecular que estaban a la vez en el vocabulario de entrada de ProDiT y en el de salida de DeepFRI, una red independiente que predice la función de una proteína a partir de su estructura. Son descripciones muy específicas: cada término corresponde, en mediana, a apenas el 0,08 % de las proteínas de UniProtKB.</p>
+<p>Por cada término generaron cien proteínas de trescientos aminoácidos y volvieron a plegar la secuencia resultante con ESMFold. Un diseño contaba como acierto si DeepFRI le asignaba esa función con más del 50 % de confianza. El resultado: <strong>cuatrocientos sesenta y tres de los novecientos quince términos obtuvieron al menos un diseño exitoso</strong>. Los autores observan que la tasa de acierto sube con los términos más frecuentes y baja con los raros, y concluyen que el condicionamiento funcional está limitado por la cantidad de datos disponibles para cada función.</p>
+<p>Un segundo análisis fue más fino. En lugar de confiar solo en el veredicto de DeepFRI, el equipo alineó los diseños contra estructuras conocidas para ver si reproducían los aminoácidos concretos que hacen el trabajo químico. En el caso de una aldehído deshidrogenasa, los residuos del sitio activo aparecieron correctamente orientados con una desviación de 0,41 angstroms, y el diseño conservó el motivo de unión al cofactor NAD+, pese a compartir solo el 45 % de la secuencia con la proteína de referencia. En una malonil transferasa, los dos residuos catalíticos quedaron a 0,23 angstroms de su posición, con un 41 % de identidad de secuencia.</p>
+<p>Ese patrón es el dato más interesante del trabajo: la semejanza con la proteína natural se concentra alrededor del sitio activo y se diluye conforme uno se aleja de él. Dicho de otro modo, el modelo parece haber aprendido qué parte importa, en vez de copiar la proteína entera. Aun así, el método de verificación tiene un techo claro: solo funcionó para cuarenta y cinco términos, porque las bases de datos rara vez anotan cuáles son los residuos activos.</p>
+<h3>Proteínas con dos formas y un interruptor de calcio</h3>
+<p>La segunda aportación del trabajo aborda algo que los modelos anteriores no podían pedir directamente. Muchas proteínas naturales no tienen una forma, sino varias, y cambian de una a otra para encender o apagar su actividad. Es el caso de los motores moleculares y de las enzimas reguladas por alosterismo. Entrenar un modelo para eso choca con un muro: casi no existen datos de proteínas capturadas en sus distintos estados.</p>
+<p>Los autores rodearon el problema con un procedimiento al que llaman difusión estructural acoplada. En lugar de entrenar nada nuevo, hacen correr dos procesos de limpieza de estructura en paralelo, cada uno condicionado a un motivo distinto, pero obligados a compartir una única secuencia. Si el procedimiento funciona, el resultado es una sola cadena de aminoácidos compatible con dos formas diferentes.</p>
+<p>Lo probaron con los sitios activos de dos enzimas conocidas, la lisozima y la anhidrasa carbónica, a los que añadieron un motivo de doce residuos que une calcio, tomado de la calmodulina. La hipótesis era que la llegada del calcio desorganizara el sitio activo y apagara la enzima. Para evaluarlo, plegaron las secuencias diseñadas con Chai-1, otro programa de predicción, dos veces: una con el ion calcio presente y otra sin él. En una fracción apreciable de los diseños, la estructura se alejó del sitio activo cuando había calcio y se acercó al motivo de unión, que es el comportamiento buscado.</p>
+<h3>Un modelo más pequeño y más rápido</h3>
+<p>Hay un detalle de ingeniería que conviene no pasar por alto. ProDiT tiene trescientos veintiún millones de parámetros, unas cinco veces menos que ESM3, uno de los modelos con los que se compara, y no usa los módulos geométricos especializados habituales en este campo. Pese a ello, iguala en calidad de generación estructural a RFdiffusion, una referencia del sector, y lo supera con claridad en longitudes de más de trescientos aminoácidos. Según los autores, sobre una sola tarjeta gráfica produce resultados alrededor de diez veces más rápido que RFdiffusion.</p>
+<p>La lectura de fondo que proponen es que entrenar a gran escala con los dos tipos de datos a la vez puede reducir la necesidad de arquitecturas hechas a medida. El código del modelo se publicó en un repositorio abierto.</p>
+<h3>RIGOR CIENTÍFICO:</h3>
+<p><strong>Todos los resultados de este trabajo son computacionales.</strong> Ninguna de las proteínas descritas se sintetizó ni se probó en un laboratorio. Las funciones no se midieron: las predijo DeepFRI a partir de estructuras que, a su vez, predijo ESMFold. Los dos estados del interruptor de calcio tampoco se observaron: los predijo Chai-1. Una cadena de predicciones encadenadas puede acertar y puede equivocarse de forma correlacionada, y el artículo no resuelve esa cuestión porque no era su objetivo.</p>
+<p><strong>Las limitaciones que reconocen los propios autores.</strong> El condicionamiento por función está limitado por los datos: las funciones poco representadas en las bases de datos rinden peor. El sistema de verificación de sitios activos solo pudo aplicarse a una minoría de los casos por falta de anotaciones. Y en los diseños del interruptor de calcio, el motivo que une el ion no se predice con confianza en el estado sin calcio, algo que los autores señalan expresamente en sus figuras.</p>
+<p><strong>Qué sigue sin saberse.</strong> Si estas proteínas se pliegan de verdad como predicen los programas, si catalizan las reacciones que se les atribuyen y si el interruptor de calcio funciona en un tubo de ensayo. Los propios autores no presentan ProDiT como un generador de enzimas terminadas, sino como una fuente de puntos de partida para la evolución dirigida, el método experimental que afina proteínas por ciclos sucesivos de mutación y selección.</p>
+<p>Con esa salvedad, lo que el trabajo aporta es una herramienta y un procedimiento. La herramienta genera candidatos funcionales y dinámicos más rápido y con menos cómputo que las alternativas. El procedimiento permite pedir dos formas a la vez sin datos de conformaciones múltiples. Si eso se traduce en enzimas controlables de verdad es una pregunta que solo puede responder el banco de laboratorio, y esa respuesta todavía no existe.</p></div>
+    <div class="mt-10 p-6 bg-slate-50 border border-slate-200 rounded-2xl space-y-2">
+      <h2 class="text-xs uppercase tracking-wider font-bold text-[#0284c7]">Fuentes</h2>
+      <p class="text-sm text-slate-600" style="overflow-wrap:anywhere">Jing B, Sappington A, Bafna M, Shah R, Tang A, Klivans A, Diaz DJ, Berger B. Generating proteins with computationally predicted functions and multiple states via multimodal diffusion. Nature Machine Intelligence, 27 de noviembre de 2026. DOI 10.1038/s42256-026-01329-2: https://www.nature.com/articles/s42256-026-01329-2 (recibido el 12 de enero de 2026, aceptado el 28 de septiembre de 2026; entrenamiento con 128 millones de proteínas, 915 términos de Gene Ontology evaluados y 463 con al menos un diseño exitoso, 321 millones de parámetros, RMSD de 0,41 y 0,23 angstroms en los dos sitios activos descritos). Nature Machine Intelligence, «Generating proteins with complex functions», comentario editorial, noviembre de 2026: https://www.nature.com/articles/s42256-026-01330-9. Código del modelo publicado por los autores: https://github.com/bjing2016/ProDiT. Datos de alineamientos estructurales de los diseños: https://people.csail.mit.edu/bjing/prodit_alignments/</p>
+    </div>
+    
+    <div class="mt-8 flex flex-wrap items-center gap-2">
+      <span class="text-xs font-bold uppercase tracking-wider text-slate-500 mr-1">Compartir</span>
+      <a href="https://wa.me/?text=UNA%20INTELIGENCIA%20ARTIFICIAL%20DISE%C3%91A%20PROTE%C3%8DNAS%20CON%20FUNCIONES%20PREDICHAS%20POR%20COMPUTADORA%20Y%20DOS%20FORMAS%20DISTINTAS%20https%3A%2F%2Fenigmaciencia.com%2Farticulo%2Fprodit-ia-diseno-proteinas-funciones-predichas-multiples-estados" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-3 py-1.5 rounded-full border border-slate-300 bg-white text-slate-700 hover:border-[#0284c7] hover:text-[#0284c7] text-xs font-semibold">WhatsApp</a>
+      <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fenigmaciencia.com%2Farticulo%2Fprodit-ia-diseno-proteinas-funciones-predichas-multiples-estados" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-3 py-1.5 rounded-full border border-slate-300 bg-white text-slate-700 hover:border-[#0284c7] hover:text-[#0284c7] text-xs font-semibold">Facebook</a>
+      <a href="https://twitter.com/intent/tweet?text=UNA%20INTELIGENCIA%20ARTIFICIAL%20DISE%C3%91A%20PROTE%C3%8DNAS%20CON%20FUNCIONES%20PREDICHAS%20POR%20COMPUTADORA%20Y%20DOS%20FORMAS%20DISTINTAS&url=https%3A%2F%2Fenigmaciencia.com%2Farticulo%2Fprodit-ia-diseno-proteinas-funciones-predichas-multiples-estados" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-3 py-1.5 rounded-full border border-slate-300 bg-white text-slate-700 hover:border-[#0284c7] hover:text-[#0284c7] text-xs font-semibold">X</a>
+      <a href="mailto:?subject=UNA%20INTELIGENCIA%20ARTIFICIAL%20DISE%C3%91A%20PROTE%C3%8DNAS%20CON%20FUNCIONES%20PREDICHAS%20POR%20COMPUTADORA%20Y%20DOS%20FORMAS%20DISTINTAS&body=https%3A%2F%2Fenigmaciencia.com%2Farticulo%2Fprodit-ia-diseno-proteinas-funciones-predichas-multiples-estados" class="inline-flex items-center px-3 py-1.5 rounded-full border border-slate-300 bg-white text-slate-700 hover:border-[#0284c7] hover:text-[#0284c7] text-xs font-semibold">Correo</a>
+      <button type="button" data-copy="https://enigmaciencia.com/articulo/prodit-ia-diseno-proteinas-funciones-predichas-multiples-estados" class="copy-link inline-flex items-center px-3 py-1.5 rounded-full border border-slate-300 bg-white text-slate-700 hover:border-[#0284c7] hover:text-[#0284c7] text-xs font-semibold">Copiar enlace</button>
+      <button type="button" data-native="https://enigmaciencia.com/articulo/prodit-ia-diseno-proteinas-funciones-predichas-multiples-estados" data-title="UNA INTELIGENCIA ARTIFICIAL DISEÑA PROTEÍNAS CON FUNCIONES PREDICHAS POR COMPUTADORA Y DOS FORMAS DISTINTAS" class="native-share hidden inline-flex items-center px-3 py-1.5 rounded-full border border-slate-300 bg-white text-slate-700 hover:border-[#0284c7] hover:text-[#0284c7] text-xs font-semibold">Compartir</button>
+    </div>
+    <script>
+      document.querySelectorAll('.copy-link').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var url = b.getAttribute('data-copy');
+          var done = function () { b.textContent = 'Enlace copiado'; };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(done, function () {});
+          }
+        });
+      });
+      var nb = document.querySelector('.native-share');
+      if (nb && navigator.share) {
+        nb.classList.remove('hidden');
+        nb.addEventListener('click', function () {
+          navigator.share({ title: nb.getAttribute('data-title'), url: nb.getAttribute('data-native') }).catch(function () {});
+        });
+      }
+    </script>
+    <script>(function(){var b=document.getElementById("escuchar");var synth=window.speechSynthesis;if(!b||!synth||!("SpeechSynthesisUtterance" in window)){if(b)b.remove();return;}var leyendo=false,cola=[],indice=0,vozActual=null,esperaVoces=null;function texto(){var c=document.querySelector(".article-body");var h=document.querySelector("article h1");return (h?h.innerText+". ":"")+(c?c.innerText:"");}function estado(listo){leyendo=listo;b.textContent=listo?"Detener lectura":"Escuchar artículo";b.setAttribute("aria-label",b.textContent);}function parar(){cola=[];indice=0;vozActual=null;if(esperaVoces){clearTimeout(esperaVoces);esperaVoces=null;}synth.cancel();estado(false);}function vozEspanol(){var voces=synth.getVoices()||[];if(!voces.length)return null;var preferidas=["es-MX","es-419","es-US","es-ES","es"];for(var i=0;i<preferidas.length;i++){var exacta=voces.find(function(x){return (x.lang||"").toLowerCase()===preferidas[i].toLowerCase();});if(exacta)return exacta;}return voces.find(function(x){return /^es([-_]|$)/i.test(x.lang||"");})||null;}function dividirLargo(s){var limpio=s.trim();if(limpio.length<=260)return [limpio];var partes=limpio.split(/(?<=[,;:])\s+/),salida=[],actual="";partes.forEach(function(p){if(actual&&(actual+" "+p).length>220){salida.push(actual.trim());actual=p;}else{actual=(actual+" "+p).trim();}});if(actual)salida.push(actual.trim());if(salida.length>1)return salida;var palabras=limpio.split(/\s+/),trozos=[],bloque="";palabras.forEach(function(p){if(bloque&&(bloque+" "+p).length>220){trozos.push(bloque.trim());bloque=p;}else{bloque=(bloque+" "+p).trim();}});if(bloque)trozos.push(bloque.trim());return trozos;}function fragmentos(t){var frases=t.replace(/\s+/g," ").trim().match(/[^.!?…]+[.!?…]+(?:["»”')\]]+)?|[^.!?…]+$/g)||[];var salida=[];frases.forEach(function(f){dividirLargo(f).forEach(function(p){if(p)salida.push(p);});});return salida;}function siguiente(){if(!leyendo||indice>=cola.length){estado(false);return;}var u=new SpeechSynthesisUtterance(cola[indice++]);vozActual=vozActual||vozEspanol();u.lang=vozActual&&vozActual.lang||"es-MX";if(vozActual)u.voice=vozActual;u.rate=0.92;u.pitch=1;u.volume=1;u.onend=function(){window.setTimeout(siguiente,90);};u.onerror=function(){if(leyendo){window.setTimeout(siguiente,120);}};synth.speak(u);window.setTimeout(function(){if(leyendo&&synth.paused)synth.resume();},180);}function iniciar(){vozActual=vozEspanol();if(!vozActual&&!synth.getVoices().length){esperaVoces=setTimeout(iniciar,250);return;}cola=fragmentos(texto());indice=0;estado(true);siguiente();}function hablar(){try{parar();iniciar();}catch(e){parar();}}b.addEventListener("click",function(){if(leyendo||synth.speaking||synth.paused){parar();}else{hablar();}});if(synth.addEventListener)synth.addEventListener("voiceschanged",function(){if(leyendo&&!vozActual){vozActual=vozEspanol();}});})();</script>
+  </article>
+  
+  <section class="max-w-3xl mx-auto mt-16 space-y-6">
+    <h2 class="editorial-serif text-2xl font-bold text-slate-900">Más sobre Inteligencia Artificial</h2>
+    <ul class="space-y-4">
+      <li><a href="/articulo/computacion-reservorio-ondas-espin-voz-98-por-ciento" class="block p-5 bg-white rounded-2xl border border-slate-200 hover:border-[#0284c7]/50">
+        <span class="text-xs font-mono text-slate-400">29 NOV 2026</span>
+        <span class="block editorial-serif text-lg font-bold text-slate-900 mt-1">UN CRISTAL QUE HACE COMPUTACIÓN CON ONDAS DE ESPÍN RECONOCE VOZ SIN PREPROCESAR EL AUDIO</span>
+      </a></li><li><a href="/articulo/290-panel-onu-inteligencia-artificial-2026-gobierno-riesgos-desigualdad" class="block p-5 bg-white rounded-2xl border border-slate-200 hover:border-[#0284c7]/50">
+        <span class="text-xs font-mono text-slate-400">18 NOV 2026</span>
+        <span class="block editorial-serif text-lg font-bold text-slate-900 mt-1">Panel científico de la ONU alerta sobre riesgos de la IA: gobiernos sin control, desigualdad creciente</span>
+      </a></li><li><a href="/articulo/270-china-ensenanza-ia-escuelas-alfabetizar-2030" class="block p-5 bg-white rounded-2xl border border-slate-200 hover:border-[#0284c7]/50">
+        <span class="text-xs font-mono text-slate-400">17 NOV 2026</span>
+        <span class="block editorial-serif text-lg font-bold text-slate-900 mt-1">China quiere alfabetizar en IA a casi 200 millones de escolares para 2030</span>
+      </a></li>
+    </ul>
+  </section>
+  <p class="mt-12"><a href="/" class="text-sm font-semibold text-[#0284c7] hover:underline">← Volver a todos los artículos</a></p>
+</main>
+
+<footer class="bg-slate-900 text-slate-300 mt-20 py-12 px-4 sm:px-8 border-t border-slate-800">
+  <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
+    <div>
+      <span class="text-base font-bold text-white uppercase tracking-wider font-mono">Enigma Ciencia</span>
+      <p class="text-xs text-slate-400 mt-1">Edición oficial EnigmaGlobal.</p>
+      <p class="text-xs text-sky-400 mt-1 font-mono">enigmaglobal2030@gmail.com</p>
+    </div>
+    <div class="text-center text-sm text-slate-400">
+      <p>© 2026 Enigma Ciencia. Todos los derechos reservados.</p>
+      <p class="text-xs text-[#0284c7] mt-1">Divulgación científica rigurosa y accesible.</p>
+    </div>
+    <nav class="flex justify-center md:justify-end space-x-6 text-sm text-slate-400">
+      <a href="/acerca" class="hover:text-white">Acerca</a>
+      <a href="/criterios-editoriales" class="hover:text-white">Criterios editoriales</a>
+      <a href="/contacto" class="hover:text-white">Contacto</a>
+      <a href="/privacidad" class="hover:text-white">Privacidad</a>
+      <a href="/terminos-de-uso" class="hover:text-white">Términos de uso</a>
+      <a href="/publicidad" class="hover:text-white">Publicidad</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
