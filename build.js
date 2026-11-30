@@ -6,7 +6,7 @@ const fs = require("fs");
 const path = require("path");
 
 const ROOT = __dirname;
-const SITE = "https://www.enigmaciencia.com";
+const SITE = "https://enigmaciencia.com";
 const GOOGLE_VERIFICATION = "60OQwXNBe3P9nVm1IpDHfyjJXsXt2p-ibGQ8s8H_Hz8";
 const EMAIL = process.env.CONTACT_EMAIL || "engimaglobal2030@gmail.com";
 const FB = "https://www.facebook.com/profile.php?id=61581561126366";
