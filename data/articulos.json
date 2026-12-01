@@ -1,5 +1,21 @@
 [
   {
+    "id": 359,
+    "slug": "mar-sube-suelo-baja-ciudades-costeras-africa-inundacion",
+    "title": "EL MAR SUBE Y EL SUELO BAJA: EL DOBLE GOLPE QUE PUEDE INUNDAR A MÁS DE 7 MILLONES DE PERSONAS EN ÁFRICA",
+    "category": "Medioambiente",
+    "date": "2026-12-01",
+    "summary": "Radar satelital en 20 ciudades costeras africanas muestra que el suelo se hunde en varias de ellas, y eso agrava el riesgo de inundación hacia 2050.",
+    "content": "<p>Las cifras sobre la subida del mar suelen darse como un promedio global. Pero una ciudad no sufre el agua en abstracto: sufre el nivel del agua frente al suelo que pisa cada día. Un equipo de Virginia Tech ha medido cuánto desciende el terreno en 20 grandes urbes costeras de África, y el resultado cambia la forma de leer el riesgo.</p>\n<p>Con más de 4.000 observaciones de radar del satélite Sentinel-1, de la Agencia Espacial Europea, los investigadores detectaron hundimientos de apenas unos milímetros al año. Alejandría (Egipto) desciende a un ritmo medio de unos 6 milímetros anuales y Lagos (Nigeria) a unos 5. Otras ciudades, como Durban, Maputo y Mombasa, se mantienen o incluso suben ligeramente.</p>\n<p>Al combinar esas tasas con las proyecciones de subida del mar, el equipo calcula que hacia 2050 más de 7 millones de personas, más de un millón de edificios y cerca de 180.000 millones de dólares en activos podrían quedar expuestos a inundaciones costeras extremas. En Alejandría, según los autores, el nivel relativo del agua crecería cerca de un 36 % frente a los cálculos climáticos habituales.</p>\n<p>Las causas son sobre todo locales. Bombear agua subterránea más deprisa de lo que la lluvia la repone compacta las capas del subsuelo; muchas urbes se levantaron sobre deltas de suelos blandos, y la construcción intensiva añade peso. Los investigadores sostienen que frenar la subida global del mar exige acuerdos internacionales, pero que reducir el hundimiento del suelo está al alcance de los gobiernos locales.</p>\n<h3>Rigor científico</h3>\n<p><strong>Qué se midió y qué se proyecta.</strong> El movimiento vertical del suelo se midió directamente con radar satelital. La cifra de 7 millones de personas en 2050 es una proyección basada en modelos: estima la población expuesta durante mareas y marejadas extremas si se mantienen las tasas actuales de hundimiento y no se construyen nuevas defensas. No significa que esas zonas queden sumergidas de forma permanente.</p>\n<p><strong>Quién lo publica.</strong> El estudio apareció en <em>Science Advances</em>, una revista con revisión por pares, y la institución de los autores lo ha difundido con su propio comunicado. Las cifras de exposición dependen de supuestos de modelado que conviene leer junto con el resultado principal.</p>",
+    "sources": "Dasho OA, Shirzaei M, et al. Sinking cities: Latent flood risk in Africa's coastal megacities. Science Advances, 27 de noviembre de 2026: https://www.science.org/doi/10.1126/sciadv.aeh6538; Virginia Tech. Africa's coastal cities are sinking. 27 de noviembre de 2026: https://news.vt.edu/articles/2026/11/science-sinking-african-coastal-cities.html",
+    "image": "/img/359-mar-sube-suelo-baja-ciudades-costeras-africa.jpg",
+    "imageCaption": "Imagen ilustrativa de una costa urbana africana; no corresponde a ninguna de las 20 ciudades estudiadas.",
+    "metaTitle": "El mar sube y el suelo baja: el doble golpe que puede inundar a más de 7 millones de personas en África | Enigma Ciencia",
+    "metaDescription": "Radar satelital en 20 ciudades costeras africanas: el hundimiento del terreno agrava el riesgo de inundación hacia 2050.",
+    "publicado": true,
+    "estado": "publicado"
+  },
+  {
     "id": 358,
     "slug": "analisis-sangre-multiples-canceres-ensayo-nhs-galleri",
     "title": "EL MAYOR ENSAYO CLÍNICO DE UN ANÁLISIS DE SANGRE PARA DETECTAR MÚLTIPLES TIPOS DE CÁNCER",
