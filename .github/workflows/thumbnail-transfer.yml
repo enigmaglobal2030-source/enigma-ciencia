@@ -48,6 +48,10 @@ jobs:
               exit 1
             fi
             target="img/$name"
+            if [[ -e "$target" ]]; then
+              echo "::error::Ya existe una miniatura con ese nombre: $target. No se sobrescriben archivos."
+              exit 1
+            fi
             base64 --decode "$source" > "$target"
             read -r format width height < <(identify -format '%m %w %h' "$target")
             if [[ "$format" != "JPEG" || "$width" -lt 640 || "$height" -lt 360 ]]; then
@@ -78,7 +82,5 @@ jobs:
           git commit -m "Transfiere miniaturas a img"
           git push origin HEAD:${GITHUB_REF_NAME}
           if ! gh pr view "${GITHUB_REF_NAME}" >/dev/null 2>&1; then
-            gh pr create --base main --head "${GITHUB_REF_NAME}" \\
-              --title "Miniatura(s) editorial(es) para revisión" \\
-              --body "Carga automatizada de miniaturas. Los archivos se validan y se guardan únicamente en img/. No se modifican artículos, plantillas ni código del sitio. Revisar antes de fusionar."
+            gh pr create --base main --head "${GITHUB_REF_NAME}" --title "Miniatura(s) editorial(es) para revisión" --body "Carga automatizada de miniaturas. Los archivos se validan y se guardan únicamente en img/. No se sobrescriben archivos existentes. No se modifican artículos, plantillas ni código del sitio. Revisar antes de fusionar."
           fi
