@@ -1,0 +1,76 @@
+name: Transferir miniaturas a img
+
+on:
+  push:
+    branches:
+      - "media-transfer/**"
+    paths:
+      - "transfer/incoming/*.jpg.b64"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: thumbnail-transfer-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  transfer:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Obtener rama de trabajo
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+          persist-credentials: true
+
+      - name: Validar y convertir miniaturas
+        shell: bash
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          files=(transfer/incoming/*.jpg.b64)
+          if (( ${#files[@]} == 0 )); then
+            echo "No hay miniaturas pendientes."
+            exit 0
+          fi
+          mkdir -p img
+          for source in "${files[@]}"; do
+            name="$(basename "$source" .b64)"
+            if [[ ! "$name" =~ ^[0-9]+-[a-z0-9-]+\.jpg$ ]]; then
+              echo "::error::Nombre no permitido: $name"
+              exit 1
+            fi
+            bytes=$(wc -c < "$source")
+            if (( bytes > 7000000 )); then
+              echo "::error::Archivo codificado demasiado grande: $source"
+              exit 1
+            fi
+            target="img/$name"
+            base64 --decode "$source" > "$target"
+            read -r format width height < <(identify -format '%m %w %h' "$target")
+            if [[ "$format" != "JPEG" || "$width" -lt 640 || "$height" -lt 360 ]]; then
+              echo "::error::La miniatura debe ser JPEG y medir al menos 640x360: $target"
+              exit 1
+            fi
+            if (( width * 9 != height * 16 )); then
+              echo "::error::La miniatura debe tener proporción 16:9: $target"
+              exit 1
+            fi
+            echo "Validada: $target ($width x $height)"
+            rm "$source"
+          done
+
+      - name: Guardar miniaturas en la rama
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "enigma-ciencia-media-bot"
+          git config user.email "media-bot@users.noreply.github.com"
+          git add img/ transfer/incoming/
+          if git diff --cached --quiet; then
+            echo "Sin cambios."
+            exit 0
+          fi
+          git commit -m "Transfiere miniaturas a img"
+          git push origin HEAD:${GITHUB_REF_NAME}
