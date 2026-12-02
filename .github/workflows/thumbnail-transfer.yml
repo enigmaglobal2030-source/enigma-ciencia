@@ -63,6 +63,8 @@ jobs:
           done
 
       - name: Guardar miniaturas en la rama
+        env:
+          GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
           set -euo pipefail
