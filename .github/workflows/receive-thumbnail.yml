@@ -1,0 +1,122 @@
+name: Recibir miniatura editorial
+
+on:
+  workflow_dispatch:
+    inputs:
+      article_id:
+        description: "ID numérico del artículo"
+        required: true
+        type: string
+      filename:
+        description: "Nombre base del archivo, sin extensión (solo minúsculas, números y guiones)"
+        required: true
+        type: string
+      extension:
+        description: "Formato de imagen"
+        required: true
+        type: choice
+        options:
+          - jpg
+          - png
+          - webp
+      image_base64:
+        description: "Imagen codificada en Base64 (máximo práctico: 65 KB de texto)"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: thumbnail-ingest-${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  receive-thumbnail:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Validate and write image
+        env:
+          ARTICLE_ID: ${{ inputs.article_id }}
+          FILENAME: ${{ inputs.filename }}
+          EXTENSION: ${{ inputs.extension }}
+          IMAGE_BASE64: ${{ inputs.image_base64 }}
+        run: |
+          python -m pip install --quiet Pillow
+          python - <<'PY'
+          import base64, os, re
+          from pathlib import Path
+          from PIL import Image
+
+          article_id = os.environ["ARTICLE_ID"].strip()
+          filename = os.environ["FILENAME"].strip()
+          extension = os.environ["EXTENSION"].strip().lower()
+          encoded = os.environ["IMAGE_BASE64"].strip()
+
+          if not re.fullmatch(r"[1-9][0-9]{0,5}", article_id):
+              raise SystemExit("ID de artículo inválido.")
+          if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", filename) or len(filename) > 90:
+              raise SystemExit("Nombre inválido: usa solo minúsculas, números y guiones.")
+          if extension not in {"jpg", "png", "webp"}:
+              raise SystemExit("Extensión no permitida.")
+          if len(encoded) > 65535:
+              raise SystemExit("Base64 supera el límite admitido por este flujo. Reduce el peso de la imagen.")
+          try:
+              raw = base64.b64decode(encoded, validate=True)
+          except Exception as exc:
+              raise SystemExit(f"Base64 inválido: {exc}")
+          if not raw or len(raw) > 5 * 1024 * 1024:
+              raise SystemExit("La imagen está vacía o supera 5 MB.")
+
+          target = Path("img") / f"{article_id}-{filename}.{extension}"
+          target.parent.mkdir(parents=True, exist_ok=True)
+          target.write_bytes(raw)
+
+          try:
+              with Image.open(target) as im:
+                  im.verify()
+              with Image.open(target) as im:
+                  width, height = im.size
+                  fmt = (im.format or "").upper()
+          except Exception as exc:
+              target.unlink(missing_ok=True)
+              raise SystemExit(f"Archivo de imagen inválido: {exc}")
+
+          expected = {"jpg": "JPEG", "png": "PNG", "webp": "WEBP"}[extension]
+          if fmt != expected:
+              target.unlink(missing_ok=True)
+              raise SystemExit(f"El contenido es {fmt}, pero la extensión solicitada es {extension}.")
+          if width < 640 or height < 360 or abs((width / height) - (16 / 9)) > 0.02:
+              target.unlink(missing_ok=True)
+              raise SystemExit(f"Dimensiones no válidas: {width}x{height}. Se requiere 16:9 y mínimo 640x360.")
+
+          print(f"Imagen validada: {target} ({width}x{height}, {len(raw)} bytes)")
+          with open(os.environ["GITHUB_ENV"], "a") as env:
+              env.write(f"THUMBNAIL_PATH={target}\n")
+              env.write(f"ARTICLE_ID={article_id}\n")
+          PY
+
+      - name: Create isolated branch and pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTICLE_ID: ${{ env.ARTICLE_ID }}
+          THUMBNAIL_PATH: ${{ env.THUMBNAIL_PATH }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          branch="bot/thumbnail-${ARTICLE_ID}-${RUN_ID}"
+          git config user.name "enigma-ciencia-thumbnail-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add -- "$THUMBNAIL_PATH"
+          git commit -m "Añade miniatura del artículo ${ARTICLE_ID}"
+          git push origin "$branch"
+          gh pr create --base main --head "$branch" \
+            --title "Miniatura del artículo ${ARTICLE_ID}" \
+            --body "Carga aislada de miniatura editorial. Solo añade `$THUMBNAIL_PATH` en `img/`. No modifica artículos, plantillas, generador ni configuración del sitio."
