@@ -48,7 +48,7 @@ jobs:
             fi
             target="img/$name"
             base64 --decode "$source" > "$target"
-            read -r format width height < <(identify -format '%m %w %h' "$target")
+            read -r format width height < <(identify -format '%m %w %h\\n' "$target")
             if [[ "$format" != "JPEG" || "$width" -lt 640 || "$height" -lt 360 ]]; then
               echo "::error::La miniatura debe ser JPEG y medir al menos 640x360: $target"
               exit 1
