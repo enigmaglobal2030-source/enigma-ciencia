@@ -8,7 +8,7 @@
 **Estado:** manual operativo oficial de ENIGMA CIENCIA; documento central, controlado y protegido.  
 **Repositorio:** `enigma-ciencia` (repositorio oficial del proyecto).  
 **Rama de referencia de producción:** `main`  
-**Última actualización:** 29 de noviembre de 2026.
+**Última actualización:** 3 de diciembre de 2026.
 
 Este documento es la referencia operativa del proyecto. Debe consultarse antes de investigar, redactar, modificar archivos, preparar publicaciones o ejecutar tareas técnicas. La memoria de una IA o una conversación anterior nunca sustituye la comprobación del estado real del repositorio.
 
@@ -320,24 +320,13 @@ La ficha es un instrumento de control; no tiene que publicarse completa en el ar
 
 ### 12.2 Texto sobre la imagen — DECISIÓN CONFIRMADA
 
-La miniatura debe conservar una imagen documental limpia, sin titulares, frases, nombres de artículos, bandas, recuadros, etiquetas ni textos adicionales sobre la escena.
+La miniatura debe ser una imagen documental limpia, sin titulares, frases, nombres de artículos, bandas, recuadros, etiquetas ni textos adicionales sobre la escena.
 
-La excepción obligatoria es el pie institucional definido en la sección 12.3. No se deben añadir otros textos.
+No se debe añadir ningún texto, logo ni pie institucional sobre la imagen.
 
-### 12.3 Identidad visual y pie institucional — DECISIÓN CONFIRMADA
+### 12.3 Imagen limpia, sin logo ni pie — DECISIÓN CONFIRMADA
 
-La identidad visual de las miniaturas corresponde exclusivamente a **ENIGMA CIENCIA**. El único identificador de marca permitido es el logo oficial de ENIGMA CIENCIA.
-
-El pie institucional debe utilizar únicamente el logo oficial de ENIGMA CIENCIA y estos textos:
-- Texto: “WEB OFICIAL ENIGMA CIENCIA”.
-- Texto: “VISÍTANOS”.
-- Dirección: `www.enigmaciencia.com`.
-
-No deformar, recolorear, redibujar ni alterar el logo oficial. No inventar versiones ni utilizar archivos de procedencia dudosa.
-
-Antes de producir o publicar cada miniatura, localizar en el repositorio el archivo original del logo de ENIGMA CIENCIA y comprobar su contenido, nombre y ubicación. La referencia de archivo `219174.jpg` debe tratarse únicamente como una pista que requiere comprobación; no asumir que el archivo sigue allí ni que continúa siendo el logo oficial vigente.
-
-La distribución, proporciones y márgenes del pie institucional deben copiarse de una miniatura oficial aprobada de ENIGMA CIENCIA disponible en el proyecto. Si no existe una referencia verificable, detenerse y solicitarla a Will en vez de improvisar.
+Las miniaturas de la web son imágenes limpias: sin logo, sin pie institucional y sin textos. Esta regla se tomó el 3 de diciembre de 2026 por decisión de Will Molina. El pie con logo y los textos de marca pertenecen a la página de Facebook y no se aplican a los artículos de la web.
 
 ### 12.4 Control de miniatura
 
@@ -346,8 +335,6 @@ Antes de aprobarla, comprobar:
 - [ ] Proporción 16:9 y dimensiones finales requeridas por el sitio.
 - [ ] Correspondencia fiel con el tema.
 - [ ] Sin datos, titulares o elementos visuales engañosos.
-- [ ] Uso exclusivo del logo oficial de ENIGMA CIENCIA.
-- [ ] Texto institucional exacto: “WEB OFICIAL ENIGMA CIENCIA”, “VISÍTANOS” y `www.enigmaciencia.com`.
 - [ ] Legibilidad y composición en tamaño pequeño y móvil.
 - [ ] Archivo ubicado en `img/`.
 - [ ] Referencia correcta en `data/articulos.json`.
@@ -399,13 +386,13 @@ No añadir llamadas a la acción de redes sociales a los artículos del sitio sa
 
 ### 15.3 Miniaturas y marca — DECISIÓN CONFIRMADA
 
-Se confirma el formato horizontal 16:9, imagen documental sin textos editoriales superpuestos y pie institucional obligatorio con el único logo oficial de ENIGMA CIENCIA y los textos especificados en la sección 12.3. La verificación de los archivos originales y de la composición de marca sigue siendo obligatoria antes de producir o publicar cada miniatura.
+Se confirma el formato horizontal 16:9 y la imagen documental sin textos ni logo sobre la escena. No se utiliza pie institucional en la web. Antes de producir o publicar cada miniatura, comprobar formato, ruta y correspondencia con el tema.
 
 ## 16. Registro de decisiones confirmadas por Will
 
 - **Identidad:** este manual, sus contenidos, procedimientos e identidad visual pertenecen únicamente a ENIGMA CIENCIA.
 - **Extensión:** medicina y salud, mínimo 2.000 palabras; otros temas científicos y tecnológicos, entre 1.200 y 1.800 palabras. El conteo excluye título, pie de imagen y fuentes. No aplicar el límite de 200 palabras a los artículos del sitio.
-- **Miniaturas:** formato horizontal 16:9, imagen documental/fotorrealista, sin textos editoriales sobre la escena y con identidad institucional exclusiva de ENIGMA CIENCIA: su logo oficial, “WEB OFICIAL ENIGMA CIENCIA”, “VISÍTANOS” y `www.enigmaciencia.com`.
+- **Miniaturas:** formato horizontal 16:9, imagen documental/fotorrealista, limpia, sin textos, sin logo y sin pie institucional. Decisión de Will Molina del 3 de diciembre de 2026.
 - **Protección:** el manual es un documento central y protegido. No se puede borrar, mover, renombrar, sustituir ni vaciar sin autorización explícita de Will Molina.
 
 **Fin del Manual Maestro de Operación — ENIGMA CIENCIA.**
@@ -456,7 +443,7 @@ Al recibir **PUBLICA**, el agente debe:
 2. Revisar el expediente y los enlaces aportados, sin rehacer la investigación completa si están verificados.
 3. Comprobar duplicados y metadatos.
 4. Redactar el artículo con las reglas de extensión y estructura vigentes.
-5. preparar la miniatura institucional y verificar logo, pie, formato, ruta y correspondencia visual.
+5. preparar la miniatura limpia y verificar formato, ruta y correspondencia visual.
 6. Actualizar solo los archivos editoriales del artículo autorizado.
 7. Revisar el diff completo, generar el preview y comprobar portada y página individual.
 8. Fusionar y desplegar el cambio editorial autorizado si todas las verificaciones son satisfactorias.
