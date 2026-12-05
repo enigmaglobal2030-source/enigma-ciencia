@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MiniMax M4: parámetros y contexto | Enigma Ciencia</title>
+  <meta name="description" content="MiniMax anunció M4 con 2,74 billones de parámetros y un millón de tokens de contexto.">
+  <link rel="canonical" href="https://enigmaciencia.com/articulo/minimax-m4-modelo-multimodal-chips-chinos">
+  <meta name="google-site-verification" content="60OQwXNBe3P9nVm1IpDHfyjJXsXt2p-ibGQ8s8H_Hz8">
+  <meta property="og:title" content="MiniMax M4: parámetros y contexto | Enigma Ciencia">
+  <meta property="og:description" content="MiniMax anunció M4 con 2,74 billones de parámetros y un millón de tokens de contexto.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://enigmaciencia.com/articulo/minimax-m4-modelo-multimodal-chips-chinos">
+  <meta property="og:image" content="/img/qwen4-max-ia.jpg">
+  <link rel="preload" as="image" href="/img/qwen4-max-ia.jpg" fetchpriority="high">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="MiniMax M4: parámetros y contexto | Enigma Ciencia">
+  <meta name="twitter:description" content="MiniMax anunció M4 con 2,74 billones de parámetros y un millón de tokens de contexto.">
+  <meta name="twitter:image" content="/img/qwen4-max-ia.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Crect x='2' y='4' width='6' height='22' rx='3' fill='%23f07150'/%3E%3Crect x='12' y='4' width='6' height='22' rx='3' fill='%2338bdf8'/%3E%3Crect x='22' y='4' width='6' height='22' rx='3' fill='%233b82f6'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Lora:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+  <script>(function(){try{if(localStorage.getItem("theme")==="dark"){document.documentElement.setAttribute("data-theme","dark")}}catch(e){}})();</script>
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    html[data-theme="dark"] body { background-color: #0b1f3a; color: #e6f0fb; }
+    html[data-theme="dark"] header { background-color: rgba(11,31,58,.95) !important; border-color: #1f3a60 !important; }
+    html[data-theme="dark"] .bg-white { background-color: #12294a !important; }
+    html[data-theme="dark"] [class*="bg-white/"] { background-color: rgba(18,41,74,.9) !important; }
+    html[data-theme="dark"] .bg-slate-50 { background-color: #0f2544 !important; }
+    html[data-theme="dark"] .bg-slate-100, html[data-theme="dark"] .bg-slate-200 { background-color: #1f3a60 !important; }
+    html[data-theme="dark"] .bg-slate-900 { background-color: #061426 !important; }
+    html[data-theme="dark"] .text-slate-900 { color: #e6f0fb !important; }
+    html[data-theme="dark"] .text-slate-700, html[data-theme="dark"] .text-slate-800 { color: #c3d3e8 !important; }
+    html[data-theme="dark"] .text-slate-600, html[data-theme="dark"] .text-slate-500 { color: #9fb4cf !important; }
+    html[data-theme="dark"] .text-slate-400 { color: #7f93ad !important; }
+    html[data-theme="dark"] .border-slate-200, html[data-theme="dark"] .border-slate-300 { border-color: #1f3a60 !important; }
+    html[data-theme="dark"] .article-body p { color: #c3d3e8; }
+    html[data-theme="dark"] .article-body h2, html[data-theme="dark"] .article-body h3, html[data-theme="dark"] .article-body strong { color: #e6f0fb; }
+    .theme-toggle { border: 1px solid #94a3b8; border-radius: 999px; padding: 4px 10px; font-size: 12px; font-weight: 700; color: #0f172a; background: transparent; cursor: pointer; white-space: nowrap; }
+    html[data-theme="dark"] .theme-toggle { color: #e6f0fb; border-color: #3b5a85; }
+    html[data-theme="dark"] [class*="text-[#0b1f3a]"], html[data-theme="dark"] [class*="text-[#0f172a]"], html[data-theme="dark"] [class*="text-[#1e1b18]"] { color: #e6f0fb !important; }
+    html[data-theme="dark"] [class*="bg-slate-200/"] { background-color: rgba(31,58,96,.75) !important; }
+    html[data-theme="dark"] .hover:bg-slate-200:hover { background-color: #2a4a75 !important; }
+    body { font-family: 'Inter', sans-serif; background-color: #f1f5f9; color: #0b1f3a; }
+    .editorial-serif { font-family: 'Lora', serif; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .article-body p { margin-bottom: 1.5rem; line-height: 1.85; font-size: 1.125rem; color: #334155; }
+    .article-body h2, .article-body h3 { font-family: 'Lora', serif; font-weight: 700; color: #0f172a; margin-top: 2.5rem; margin-bottom: 1rem; }
+    .article-body h2 { font-size: 1.75rem; }
+    .article-body h3 { font-size: 1.5rem; }
+    .article-body strong { color: #0f172a; }
+    .article-body a { color: #0284c7; text-decoration: underline; }
+    img { max-width: 100%; height: auto; display: block; }
+    .article-card { content-visibility: auto; contain-intrinsic-size: 420px; }
+    img[src*="/thumb/"], img[src*="placehold.co"], img[src*="upload.wikimedia.org"] { max-height: 280px; width: 100%; object-fit: cover; }
+    @media (min-width: 768px) { img[src*="/thumb/"], img[src*="placehold.co"], img[src*="upload.wikimedia.org"] { max-height: 420px; } }
+  </style>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6763372649272480" crossorigin="anonymous"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-VCJDRN3D3Y"></script>
+  <script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-VCJDRN3D3Y');</script>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#0284c7">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon-180.png">
+  <script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js");</script>
+  <script>document.addEventListener("DOMContentLoaded",function(){var b=document.getElementById("theme-toggle");if(!b)return;function isDark(){return document.documentElement.getAttribute("data-theme")==="dark"}function sync(){var d=isDark();b.textContent=d?"Modo claro":"Modo oscuro";b.setAttribute("aria-label",d?"Cambiar a modo claro":"Cambiar a modo oscuro")}sync();b.addEventListener("click",function(){var d=isDark();if(d){document.documentElement.removeAttribute("data-theme")}else{document.documentElement.setAttribute("data-theme","dark")}try{localStorage.setItem("theme",d?"light":"dark")}catch(e){}sync()})});</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"NewsArticle","headline":"MINIMAX PRESENTA M4, UN MODELO MULTIMODAL DE 2,74 BILLONES DE PARÁMETROS","description":"MiniMax anunció M4 con 2,74 billones de parámetros y un millón de tokens de contexto.","image":["/img/qwen4-max-ia.jpg"],"datePublished":"2026-12-05","dateModified":"2026-12-05","author":{"@type":"Organization","name":"Enigma Ciencia"},"publisher":{"@type":"Organization","name":"Enigma Ciencia","email":"enigmaglobal2030@gmail.com"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://enigmaciencia.com/articulo/minimax-m4-modelo-multimodal-chips-chinos"}}</script>
+</head>
+<body class="min-h-screen flex flex-col">
+
+<header class="sticky top-0 z-50 bg-[#f1f5f9]/95 backdrop-blur border-b border-slate-200">
+  <div class="max-w-7xl mx-auto px-4 sm:px-8 py-3 sm:py-0 sm:h-20 flex flex-wrap items-center justify-between gap-y-2">
+    <a href="/" class="flex items-center space-x-3" aria-label="Enigma Ciencia, inicio">
+      <div class="flex items-center space-x-1 h-6">
+        <div class="w-1.5 h-full bg-[#f07150] rounded-full -skew-x-12"></div>
+        <div class="w-1.5 h-full bg-[#38bdf8] rounded-full -skew-x-12"></div>
+        <div class="w-1.5 h-full bg-[#3b82f6] rounded-full -skew-x-12"></div>
+      </div>
+      <span class="text-sm sm:text-xl font-black tracking-tight text-slate-900 font-mono uppercase">Enigma Ciencia</span>
+    </a>
+    <nav class="flex flex-wrap gap-y-2 w-full sm:w-auto items-center justify-between sm:justify-end gap-x-4 sm:gap-x-6 text-xs sm:text-sm font-semibold text-slate-700">
+      <a href="/#articulos" class="hover:text-[#0284c7]">Artículos</a>
+      <a href="/acerca" class="hover:text-[#0284c7]">Acerca</a>
+      <a href="/criterios-editoriales" class="hover:text-[#0284c7]">Criterios editoriales</a>
+      <a href="/contacto" class="hover:text-[#0284c7]">Contacto</a>
+      <a href="https://www.facebook.com/profile.php?id=61581561126366" target="_blank" rel="noopener noreferrer" class="text-[#1877F2] hover:underline">Facebook</a>
+      <a href="https://www.youtube.com/channel/UC3ipBC64xkxwqhT9S4ZBRfA" target="_blank" rel="noopener noreferrer" class="text-[#FF0000] hover:underline">YouTube</a>
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Cambiar a modo oscuro">Modo oscuro</button>
+    </nav>
+  </div>
+</header>
+<main class="max-w-3xl mx-auto px-4 sm:px-8 py-10 sm:py-14 w-full">
+  <nav class="text-xs text-slate-500 mb-6"><a href="/" class="hover:text-[#0284c7]">Inicio</a> / <span>Inteligencia Artificial</span></nav>
+  <article>
+    <header class="space-y-3 mb-6">
+      <span class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-sky-100 text-[#0284c7]">Inteligencia Artificial</span>
+      <h1 class="editorial-serif text-3xl sm:text-5xl font-bold text-slate-900 leading-tight">MINIMAX PRESENTA M4, UN MODELO MULTIMODAL DE 2,74 BILLONES DE PARÁMETROS</h1>
+      <p class="flex items-center gap-2 text-sm font-semibold text-green-600"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path stroke-linecap="round" d="M12 7v5l3 2"></path></svg>6 minutos de lectura</p>
+      <p class="text-sm text-slate-500">MiniMax anunció M4 con 2,74 billones de parámetros totales, 66.000 millones activos por token y una ventana de un millón de tokens. Sus comparaciones en chips chinos son afirmaciones de la empresa, no benchmarks independientes.</p>
+      <time datetime="2026-12-05" class="block text-xs font-mono text-slate-500">5 DIC 2026 · Enigma Ciencia</time>
+    </header>
+    <div class="mb-6"><button type="button" id="escuchar" class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-slate-300 bg-white text-slate-700 hover:border-[#0284c7] hover:text-[#0284c7] text-sm font-semibold">Escuchar artículo</button></div>
+    <figure class="mb-8"><div class="rounded-2xl overflow-hidden shadow-sm"><img src="/img/qwen4-max-ia.jpg" alt="MINIMAX PRESENTA M4, UN MODELO MULTIMODAL DE 2,74 BILLONES DE PARÁMETROS" class="w-full h-80 object-cover" width="800" height="600" loading="eager" fetchpriority="high" decoding="async" onerror="this.src='https://placehold.co/800x600/f1f5f9/334155?text=Inteligencia%20Artificial'"></div><figcaption class="text-slate-500 mt-2" style="font-size:9px;line-height:1.3">Ilustración conceptual de IA y red de cómputo; no es una fotografía del hardware de MiniMax.</figcaption></figure>
+    
+    <div class="article-body"><h3>El anuncio</h3><p>MiniMax presentó el 3 de diciembre de 2026 M4, un modelo que la empresa describe como nativamente multimodal y diseñado para trabajar bajo restricciones de cómputo. La publicación reúne arquitectura, demostraciones, evaluaciones internas y afirmaciones sobre chips chinos. El dato principal está confirmado por la página oficial; la interpretación de superioridad general todavía no.</p><h3>Escala</h3><p>MiniMax informa 2,74 billones de parámetros totales, 66.000 millones activos por token y una ventana de contexto de un millón de tokens. Lo presenta para código, conocimiento especializado, diseño de chips, finanzas, 3D, videojuegos, vídeo y uso de ordenador. En un modelo de mezcla de expertos, parámetros totales y activos son descripciones arquitectónicas, no una medida directa de inteligencia.</p><h3>¿Qué se ha logrado?</h3><p>El avance concreto es la presentación oficial de un sistema de gran escala y su disponibilidad anunciada por API, M Plan y MiniMax Code. La compañía muestra un navegador escrito desde cero, escenas 3D, juegos y vídeo generados mediante código. Son demostraciones seleccionadas por el fabricante: ilustran posibilidades, pero no reemplazan pruebas controladas de exactitud y fiabilidad.</p><h3>Eficiencia</h3><p>M4 incorpora, según MiniMax, MSA2, una atención dispersa con consultas múltiples compartidas, bloques dispersos, índices comprimidos y predicción anticipada. La empresa afirma que sus 68 capas reducen cuatro veces la caché de claves y valores por token frente a la versión anterior, y elevan 4,48 veces el prellenado y ocho veces la decodificación.</p><h3>Memoria</h3><p>MFlashKV acompaña a MSA2 y desplaza a SSD gran parte de la caché durante la decodificación, conservando en HBM los bloques activos e índices. La idea es reducir la dependencia de memoria de alto ancho de banda, especialmente con contextos largos. El rendimiento real dependerá de la latencia de almacenamiento, el software, la longitud de las entradas y el número de solicitudes concurrentes.</p><h3>Chips chinos</h3><p>MiniMax afirma que M4 puede utilizar Huawei Ascend 950DT y T-Head Zhenwu M890 SuperNode. También asegura que, a 100 tokens por segundo, M4 sobre Huawei 950DT logra tres veces el throughput de Kimi K3.1 sobre NVIDIA GB300. La comparación es una afirmación del fabricante, con configuraciones distintas y datos de referencia citados a SemiAnalysis; no es un benchmark independiente ni prueba que un chip supere universalmente al otro.</p><h3>Cómo leer la cifra</h3><p>Para reproducir un throughput hay que conocer lote, longitudes de entrada y salida, cuantización, software, número de usuarios y definición exacta de la medición. Cambiar modelo y hardware a la vez mezcla efectos del algoritmo y de la plataforma. Una cifra puede ser válida en su protocolo y no trasladarse a otros escenarios.</p><h3>Aprendizaje</h3><p>MiniMax dice haber dedicado cerca del 20 % del cómputo de preentrenamiento al aprendizaje por refuerzo y haber entrenado especialistas en 28 dominios antes de integrarlos. Comunica 38,2 en Posttrain Bench v1.2. Sin protocolo completo, conjuntos auditables y comparadores externos, la puntuación debe tratarse como un resultado declarado por la empresa.</p><h3>Contexto largo</h3><p>Un millón de tokens puede servir para documentos y código extensos, pero aceptar una entrada larga no demuestra que el modelo encuentre cada dato con igual precisión. Las pruebas deberían medir recuperación, distractores, posición de la información y coste. La ventana tampoco implica memoria permanente entre sesiones ni revela por sí sola la política de retención de datos.</p><h3>Capacidades y riesgos</h3><p>El anuncio contiene afirmaciones sobre seguridad informática y vulnerabilidades observadas durante el desarrollo. Son evaluaciones internas y no deben convertirse en la conclusión de que M4 puede comprometer sistemas reales. Del mismo modo, una demostración con Blender, un navegador o un entorno de código depende de herramientas, permisos y pruebas específicas.</p><h3>Precio</h3><p>MiniMax comunica 0,80 dólares por millón de tokens de entrada, 3,10 por millón de salida y 0,05 por millón de entrada en caché. El coste final depende del volumen y la longitud del contexto. Los precios y funciones pueden variar según producto, región y límites de uso.</p><h3>RIGOR CIENTÍFICO:</h3><p>M4 fue anunciado con 2,74 billones de parámetros, multimodalidad y contexto de un millón de tokens. Las mejoras de atención, la compatibilidad con chips y las cifras de rendimiento proceden principalmente de MiniMax. La comparación de tres veces el throughput debe atribuirse al fabricante. El anuncio demuestra una propuesta técnica y comercial, pero no permite afirmar superioridad general ni validar externamente todas sus demostraciones.</p><p>En los tres casos, la utilidad práctica depende de datos que todavía no están publicados por completo. Un anuncio describe una intención y puede incluir métricas internas, pero no sustituye una evaluación externa. Las comparaciones deben conservar su contexto: hardware, población, diseño, denominador, fecha y método. Si falta uno de esos elementos, la cifra no debe convertirse en una conclusión general.</p><h3>Qué debe comprobarse</h3><p>Una evaluación externa tendría que publicar los conjuntos de prueba, instrucciones, versión, precisión numérica y hardware. También debería separar velocidad de calidad: responder rápido no demuestra corrección, completitud o seguridad. Las comparaciones con modelos propietarios deben indicar si hubo herramientas, recuperación documental o acceso a internet.</p><p>La capacidad multimodal requiere controles propios. No basta con aceptar imágenes, audio o vídeo; hay que medir si el sistema identifica objetos, lee tablas, interpreta diagramas y reconoce incertidumbre. Las demostraciones creativas muestran posibilidades, pero no prueban fiabilidad profesional.</p><p>El contexto de un millón de tokens tiene costes: una entrada extensa puede aumentar tiempo, memoria y precio aunque el sistema la procese. En aplicaciones reales habrá que decidir qué información incluir, cómo eliminar datos sensibles y cómo evitar que se confundan documentos antiguos con instrucciones vigentes.</p><p>La propuesta de co-diseño entre modelo y hardware puede ser importante para la infraestructura china. Aun así, una demostración puntual no informa sobre fabricación, mantenimiento, escalabilidad ni rendimiento sostenido. Esas preguntas requieren mediciones repetidas y documentación independiente.</p><h3>Uso responsable</h3><p>En la práctica, los usuarios deben valorar exactitud, trazabilidad, privacidad y estabilidad además de velocidad. Un sistema rápido que inventa una fuente o interpreta mal una instrucción puede ser menos útil que uno más lento y verificable. Esas dimensiones no quedan resueltas por la cifra de parámetros ni por el throughput.</p><p>La ventana de contexto describe cuánto material puede estar disponible en una ejecución, no una memoria personal permanente. Tampoco informa por sí sola de cómo se conservan las conversaciones. Para usos profesionales serán necesarios controles de acceso, eliminación de datos y verificación humana.</p><p>El lanzamiento de M4 muestra la presión por aprovechar hardware diverso mediante cambios de arquitectura. Su importancia tecnológica podrá juzgarse mejor cuando evaluadores externos reproduzcan sus cifras en cargas comparables y publiquen no solo la velocidad, sino también calidad y coste total.</p><h3>Qué no permite concluir</h3><p>El anuncio no permite concluir que M4 sea el mejor modelo para cada usuario, que sus demostraciones sean reproducibles sin herramientas o que sus cifras de hardware se mantengan en toda carga. Tampoco permite tratar las afirmaciones de seguridad como auditorías públicas. Esas cuestiones requieren pruebas independientes, publicación de métodos y comparación en igualdad de condiciones.</p><p>La disponibilidad comercial es un paso distinto de la validación científica. Un usuario puede acceder a una API y aun así necesitar revisar cada salida, especialmente en código, finanzas y conocimiento especializado. La escala anunciada es significativa, pero la calidad debe juzgarse tarea por tarea.</p><p>Por tanto, M4 debe cubrirse como un lanzamiento tecnológico con datos de fabricante. Su interés está en combinar una arquitectura de gran escala con técnicas para reducir memoria y aprovechar hardware heterogéneo. La verificación independiente decidirá cuánto de esa promesa se mantiene fuera del entorno de MiniMax.</p><p>Esto también permite separar la novedad científica de la publicidad del producto. El anuncio ofrece una hipótesis de eficiencia que deberá contrastarse con tareas públicas y con mediciones de terceros. Mientras tanto, la atribución correcta protege al lector de confundir una demostración comercial con una prueba neutral.</p></div>
+    <div class="mt-10 p-6 bg-slate-50 border border-slate-200 rounded-2xl space-y-2">
+      <h2 class="text-xs uppercase tracking-wider font-bold text-[#0284c7]">Fuentes</h2>
+      <p class="text-sm text-slate-600" style="overflow-wrap:anywhere">MiniMax, anuncio oficial: https://www.minimax.io/blog/m4
+Repositorio técnico enlazado: https://github.com/MiniMax-AI/MiniMax-M4
+La comparación de throughput frente a Kimi K3.1 se atribuye a MiniMax.</p>
+    </div>
+    
+    <div class="mt-8 flex flex-wrap items-center gap-2">
+      <span class="text-xs font-bold uppercase tracking-wider text-slate-500 mr-1">Compartir</span>
+      <a href="https://wa.me/?text=MINIMAX%20PRESENTA%20M4%2C%20UN%20MODELO%20MULTIMODAL%20DE%202%2C74%20BILLONES%20DE%20PAR%C3%81METROS%20https%3A%2F%2Fenigmaciencia.com%2Farticulo%2Fminimax-m4-modelo-multimodal-chips-chinos" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-3 py-1.5 rounded-full border border-slate-300 bg-white text-slate-700 hover:border-[#0284c7] hover:text-[#0284c7] text-xs font-semibold">WhatsApp</a>
+      <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fenigmaciencia.com%2Farticulo%2Fminimax-m4-modelo-multimodal-chips-chinos" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-3 py-1.5 rounded-full border border-slate-300 bg-white text-slate-700 hover:border-[#0284c7] hover:text-[#0284c7] text-xs font-semibold">Facebook</a>
+      <a href="https://twitter.com/intent/tweet?text=MINIMAX%20PRESENTA%20M4%2C%20UN%20MODELO%20MULTIMODAL%20DE%202%2C74%20BILLONES%20DE%20PAR%C3%81METROS&url=https%3A%2F%2Fenigmaciencia.com%2Farticulo%2Fminimax-m4-modelo-multimodal-chips-chinos" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-3 py-1.5 rounded-full border border-slate-300 bg-white text-slate-700 hover:border-[#0284c7] hover:text-[#0284c7] text-xs font-semibold">X</a>
+      <a href="mailto:?subject=MINIMAX%20PRESENTA%20M4%2C%20UN%20MODELO%20MULTIMODAL%20DE%202%2C74%20BILLONES%20DE%20PAR%C3%81METROS&body=https%3A%2F%2Fenigmaciencia.com%2Farticulo%2Fminimax-m4-modelo-multimodal-chips-chinos" class="inline-flex items-center px-3 py-1.5 rounded-full border border-slate-300 bg-white text-slate-700 hover:border-[#0284c7] hover:text-[#0284c7] text-xs font-semibold">Correo</a>
+      <button type="button" data-copy="https://enigmaciencia.com/articulo/minimax-m4-modelo-multimodal-chips-chinos" class="copy-link inline-flex items-center px-3 py-1.5 rounded-full border border-slate-300 bg-white text-slate-700 hover:border-[#0284c7] hover:text-[#0284c7] text-xs font-semibold">Copiar enlace</button>
+      <button type="button" data-native="https://enigmaciencia.com/articulo/minimax-m4-modelo-multimodal-chips-chinos" data-title="MINIMAX PRESENTA M4, UN MODELO MULTIMODAL DE 2,74 BILLONES DE PARÁMETROS" class="native-share hidden inline-flex items-center px-3 py-1.5 rounded-full border border-slate-300 bg-white text-slate-700 hover:border-[#0284c7] hover:text-[#0284c7] text-xs font-semibold">Compartir</button>
+    </div>
+    <script>
+      document.querySelectorAll('.copy-link').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var url = b.getAttribute('data-copy');
+          var done = function () { b.textContent = 'Enlace copiado'; };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(done, function () {});
+          }
+        });
+      });
+      var nb = document.querySelector('.native-share');
+      if (nb && navigator.share) {
+        nb.classList.remove('hidden');
+        nb.addEventListener('click', function () {
+          navigator.share({ title: nb.getAttribute('data-title'), url: nb.getAttribute('data-native') }).catch(function () {});
+        });
+      }
+    </script>
+    <script>(function(){var b=document.getElementById("escuchar");var synth=window.speechSynthesis;if(!b||!synth||!("SpeechSynthesisUtterance" in window)){if(b)b.remove();return;}var leyendo=false,cola=[],indice=0,vozActual=null,esperaVoces=null;function texto(){var c=document.querySelector(".article-body");var h=document.querySelector("article h1");return (h?h.innerText+". ":"")+(c?c.innerText:"");}function estado(listo){leyendo=listo;b.textContent=listo?"Detener lectura":"Escuchar artículo";b.setAttribute("aria-label",b.textContent);}function parar(){cola=[];indice=0;vozActual=null;if(esperaVoces){clearTimeout(esperaVoces);esperaVoces=null;}synth.cancel();estado(false);}function vozEspanol(){var voces=synth.getVoices()||[];if(!voces.length)return null;var preferidas=["es-MX","es-419","es-US","es-ES","es"];for(var i=0;i<preferidas.length;i++){var exacta=voces.find(function(x){return (x.lang||"").toLowerCase()===preferidas[i].toLowerCase();});if(exacta)return exacta;}return voces.find(function(x){return /^es([-_]|$)/i.test(x.lang||"");})||null;}function dividirLargo(s){var limpio=s.trim();if(limpio.length<=260)return [limpio];var partes=limpio.split(/(?<=[,;:])\s+/),salida=[],actual="";partes.forEach(function(p){if(actual&&(actual+" "+p).length>220){salida.push(actual.trim());actual=p;}else{actual=(actual+" "+p).trim();}});if(actual)salida.push(actual.trim());if(salida.length>1)return salida;var palabras=limpio.split(/\s+/),trozos=[],bloque="";palabras.forEach(function(p){if(bloque&&(bloque+" "+p).length>220){trozos.push(bloque.trim());bloque=p;}else{bloque=(bloque+" "+p).trim();}});if(bloque)trozos.push(bloque.trim());return trozos;}function fragmentos(t){var frases=t.replace(/\s+/g," ").trim().match(/[^.!?…]+[.!?…]+(?:["»”')\]]+)?|[^.!?…]+$/g)||[];var salida=[];frases.forEach(function(f){dividirLargo(f).forEach(function(p){if(p)salida.push(p);});});return salida;}function siguiente(){if(!leyendo||indice>=cola.length){estado(false);return;}var u=new SpeechSynthesisUtterance(cola[indice++]);vozActual=vozActual||vozEspanol();u.lang=vozActual&&vozActual.lang||"es-MX";if(vozActual)u.voice=vozActual;u.rate=0.92;u.pitch=1;u.volume=1;u.onend=function(){window.setTimeout(siguiente,90);};u.onerror=function(){if(leyendo){window.setTimeout(siguiente,120);}};synth.speak(u);window.setTimeout(function(){if(leyendo&&synth.paused)synth.resume();},180);}function iniciar(){vozActual=vozEspanol();if(!vozActual&&!synth.getVoices().length){esperaVoces=setTimeout(iniciar,250);return;}cola=fragmentos(texto());indice=0;estado(true);siguiente();}function hablar(){try{parar();iniciar();}catch(e){parar();}}b.addEventListener("click",function(){if(leyendo||synth.speaking||synth.paused){parar();}else{hablar();}});if(synth.addEventListener)synth.addEventListener("voiceschanged",function(){if(leyendo&&!vozActual){vozActual=vozEspanol();}});})();</script>
+  </article>
+  
+  <section class="max-w-3xl mx-auto mt-16 space-y-6">
+    <h2 class="editorial-serif text-2xl font-bold text-slate-900">Más sobre Inteligencia Artificial</h2>
+    <ul class="space-y-4">
+      <li><a href="/articulo/corea-sur-ai-for-all-servicio-publico-inteligencia-artificial" class="block p-5 bg-white rounded-2xl border border-slate-200 hover:border-[#0284c7]/50">
+        <span class="text-xs font-mono text-slate-400">5 DIC 2026</span>
+        <span class="block editorial-serif text-lg font-bold text-slate-900 mt-1">COREA DEL SUR ANUNCIA “AI FOR ALL”, UN SERVICIO PÚBLICO DE INTELIGENCIA ARTIFICIAL</span>
+      </a></li><li><a href="/articulo/prodit-ia-diseno-proteinas-funciones-predichas-multiples-estados" class="block p-5 bg-white rounded-2xl border border-slate-200 hover:border-[#0284c7]/50">
+        <span class="text-xs font-mono text-slate-400">30 NOV 2026</span>
+        <span class="block editorial-serif text-lg font-bold text-slate-900 mt-1">UNA INTELIGENCIA ARTIFICIAL DISEÑA PROTEÍNAS CON FUNCIONES PREDICHAS POR COMPUTADORA Y DOS FORMAS DISTINTAS</span>
+      </a></li><li><a href="/articulo/computacion-reservorio-ondas-espin-voz-98-por-ciento" class="block p-5 bg-white rounded-2xl border border-slate-200 hover:border-[#0284c7]/50">
+        <span class="text-xs font-mono text-slate-400">29 NOV 2026</span>
+        <span class="block editorial-serif text-lg font-bold text-slate-900 mt-1">UN CRISTAL QUE HACE COMPUTACIÓN CON ONDAS DE ESPÍN RECONOCE VOZ SIN PREPROCESAR EL AUDIO</span>
+      </a></li>
+    </ul>
+  </section>
+  <p class="mt-12"><a href="/" class="text-sm font-semibold text-[#0284c7] hover:underline">← Volver a todos los artículos</a></p>
+</main>
+
+<footer class="bg-slate-900 text-slate-300 mt-20 py-12 px-4 sm:px-8 border-t border-slate-800">
+  <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
+    <div>
+      <span class="text-base font-bold text-white uppercase tracking-wider font-mono">Enigma Ciencia</span>
+      <p class="text-xs text-slate-400 mt-1">Edición oficial EnigmaGlobal.</p>
+      <p class="text-xs text-sky-400 mt-1 font-mono">enigmaglobal2030@gmail.com</p>
+    </div>
+    <div class="text-center text-sm text-slate-400">
+      <p>© 2026 Enigma Ciencia. Todos los derechos reservados.</p>
+      <p class="text-xs text-[#0284c7] mt-1">Divulgación científica rigurosa y accesible.</p>
+    </div>
+    <nav class="flex justify-center md:justify-end space-x-6 text-sm text-slate-400">
+      <a href="/acerca" class="hover:text-white">Acerca</a>
+      <a href="/criterios-editoriales" class="hover:text-white">Criterios editoriales</a>
+      <a href="/contacto" class="hover:text-white">Contacto</a>
+      <a href="/privacidad" class="hover:text-white">Privacidad</a>
+      <a href="/terminos-de-uso" class="hover:text-white">Términos de uso</a>
+      <a href="/publicidad" class="hover:text-white">Publicidad</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
