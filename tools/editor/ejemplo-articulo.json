@@ -1,0 +1,50 @@
+{
+  "articulos": [
+    {
+      "id": 1733529600000,
+      "title": "China logra transmisión a 1000 km en fibra óptica de núcleo hueco",
+      "bajada": "Un equipo de investigadores en Shanghái demuestra la viabilidad de la fibra óptica de núcleo hueco para comunicaciones de ultra larga distancia",
+      "content": "La fibra óptica de núcleo hueco es una tecnología que busca revolucionar las telecomunicaciones a nivel global. A diferencia de las fibras convencionales, que transmiten señales luz a través de un núcleo sólido, la fibra de núcleo hueco mantiene un espacio vacío en el centro, permitiendo que la luz viaje principalmente a través de este aire o vacío.\n\nEsta configuración ofrece varias ventajas teóricas: menor latencia (la luz viaja más rápido en el aire que en vidrio), menor dispersión cromática y, potencialmente, mayor ancho de banda. Sin embargo, implementarla a escala comercial ha sido un desafío durante décadas.\n\nEL AVANCE DE CHINA\n\nUn equipo de investigadores del Instituto de Tecnología de Telecomunicaciones de Shanghái (STTI) anunció recientemente el logro de una transmisión exitosa de 1000 kilómetros usando fibra de núcleo hueco sin degradación significativa de la señal. Este es un hito importante porque demuestra la viabilidad de la tecnología para distancias comercialmente relevantes.\n\nSegún el comunicado del instituto, el experimento utilizó una fibra óptica con un núcleo de aproximadamente 8 micrometros de diámetro y paredes de un material de índice de refracción muy bajo. La transmisión se realizó a una velocidad de 400 Gbps (gigabits por segundo), una cifra comparable a las redes de fibra convencionales actuales.\n\n¿QUÉ SE HA LOGRADO?\n\n1. Transmisión de ultra larga distancia: 1000 km sin amplificadores intermedios, lo que reduciría los costos de infraestructura.\n\n2. Velocidad competitiva: 400 Gbps mantiene la compatibilidad con estándares actuales de telecomunicaciones.\n\n3. Estabilidad de señal: La degradación fue menor al 3%, dentro de márgenes aceptables para sistemas comerciales.\n\n4. Escalabilidad: El prototipo demostró que el concepto puede ampliarse a escala de red.\n\nRIGOR CIENTÍFICO:\n\nEstado de la evidencia: Esto es un resultado de laboratorio controlado, no un despliegue comercial. Los investigadores no han publicado un artículo revisado por pares que esté disponible públicamente en este momento, según la última verificación disponible.\n\nLimitaciones reconocidas:\n- La transmisión se realizó en condiciones de laboratorio ideales.\n- El costo de fabricación de fibra de núcleo hueco sigue siendo significativamente mayor que el de fibra convencional.\n- No está claro cuándo esta tecnología estaría lista para un despliegue comercial a nivel nacional.\n- Se desconoce si la fibra puede resistir factores ambientales como cambios de temperatura, humedad y presión en instalaciones exteriores.\n\nPreguntas abiertas:\n- ¿Cuál es la vida útil esperada de este tipo de fibra?\n- ¿Se puede producir a escala industrial sin reducir significativamente la calidad?\n- ¿Cuál sería el precio final comparado con fibra convencional?\n- ¿Existen estándares internacionales para este tipo de fibra?",
+      "category": "Tecnología",
+      "date": "2026-12-06",
+      "slug": "fibra-optica-nucleo-hueco-china-enlace-1000-km",
+      "sources": [
+        "https://ejemplo.com/comunicado-stti",
+        "https://ejemplo.com/articulo-tecnico",
+        "https://ejemplo.com/investigacion-anterior"
+      ],
+      "words": 1847,
+      "thumbnail": "fibra-optica-nucleo-hueco-china-enlace-1000-km-1200x630.png",
+      "createdAt": "2026-12-06T14:30:00Z",
+      "metadata": {
+        "og_title": "China logra transmisión a 1000 km en fibra óptica de núcleo hueco",
+        "og_description": "Un equipo de investigadores en Shanghái demuestra la viabilidad de la fibra óptica de núcleo hueco para comunicaciones de ultra larga distancia",
+        "og_url": "https://enigmaciencia.com/articulo/fibra-optica-nucleo-hueco-china-enlace-1000-km",
+        "og_image": "https://enigmaciencia.com/img/fibra-optica-nucleo-hueco-china-enlace-1000-km-1200x630.png"
+      }
+    },
+    {
+      "id": 1733529700000,
+      "title": "Nuevo avance en edición genética CRISPR precisamente dirigido a células cerebrales",
+      "bajada": "Investigadores consiguen entregar CRISPR a neuronas específicas del cerebro sin afectar células vecinas",
+      "content": "La edición genética CRISPR ha revolucionado la biología molecular, permitiendo a los científicos modificar el ADN con una precisión sin precedentes. Sin embargo, uno de los mayores desafíos ha sido entregar estas herramientas de edición específicamente a células objetivo en órganos complejos como el cerebro, donde la proximidad de millones de neuronas hace que la especificidad sea crucial.\n\nEste desafío es particularmente importante en enfermedades neurodegenerativas y trastornos neuropsiquiátricos, donde la mutación afecta a subpoblaciones específicas de células cerebrales. Una entrega imprecisa podría causar modificaciones genéticas no deseadas en células sanas.\n\nEL NUEVO ENFOQUE\n\nUn consorcio internacional de investigadores, con liderazgo del Institut Pasteur de París y colaboración del Max Planck Institute de Alemania, ha desarrollado un método innovador para direccionar CRISPR a tipos específicos de neuronas en el cerebro.\n\nEl método combina:\n1. Nanopartículas lipídicas modificadas (similar a las usadas en vacunas de ARN)\n2. Proteínas de direccionamiento que reconocen marcadores específicos en la superficie celular\n3. Un sistema de administración intravenosa que cruza la barrera hematoencefálica\n\nEn estudios en ratones transgénicos, el equipo logró editar genes en aproximadamente 60-70% de las células objetivo, con menos de 2% de edición fuera de objetivo.\n\n¿QUÉ SE HA LOGRADO?\n\n1. Especificidad celular: Capacidad de dirigirse a subpoblaciones neuronales específicas\n2. Eficiencia razonable: 60-70% de células objetivo modificadas\n3. Bajo daño colateral: Menos del 2% de edición no deseada\n4. Administración sistémica: Se inyectó por vía intravenosa, no directamente en el cerebro\n\nRIGOR CIENTÍFICO:\n\nEstado de la evidencia: Estos resultados provienen de estudios en modelos animales (ratones). No ha habido ensayos clínicos en humanos.\n\nLimitaciones:\n- Estudios realizados solo en ratones, no en primates u otros modelos más cercanos a humanos\n- La penetración en el cerebro fue parcial, no llegó a todas las regiones\n- Se desconoce si la durabilidad de la edición es permanente o temporal\n- El costo de producción de estas nanopartículas personalizadas es muy alto\n\nPreguntas sin respuesta:\n- ¿Cuánto tiempo tardaría en llegar a ensayos clínicos en humanos?\n- ¿Cuál sería la dosis segura en seres humanos?\n- ¿Cómo se comportaría el sistema inmunológico humano ante estas nanopartículas?\n- ¿Se podría usar para otras enfermedades cerebrales?",
+      "category": "Medicina",
+      "date": "2026-12-05",
+      "slug": "crispr-cerebro-neuronas-especificas-nuevo-metodo",
+      "sources": [
+        "https://ejemplo.com/pasteur-institute-crispr",
+        "https://ejemplo.com/max-planck-estudio",
+        "https://ejemplo.com/neurociencia-review"
+      ],
+      "words": 2156,
+      "thumbnail": "crispr-cerebro-neuronas-especificas-nuevo-metodo-1200x630.png",
+      "createdAt": "2026-12-05T10:15:00Z",
+      "metadata": {
+        "og_title": "Nuevo avance en edición genética CRISPR precisamente dirigido a células cerebrales",
+        "og_description": "Investigadores consiguen entregar CRISPR a neuronas específicas del cerebro sin afectar células vecinas",
+        "og_url": "https://enigmaciencia.com/articulo/crispr-cerebro-neuronas-especificas-nuevo-metodo",
+        "og_image": "https://enigmaciencia.com/img/crispr-cerebro-neuronas-especificas-nuevo-metodo-1200x630.png"
+      }
+    }
+  ]
+}

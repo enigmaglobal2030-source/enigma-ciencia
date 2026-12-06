@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ENIGMA CIENCIA - Gestor Editorial</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        * { box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        .tab-btn.active { @apply bg-blue-600 text-white; }
+        .card { @apply bg-white rounded-lg shadow-md p-6 mb-4; }
+        .input-field { @apply w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500; }
+        .btn { @apply px-4 py-2 rounded-lg font-medium transition-all cursor-pointer; }
+        .btn-primary { @apply bg-blue-600 text-white hover:bg-blue-700; }
+        .btn-secondary { @apply bg-gray-300 text-gray-800 hover:bg-gray-400; }
+        .btn-success { @apply bg-green-600 text-white hover:bg-green-700; }
+        .btn-danger { @apply bg-red-600 text-white hover:bg-red-700; }
+        .alert { @apply p-4 rounded-lg mb-4; }
+        .alert-info { @apply bg-blue-100 text-blue-800 border border-blue-300; }
+        .alert-success { @apply bg-green-100 text-green-800 border border-green-300; }
+        .alert-error { @apply bg-red-100 text-red-800 border border-red-300; }
+        .alert-warning { @apply bg-yellow-100 text-yellow-800 border border-yellow-300; }
+        .modal { @apply fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden; }
+        .modal.active { @apply flex; }
+        .modal-content { @apply bg-white rounded-lg p-8 max-w-2xl w-full max-h-96 overflow-y-auto; }
+        .thumbnail-preview { @apply w-full max-w-sm border-2 border-gray-300 rounded-lg; }
+        .source-item { @apply flex items-center justify-between bg-gray-50 p-3 rounded-lg mb-2; }
+        table { @apply w-full border-collapse; }
+        th, td { @apply border border-gray-300 px-4 py-2 text-left; }
+        th { @apply bg-gray-200 font-semibold; }
+        tr:hover { @apply bg-gray-50; }
+        .status-badge { @apply inline-block px-3 py-1 rounded-full text-sm font-medium; }
+        .status-valid { @apply bg-green-100 text-green-800; }
+        .status-invalid { @apply bg-red-100 text-red-800; }
+        .status-duplicate { @apply bg-orange-100 text-orange-800; }
+    </style>
+</head>
+<body class="bg-gray-100">
+    <div class="min-h-screen">
+        <!-- Header -->
+        <div class="bg-gradient-to-r from-blue-600 to-blue-800 text-white shadow-lg">
+            <div class="max-w-6xl mx-auto px-4 py-6">
+                <h1 class="text-4xl font-bold">ENIGMA CIENCIA</h1>
+                <p class="text-blue-100">Gestor Editorial Profesional</p>
+            </div>
+        </div>
+
+        <!-- Main Container -->
+        <div class="max-w-6xl mx-auto px-4 py-8">
+            <!-- Tabs Navigation -->
+            <div class="flex gap-2 mb-6 border-b-2 border-gray-300 overflow-x-auto">
+                <button class="tab-btn active bg-blue-600 text-white px-4 py-2 rounded-t-lg" onclick="switchTab('paste')">📋 Pegar Artículo</button>
+                <button class="tab-btn bg-gray-300 text-gray-800 px-4 py-2 rounded-t-lg" onclick="switchTab('verify')">✓ Verificar Fuentes</button>
+                <button class="tab-btn bg-gray-300 text-gray-800 px-4 py-2 rounded-t-lg" onclick="switchTab('duplicates')">⚠️ Duplicados</button>
+                <button class="tab-btn bg-gray-300 text-gray-800 px-4 py-2 rounded-t-lg" onclick="switchTab('thumbnail')">🖼️ Miniaturas</button>
+                <button class="tab-btn bg-gray-300 text-gray-800 px-4 py-2 rounded-t-lg" onclick="switchTab('preview')">👁️ Vista Previa</button>
+                <button class="tab-btn bg-gray-300 text-gray-800 px-4 py-2 rounded-t-lg" onclick="switchTab('manage')">📊 Gestión</button>
+            </div>
+
+            <!-- PESTAÑA 1: Pegar Artículo -->
+            <div id="paste" class="tab-content active">
+                <div class="card">
+                    <h2 class="text-2xl font-bold mb-4">Pegar Artículo</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Formulario -->
+                        <div>
+                            <div class="mb-4">
+                                <label class="block font-semibold mb-2">Título del Artículo *</label>
+                                <input type="text" id="articleTitle" class="input-field" placeholder="Ej: Avance en fibra óptica de núcleo hueco">
+                            </div>
+                            <div class="mb-4">
+                                <label class="block font-semibold mb-2">Bajada/Resumen *</label>
+                                <textarea id="articleBajada" class="input-field h-20" placeholder="Resumen breve del artículo"></textarea>
+                            </div>
+                            <div class="mb-4">
+                                <label class="block font-semibold mb-2">Contenido del Artículo *</label>
+                                <textarea id="articleContent" class="input-field h-32" placeholder="Pega aquí el contenido completo del artículo" spellcheck="true"></textarea>
+                            </div>
+                            <div class="mb-4">
+                                <label class="block font-semibold mb-2">Categoría</label>
+                                <select id="articleCategory" class="input-field">
+                                    <option value="Medicina">Medicina</option>
+                                    <option value="Tecnología">Tecnología</option>
+                                    <option value="Biología">Biología</option>
+                                    <option value="Física">Física</option>
+                                    <option value="Química">Química</option>
+                                    <option value="Astronomía">Astronomía</option>
+                                    <option value="Neurociencia">Neurociencia</option>
+                                </select>
+                            </div>
+                            <div class="mb-4">
+                                <label class="block font-semibold mb-2">Fecha de Publicación</label>
+                                <input type="date" id="articleDate" class="input-field" value="">
+                            </div>
+                        </div>
+
+                        <!-- Fuentes -->
+                        <div>
+                            <h3 class="font-semibold mb-3">Fuentes (URLs)</h3>
+                            <div id="sourcesList" class="mb-4 max-h-64 overflow-y-auto">
+                                <div class="source-item">
+                                    <input type="url" class="source-url flex-1 mr-2 px-2 py-1 border rounded" placeholder="https://ejemplo.com/estudio">
+                                    <button class="btn btn-danger btn-sm text-sm px-2 py-1" onclick="this.parentElement.remove()">×</button>
+                                </div>
+                            </div>
+                            <button class="btn btn-secondary w-full" onclick="addSourceField()">+ Agregar Fuente</button>
+
+                            <h3 class="font-semibold mb-3 mt-6">Slug (URL-friendly)</h3>
+                            <input type="text" id="articleSlug" class="input-field mb-2" placeholder="fibra-optica-nucleo-hueco" readonly>
+                            <button class="btn btn-secondary w-full" onclick="generateSlug()">Generar automáticamente</button>
+
+                            <h3 class="font-semibold mb-3 mt-6">Acciones</h3>
+                            <button class="btn btn-primary w-full mb-2" onclick="countWords()">📊 Contar palabras</button>
+                            <div id="wordCount" class="text-sm text-gray-600 p-2 bg-gray-100 rounded mb-2"></div>
+                            <button class="btn btn-success w-full" onclick="saveArticleDraft()">💾 Guardar como Borrador</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PESTAÑA 2: Verificar Fuentes -->
+            <div id="verify" class="tab-content">
+                <div class="card">
+                    <h2 class="text-2xl font-bold mb-4">Verificar Fuentes</h2>
+                    <div id="verifyAlert" class="alert alert-info hidden">Ingresa URLs en la pestaña anterior para verificarlas aquí</div>
+                    <div id="verifyResults" class="space-y-4"></div>
+                    <button class="btn btn-primary w-full mt-4" onclick="verifyAllSources()">🔍 Verificar todas las fuentes</button>
+                </div>
+            </div>
+
+            <!-- PESTAÑA 3: Detector de Duplicados -->
+            <div id="duplicates" class="tab-content">
+                <div class="card">
+                    <h2 class="text-2xl font-bold mb-4">Detector de Duplicados</h2>
+                    <p class="text-gray-600 mb-4">Compara el artículo actual con los existentes por título y contenido (umbral 80%)</p>
+                    <button class="btn btn-primary w-full mb-4" onclick="checkDuplicates()">🔎 Buscar duplicados</button>
+                    <div id="duplicateResults" class="space-y-4"></div>
+                </div>
+            </div>
+
+            <!-- PESTAÑA 4: Miniaturas -->
+            <div id="thumbnail" class="tab-content">
+                <div class="card">
+                    <h2 class="text-2xl font-bold mb-4">Generador de Miniaturas</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <div class="mb-4">
+                                <label class="block font-semibold mb-2">Pega URL de imagen (1200x630px)</label>
+                                <input type="url" id="thumbnailImageUrl" class="input-field" placeholder="https://ejemplo.com/imagen.jpg">
+                            </div>
+                            <div class="mb-4">
+                                <label class="block font-semibold mb-2">O sube una imagen</label>
+                                <input type="file" id="thumbnailUpload" class="input-field" accept="image/*" onchange="previewThumbnail()">
+                            </div>
+                            <button class="btn btn-secondary w-full mb-2" onclick="generateThumbnailFromTitle()">🎨 Generar diseño automático</button>
+                            <button class="btn btn-primary w-full mb-4" onclick="loadThumbnail()">Cargar miniatura</button>
+                            <button class="btn btn-success w-full" onclick="downloadThumbnail()">⬇️ Descargar miniatura</button>
+                        </div>
+                        <div>
+                            <p class="font-semibold mb-2">Vista Previa (16:9)</p>
+                            <div class="bg-gray-100 rounded-lg overflow-hidden">
+                                <canvas id="thumbnailCanvas" width="1200" height="630" class="thumbnail-preview"></canvas>
+                            </div>
+                            <p class="text-sm text-gray-600 mt-2">Tamaño: 1200×630px (16:9)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PESTAÑA 5: Vista Previa -->
+            <div id="preview" class="tab-content">
+                <div class="card">
+                    <h2 class="text-2xl font-bold mb-4">Vista Previa HTML</h2>
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <div>
+                            <h3 class="font-semibold mb-2">Meta tags Open Graph</h3>
+                            <pre id="metaTagsPreview" class="bg-gray-100 p-4 rounded text-sm overflow-x-auto max-h-64"></pre>
+                            <button class="btn btn-secondary w-full mt-2" onclick="copyMetaTags()">📋 Copiar meta tags</button>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold mb-2">Schema.org JSON-LD</h3>
+                            <pre id="schemaPreview" class="bg-gray-100 p-4 rounded text-sm overflow-x-auto max-h-64"></pre>
+                            <button class="btn btn-secondary w-full mt-2" onclick="copySchema()">📋 Copiar Schema</button>
+                        </div>
+                    </div>
+                    <div class="mt-6">
+                        <h3 class="font-semibold mb-2">Vista previa del artículo (mobile)</h3>
+                        <div class="bg-white rounded-lg shadow-lg p-4 max-w-sm mx-auto">
+                            <img id="previewThumbnail" src="" alt="" class="w-full rounded-lg mb-4" style="display:none;">
+                            <h4 id="previewTitle" class="text-lg font-bold mb-2"></h4>
+                            <p id="previewBajada" class="text-gray-600 text-sm mb-4"></p>
+                            <p id="previewMeta" class="text-xs text-gray-500"></p>
+                        </div>
+                    </div>
+                    <div class="mt-6 flex gap-2">
+                        <button class="btn btn-success flex-1" onclick="generatePreview()">🔄 Actualizar vista previa</button>
+                        <button class="btn btn-primary flex-1" onclick="downloadHTML()">⬇️ Descargar HTML</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PESTAÑA 6: Gestión de Artículos -->
+            <div id="manage" class="tab-content">
+                <div class="card">
+                    <h2 class="text-2xl font-bold mb-4">Gestión de Artículos</h2>
+                    <div class="mb-4 flex gap-2">
+                        <button class="btn btn-secondary" onclick="loadStoredArticles()">🔄 Recargar lista</button>
+                        <button class="btn btn-secondary" onclick="exportAllJSON()">⬇️ Exportar JSON</button>
+                        <button class="btn btn-danger" onclick="clearAllArticles()">🗑️ Limpiar almacenamiento</button>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Título</th>
+                                    <th>Categoría</th>
+                                    <th>Fecha</th>
+                                    <th>Palabras</th>
+                                    <th>Estado</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="articlesTable">
+                                <tr>
+                                    <td colspan="6" class="text-center text-gray-500">Sin artículos guardados</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de vista previa de artículo -->
+    <div id="articleModal" class="modal">
+        <div class="modal-content">
+            <div class="flex justify-between items-center mb-4">
+                <h3 id="modalTitle" class="text-xl font-bold"></h3>
+                <button onclick="closeModal()" class="text-2xl font-bold">×</button>
+            </div>
+            <div id="modalContent" class="space-y-2">
+                <p><strong>Categoría:</strong> <span id="modalCategory"></span></p>
+                <p><strong>Fecha:</strong> <span id="modalDate"></span></p>
+                <p><strong>Palabras:</strong> <span id="modalWords"></span></p>
+                <p><strong>Slug:</strong> <span id="modalSlug"></span></p>
+                <div class="bg-gray-100 p-4 rounded h-32 overflow-y-auto">
+                    <strong>Contenido:</strong>
+                    <p id="modalArticleContent" class="text-sm mt-2"></p>
+                </div>
+            </div>
+            <div class="mt-4 flex gap-2">
+                <button class="btn btn-secondary flex-1" onclick="closeModal()">Cerrar</button>
+                <button class="btn btn-danger flex-1" onclick="deleteArticle(currentModalId)">Eliminar</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Variables globales
+        let currentArticle = null;
+        let storedArticles = [];
+        let currentModalId = null;
+
+        // Inicialización
+        document.addEventListener('DOMContentLoaded', function() {
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('articleDate').value = today;
+            loadStoredArticles();
+            addSourceField();
+        });
+
+        // Cambiar pestañas
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active', 'bg-blue-600', 'text-white'));
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active', 'bg-blue-600', 'text-white');
+        }
+
+        // Gestión de fuentes
+        function addSourceField() {
+            const sourcesList = document.getElementById('sourcesList');
+            const div = document.createElement('div');
+            div.className = 'source-item';
+            div.innerHTML = `
+                <input type="url" class="source-url flex-1 mr-2 px-2 py-1 border rounded" placeholder="https://ejemplo.com/estudio">
+                <button class="btn btn-danger btn-sm text-sm px-2 py-1" onclick="this.parentElement.remove()">×</button>
+            `;
+            sourcesList.appendChild(div);
+        }
+
+        // Generar slug
+        function generateSlug() {
+            const title = document.getElementById('articleTitle').value;
+            if (!title) {
+                alert('Ingresa un título primero');
+                return;
+            }
+            const slug = title
+                .toLowerCase()
+                .replace(/á/g, 'a').replace(/é/g, 'e').replace(/í/g, 'i')
+                .replace(/ó/g, 'o').replace(/ú/g, 'u').replace(/ñ/g, 'n')
+                .replace(/[^a-z0-9]+/g, '-')
+                .replace(/^-|-$/g, '');
+            document.getElementById('articleSlug').value = slug;
+        }
+
+        // Contar palabras
+        function countWords() {
+            const content = document.getElementById('articleContent').value;
+            const words = content.trim().split(/\s+/).filter(w => w.length > 0).length;
+            const wordCountDiv = document.getElementById('wordCount');
+            const minWords = document.getElementById('articleCategory').value === 'Medicina' ? 2000 : 1200;
+            const maxWords = 1800;
+            wordCountDiv.innerHTML = `📊 <strong>${words} palabras</strong> ${words < minWords ? `<span class="text-orange-600">(Mínimo: ${minWords})</span>` : words > maxWords && document.getElementById('articleCategory').value !== 'Medicina' ? `<span class="text-orange-600">(Máximo: ${maxWords})</span>` : '<span class="text-green-600">(✓ OK)</span>'}`;
+        }
+
+        // Guardar borrador
+        function saveArticleDraft() {
+            const title = document.getElementById('articleTitle').value;
+            const content = document.getElementById('articleContent').value;
+            const sources = Array.from(document.querySelectorAll('.source-url')).map(el => el.value).filter(v => v);
+
+            if (!title || !content) {
+                alert('Completa título y contenido');
+                return;
+            }
+
+            if (!document.getElementById('articleSlug').value) {
+                generateSlug();
+            }
+
+            const article = {
+                id: Date.now(),
+                title: title,
+                bajada: document.getElementById('articleBajada').value,
+                content: content,
+                category: document.getElementById('articleCategory').value,
+                date: document.getElementById('articleDate').value,
+                slug: document.getElementById('articleSlug').value,
+                sources: sources,
+                words: content.trim().split(/\s+/).filter(w => w.length > 0).length,
+                thumbnail: null,
+                createdAt: new Date().toISOString()
+            };
+
+            storedArticles.push(article);
+            localStorage.setItem('enigmaArticles', JSON.stringify(storedArticles));
+            alert('✓ Borrador guardado con éxito');
+            currentArticle = article;
+            loadStoredArticles();
+        }
+
+        // Verificar fuentes
+        function verifyAllSources() {
+            const sources = Array.from(document.querySelectorAll('.source-url')).map(el => el.value).filter(v => v);
+            const resultsDiv = document.getElementById('verifyResults');
+            resultsDiv.innerHTML = '';
+
+            if (sources.length === 0) {
+                document.getElementById('verifyAlert').classList.remove('hidden');
+                return;
+            }
+            document.getElementById('verifyAlert').classList.add('hidden');
+
+            sources.forEach(url => {
+                const isValid = isValidURL(url);
+                const statusClass = isValid ? 'status-valid' : 'status-invalid';
+                const statusText = isValid ? '✓ Válida' : '✗ Inválida';
+
+                const div = document.createElement('div');
+                div.className = 'flex items-center justify-between p-4 bg-gray-50 rounded-lg border border-gray-300';
+                div.innerHTML = `
+                    <div class="flex-1">
+                        <a href="${url}" target="_blank" class="text-blue-600 hover:underline truncate">${url}</a>
+                    </div>
+                    <span class="status-badge ${statusClass} ml-2">${statusText}</span>
+                `;
+                resultsDiv.appendChild(div);
+            });
+        }
+
+        function isValidURL(string) {
+            try {
+                new URL(string);
+                return true;
+            } catch (_) {
+                return false;
+            }
+        }
+
+        // Detector de duplicados
+        function checkDuplicates() {
+            const title = document.getElementById('articleTitle').value;
+            const content = document.getElementById('articleContent').value;
+            const resultsDiv = document.getElementById('duplicateResults');
+            resultsDiv.innerHTML = '';
+
+            if (!title || !content) {
+                alert('Ingresa título y contenido');
+                return;
+            }
+
+            let hasDuplicates = false;
+            storedArticles.forEach(article => {
+                const titleSimilarity = calculateSimilarity(title.toLowerCase(), article.title.toLowerCase());
+                const contentSimilarity = calculateSimilarity(content.toLowerCase(), article.content.toLowerCase());
+
+                if (titleSimilarity > 0.85 || contentSimilarity > 0.80) {
+                    hasDuplicates = true;
+                    const div = document.createElement('div');
+                    div.className = 'p-4 bg-orange-50 rounded-lg border border-orange-300';
+                    div.innerHTML = `
+                        <p class="font-semibold mb-2">⚠️ Posible duplicado encontrado</p>
+                        <p><strong>Artículo:</strong> ${article.title}</p>
+                        <p><strong>Similitud de título:</strong> <span class="text-orange-600">${(titleSimilarity * 100).toFixed(0)}%</span></p>
+                        <p><strong>Similitud de contenido:</strong> <span class="text-orange-600">${(contentSimilarity * 100).toFixed(0)}%</span></p>
+                    `;
+                    resultsDiv.appendChild(div);
+                }
+            });
+
+            if (!hasDuplicates) {
+                const div = document.createElement('div');
+                div.className = 'p-4 bg-green-50 rounded-lg border border-green-300';
+                div.innerHTML = '<p class="text-green-800">✓ No se detectaron duplicados</p>';
+                resultsDiv.appendChild(div);
+            }
+        }
+
+        function calculateSimilarity(str1, str2) {
+            const longer = str1.length > str2.length ? str1 : str2;
+            const shorter = str1.length > str2.length ? str2 : str1;
+            if (longer.length === 0) return 1.0;
+            const editDistance = getEditDistance(longer, shorter);
+            return (longer.length - editDistance) / longer.length;
+        }
+
+        function getEditDistance(s1, s2) {
+            const costs = [];
+            for (let i = 0; i <= s1.length; i++) {
+                let lastValue = i;
+                for (let j = 0; j <= s2.length; j++) {
+                    if (i === 0) {
+                        costs[j] = j;
+                    } else if (j > 0) {
+                        let newValue = costs[j - 1];
+                        if (s1.charAt(i - 1) !== s2.charAt(j - 1)) {
+                            newValue = Math.min(Math.min(newValue, lastValue), costs[j]) + 1;
+                        }
+                        costs[j - 1] = lastValue;
+                        lastValue = newValue;
+                    }
+                }
+                if (i > 0) costs[s2.length] = lastValue;
+            }
+            return costs[s2.length];
+        }
+
+        // Miniaturas
+        function loadThumbnail() {
+            const url = document.getElementById('thumbnailImageUrl').value;
+            const canvas = document.getElementById('thumbnailCanvas');
+            const ctx = canvas.getContext('2d');
+            const img = new Image();
+            img.crossOrigin = 'anonymous';
+            img.onload = function() {
+                ctx.drawImage(img, 0, 0, 1200, 630);
+            };
+            img.onerror = function() {
+                alert('No se pudo cargar la imagen. Verifica la URL.');
+            };
+            if (url) img.src = url;
+        }
+
+        function previewThumbnail() {
+            const file = document.getElementById('thumbnailUpload').files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const canvas = document.getElementById('thumbnailCanvas');
+                    const ctx = canvas.getContext('2d');
+                    const img = new Image();
+                    img.onload = function() {
+                        ctx.drawImage(img, 0, 0, 1200, 630);
+                    };
+                    img.src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function generateThumbnailFromTitle() {
+            const title = document.getElementById('articleTitle').value;
+            const canvas = document.getElementById('thumbnailCanvas');
+            const ctx = canvas.getContext('2d');
+
+            ctx.fillStyle = '#1e40af';
+            ctx.fillRect(0, 0, 1200, 630);
+
+            ctx.fillStyle = 'rgba(255,255,255,0.1)';
+            ctx.fillRect(0, 0, 400, 630);
+            ctx.fillRect(800, 0, 400, 630);
+
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 72px Arial';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            const textX = 600;
+            const textY = 315;
+            wrapText(ctx, title, textX, textY, 1000, 100);
+
+            ctx.font = '32px Arial';
+            ctx.fillStyle = '#e0f2fe';
+            ctx.fillText('ENIGMA CIENCIA', 600, 550);
+        }
+
+        function wrapText(ctx, text, x, y, maxWidth, lineHeight) {
+            const words = text.split(' ');
+            let line = '';
+            for (let i = 0; i < words.length; i++) {
+                const testLine = line + words[i] + ' ';
+                const metrics = ctx.measureText(testLine);
+                if (metrics.width > maxWidth && i > 0) {
+                    ctx.fillText(line, x, y);
+                    line = words[i] + ' ';
+                    y += lineHeight;
+                } else {
+                    line = testLine;
+                }
+            }
+            ctx.fillText(line, x, y);
+        }
+
+        function downloadThumbnail() {
+            const canvas = document.getElementById('thumbnailCanvas');
+            const link = document.createElement('a');
+            link.href = canvas.toDataURL('image/png');
+            link.download = `${document.getElementById('articleSlug').value || 'miniatura'}-1200x630.png`;
+            link.click();
+        }
+
+        // Vista previa
+        function generatePreview() {
+            const title = document.getElementById('articleTitle').value;
+            const bajada = document.getElementById('articleBajada').value;
+            const category = document.getElementById('articleCategory').value;
+            const date = document.getElementById('articleDate').value;
+            const slug = document.getElementById('articleSlug').value;
+
+            const metaTags = `<!-- Meta tags Open Graph -->
+<meta property="og:title" content="${title}">
+<meta property="og:description" content="${bajada}">
+<meta property="og:url" content="https://enigmaciencia.com/articulo/${slug}">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://enigmaciencia.com/img/${slug}-1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${title}">
+<meta name="twitter:description" content="${bajada}">
+<meta name="twitter:image" content="https://enigmaciencia.com/img/${slug}-1200x630.png">
+<meta name="description" content="${bajada}">`;
+
+            const schema = {
+                "@context": "https://schema.org",
+                "@type": "NewsArticle",
+                "headline": title,
+                "description": bajada,
+                "image": `https://enigmaciencia.com/img/${slug}-1200x630.png`,
+                "datePublished": date,
+                "author": {
+                    "@type": "Organization",
+                    "name": "ENIGMA CIENCIA"
+                }
+            };
+
+            document.getElementById('metaTagsPreview').textContent = metaTags;
+            document.getElementById('schemaPreview').textContent = JSON.stringify(schema, null, 2);
+
+            document.getElementById('previewTitle').textContent = title;
+            document.getElementById('previewBajada').textContent = bajada;
+            document.getElementById('previewMeta').textContent = `${category} • ${date}`;
+
+            const canvas = document.getElementById('thumbnailCanvas');
+            if (canvas.toDataURL() !== 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==') {
+                document.getElementById('previewThumbnail').src = canvas.toDataURL('image/png');
+                document.getElementById('previewThumbnail').style.display = 'block';
+            }
+        }
+
+        function copyMetaTags() {
+            const metaTags = document.getElementById('metaTagsPreview').textContent;
+            navigator.clipboard.writeText(metaTags).then(() => alert('✓ Meta tags copiados')).catch(() => alert('Error al copiar'));
+        }
+
+        function copySchema() {
+            const schema = document.getElementById('schemaPreview').textContent;
+            navigator.clipboard.writeText(schema).then(() => alert('✓ Schema copiado')).catch(() => alert('Error al copiar'));
+        }
+
+        function downloadHTML() {
+            const title = document.getElementById('articleTitle').value;
+            const bajada = document.getElementById('articleBajada').value;
+            const content = document.getElementById('articleContent').value;
+            const category = document.getElementById('articleCategory').value;
+            const date = document.getElementById('articleDate').value;
+            const slug = document.getElementById('articleSlug').value;
+
+            const html = `<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>${title} - ENIGMA CIENCIA</title>
+    ${document.getElementById('metaTagsPreview').textContent}
+    <script type="application/ld+json">
+${JSON.stringify(JSON.parse(document.getElementById('schemaPreview').textContent), null, 2)}
+    </script>
+</head>
+<body>
+    <article>
+        <h1>${title}</h1>
+        <p class="bajada">${bajada}</p>
+        <p><small>${category} • ${date}</small></p>
+        <img src="img/${slug}-1200x630.png" alt="${title}">
+        <div class="content">
+            ${content.split('\n').map(p => p.trim() ? `<p>${p}</p>` : '').join('')}
+        </div>
+    </article>
+</body>
+</html>`;
+
+            const link = document.createElement('a');
+            link.href = 'data:text/html,' + encodeURIComponent(html);
+            link.download = `${slug}.html`;
+            link.click();
+        }
+
+        // Gestión de artículos
+        function loadStoredArticles() {
+            storedArticles = JSON.parse(localStorage.getItem('enigmaArticles') || '[]');
+            const tbody = document.getElementById('articlesTable');
+            tbody.innerHTML = '';
+
+            if (storedArticles.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" class="text-center text-gray-500">Sin artículos guardados</td></tr>';
+                return;
+            }
+
+            storedArticles.forEach(article => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td class="font-semibold cursor-pointer hover:text-blue-600" onclick="showArticleModal('${article.id}')">${article.title}</td>
+                    <td>${article.category}</td>
+                    <td>${article.date}</td>
+                    <td>${article.words}</td>
+                    <td><span class="status-badge bg-blue-100 text-blue-800">Borrador</span></td>
+                    <td>
+                        <button class="btn btn-secondary text-sm px-2 py-1 mr-1" onclick="loadArticleForm(${article.id})">✏️ Editar</button>
+                        <button class="btn btn-danger text-sm px-2 py-1" onclick="deleteArticle(${article.id})">🗑️ Eliminar</button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function showArticleModal(id) {
+            const article = storedArticles.find(a => a.id == id);
+            if (!article) return;
+
+            currentModalId = id;
+            document.getElementById('modalTitle').textContent = article.title;
+            document.getElementById('modalCategory').textContent = article.category;
+            document.getElementById('modalDate').textContent = article.date;
+            document.getElementById('modalWords').textContent = article.words;
+            document.getElementById('modalSlug').textContent = article.slug;
+            document.getElementById('modalArticleContent').textContent = article.content.substring(0, 300) + '...';
+            document.getElementById('articleModal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('articleModal').classList.remove('active');
+            currentModalId = null;
+        }
+
+        function loadArticleForm(id) {
+            const article = storedArticles.find(a => a.id == id);
+            if (!article) return;
+
+            document.getElementById('articleTitle').value = article.title;
+            document.getElementById('articleBajada').value = article.bajada || '';
+            document.getElementById('articleContent').value = article.content;
+            document.getElementById('articleCategory').value = article.category;
+            document.getElementById('articleDate').value = article.date;
+            document.getElementById('articleSlug').value = article.slug;
+
+            const sourcesList = document.getElementById('sourcesList');
+            sourcesList.innerHTML = '';
+            (article.sources || []).forEach(source => {
+                const div = document.createElement('div');
+                div.className = 'source-item';
+                div.innerHTML = `
+                    <input type="url" class="source-url flex-1 mr-2 px-2 py-1 border rounded" value="${source}">
+                    <button class="btn btn-danger btn-sm text-sm px-2 py-1" onclick="this.parentElement.remove()">×</button>
+                `;
+                sourcesList.appendChild(div);
+            });
+            addSourceField();
+
+            currentArticle = article;
+            switchTab('paste');
+            closeModal();
+        }
+
+        function deleteArticle(id) {
+            if (!confirm('¿Eliminar este artículo?')) return;
+            storedArticles = storedArticles.filter(a => a.id != id);
+            localStorage.setItem('enigmaArticles', JSON.stringify(storedArticles));
+            loadStoredArticles();
+            closeModal();
+        }
+
+        function exportAllJSON() {
+            const json = JSON.stringify(storedArticles, null, 2);
+            const link = document.createElement('a');
+            link.href = 'data:application/json,' + encodeURIComponent(json);
+            link.download = `enigma-articulos-${new Date().toISOString().split('T')[0]}.json`;
+            link.click();
+        }
+
+        function clearAllArticles() {
+            if (!confirm('¿Eliminar TODOS los artículos? Esta acción no se puede deshacer.')) return;
+            localStorage.removeItem('enigmaArticles');
+            storedArticles = [];
+            loadStoredArticles();
+            alert('✓ Almacenamiento limpiado');
+        }
+    </script>
+</body>
+</html>

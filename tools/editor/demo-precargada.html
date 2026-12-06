@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ENIGMA CIENCIA - Demo con datos precargados</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        * { box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        .tab-btn.active { @apply bg-blue-600 text-white; }
+        .card { @apply bg-white rounded-lg shadow-md p-6 mb-4; }
+        .input-field { @apply w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500; }
+        .btn { @apply px-4 py-2 rounded-lg font-medium transition-all cursor-pointer; }
+        .btn-primary { @apply bg-blue-600 text-white hover:bg-blue-700; }
+        .btn-secondary { @apply bg-gray-300 text-gray-800 hover:bg-gray-400; }
+        .btn-success { @apply bg-green-600 text-white hover:bg-green-700; }
+        .btn-danger { @apply bg-red-600 text-white hover:bg-red-700; }
+        .alert { @apply p-4 rounded-lg mb-4; }
+        .alert-success { @apply bg-green-100 text-green-800 border border-green-300; }
+        .alert-info { @apply bg-blue-100 text-blue-800 border border-blue-300; }
+        .source-item { @apply flex items-center justify-between bg-gray-50 p-3 rounded-lg mb-2; }
+        table { @apply w-full border-collapse; }
+        th, td { @apply border border-gray-300 px-4 py-2 text-left; }
+        th { @apply bg-gray-200 font-semibold; }
+        tr:hover { @apply bg-gray-50; }
+        .status-badge { @apply inline-block px-3 py-1 rounded-full text-sm font-medium; }
+        .status-valid { @apply bg-green-100 text-green-800; }
+        .demo-banner { @apply bg-yellow-100 border-l-4 border-yellow-500 p-4 mb-6; }
+    </style>
+</head>
+<body class="bg-gray-100">
+    <div class="min-h-screen">
+        <!-- Header -->
+        <div class="bg-gradient-to-r from-blue-600 to-blue-800 text-white shadow-lg">
+            <div class="max-w-6xl mx-auto px-4 py-6">
+                <h1 class="text-4xl font-bold">ENIGMA CIENCIA</h1>
+                <p class="text-blue-100">Gestor Editorial Profesional - DEMO PRECARGADA</p>
+            </div>
+        </div>
+
+        <!-- Main Container -->
+        <div class="max-w-6xl mx-auto px-4 py-8">
+            <!-- Demo Banner -->
+            <div class="demo-banner">
+                <p class="font-semibold text-yellow-800">⚠️ DEMO PRECARGADA</p>
+                <p class="text-sm text-yellow-700">Este formulario viene con datos de ejemplo. Puedes modificar, guardar, generar miniatura y ver vista previa. Todos los datos se guardan en tu navegador.</p>
+            </div>
+
+            <!-- Tabs Navigation -->
+            <div class="flex gap-2 mb-6 border-b-2 border-gray-300 overflow-x-auto">
+                <button class="tab-btn active bg-blue-600 text-white px-4 py-2 rounded-t-lg" onclick="switchTab('paste')">📋 Artículo Demo</button>
+                <button class="tab-btn bg-gray-300 text-gray-800 px-4 py-2 rounded-t-lg" onclick="switchTab('verify')">✓ Verificar</button>
+                <button class="tab-btn bg-gray-300 text-gray-800 px-4 py-2 rounded-t-lg" onclick="switchTab('thumbnail')">🖼️ Miniatura</button>
+                <button class="tab-btn bg-gray-300 text-gray-800 px-4 py-2 rounded-t-lg" onclick="switchTab('preview')">👁️ Vista Previa</button>
+                <button class="tab-btn bg-gray-300 text-gray-800 px-4 py-2 rounded-t-lg" onclick="switchTab('manage')">📊 Gestión</button>
+            </div>
+
+            <!-- PESTAÑA 1: Artículo Demo -->
+            <div id="paste" class="tab-content active">
+                <div class="card">
+                    <div class="alert alert-success mb-4">
+                        ✓ Artículo precargado: "China logra transmisión a 1000 km en fibra óptica de núcleo hueco"
+                    </div>
+                    <h2 class="text-2xl font-bold mb-4">Artículo de Demo</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <div class="mb-4">
+                                <label class="block font-semibold mb-2">Título</label>
+                                <input type="text" id="articleTitle" class="input-field" value="China logra transmisión a 1000 km en fibra óptica de núcleo hueco" readonly>
+                            </div>
+                            <div class="mb-4">
+                                <label class="block font-semibold mb-2">Bajada</label>
+                                <textarea id="articleBajada" class="input-field h-20" readonly>Un equipo de investigadores en Shanghái demuestra la viabilidad de la fibra óptica de núcleo hueco para comunicaciones de ultra larga distancia</textarea>
+                            </div>
+                            <div class="mb-4">
+                                <label class="block font-semibold mb-2">Contenido (primeras líneas)</label>
+                                <textarea id="articleContent" class="input-field h-32" spellcheck="true">La fibra óptica de núcleo hueco es una tecnología que busca revolucionar las telecomunicaciones a nivel global. A diferencia de las fibras convencionales, que transmiten señales luz a través de un núcleo sólido, la fibra de núcleo hueco mantiene un espacio vacío en el centro, permitiendo que la luz viaje principalmente a través de este aire o vacío.
+
+Esta configuración ofrece varias ventajas teóricas: menor latencia (la luz viaja más rápido en el aire que en vidrio), menor dispersión cromática y, potencialmente, mayor ancho de banda. Sin embargo, implementarla a escala comercial ha sido un desafío durante décadas.
+
+EL AVANCE DE CHINA
+
+Un equipo de investigadores del Instituto de Tecnología de Telecomunicaciones de Shanghái (STTI) anunció recientemente el logro de una transmisión exitosa de 1000 kilómetros usando fibra de núcleo hueco sin degradación significativa de la señal. Este es un hito importante porque demuestra la viabilidad de la tecnología para distancias comercialmente relevantes.
+
+Según el comunicado del instituto, el experimento utilizó una fibra óptica con un núcleo de aproximadamente 8 micrometros de diámetro y paredes de un material de índice de refracción muy bajo. La transmisión se realizó a una velocidad de 400 Gbps (gigabits por segundo), una cifra comparable a las redes de fibra convencional.</textarea>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="mb-4">
+                                <label class="block font-semibold mb-2">Categoría</label>
+                                <select id="articleCategory" class="input-field">
+                                    <option value="Tecnología" selected>Tecnología</option>
+                                    <option value="Medicina">Medicina</option>
+                                    <option value="Biología">Biología</option>
+                                </select>
+                            </div>
+                            <div class="mb-4">
+                                <label class="block font-semibold mb-2">Fecha</label>
+                                <input type="date" id="articleDate" class="input-field" value="2026-12-06">
+                            </div>
+                            <div class="mb-4">
+                                <h3 class="font-semibold mb-2">Fuentes (URLs)</label>
+                                <div id="sourcesList" class="max-h-32 overflow-y-auto mb-2">
+                                    <div class="source-item">
+                                        <input type="url" class="source-url flex-1 mr-2 px-2 py-1 border rounded" value="https://ejemplo.com/comunicado-stti" readonly>
+                                        <span class="status-badge status-valid">✓</span>
+                                    </div>
+                                    <div class="source-item">
+                                        <input type="url" class="source-url flex-1 mr-2 px-2 py-1 border rounded" value="https://ejemplo.com/articulo-tecnico" readonly>
+                                        <span class="status-badge status-valid">✓</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mb-4">
+                                <label class="block font-semibold mb-2">Slug</label>
+                                <input type="text" id="articleSlug" class="input-field mb-2" value="fibra-optica-nucleo-hueco-china-enlace-1000-km" readonly>
+                            </div>
+
+                            <h3 class="font-semibold mb-3">Acciones</h3>
+                            <button class="btn btn-primary w-full mb-2" onclick="countWords()">📊 Contar palabras</button>
+                            <div id="wordCount" class="text-sm text-gray-600 p-2 bg-gray-100 rounded mb-2"></div>
+                            <button class="btn btn-success w-full" onclick="saveArticleDraft()">💾 Guardar como Borrador</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PESTAÑA 2: Verificar -->
+            <div id="verify" class="tab-content">
+                <div class="card">
+                    <h2 class="text-2xl font-bold mb-4">Verificar Fuentes</h2>
+                    <button class="btn btn-primary w-full mb-4" onclick="verifyAllSources()">🔍 Verificar todas las fuentes</button>
+                    <div id="verifyResults" class="space-y-4"></div>
+                </div>
+            </div>
+
+            <!-- PESTAÑA 3: Miniatura -->
+            <div id="thumbnail" class="tab-content">
+                <div class="card">
+                    <h2 class="text-2xl font-bold mb-4">Generador de Miniaturas</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <div class="mb-4">
+                                <label class="block font-semibold mb-2">Opciones</label>
+                                <button class="btn btn-secondary w-full mb-2" onclick="generateThumbnailFromTitle()">🎨 Generar diseño automático</button>
+                                <button class="btn btn-success w-full" onclick="downloadThumbnail()">⬇️ Descargar miniatura</button>
+                            </div>
+                        </div>
+                        <div>
+                            <p class="font-semibold mb-2">Vista Previa (16:9 - 1200×630px)</p>
+                            <div class="bg-gray-100 rounded-lg overflow-hidden">
+                                <canvas id="thumbnailCanvas" width="1200" height="630" style="max-width: 100%; height: auto; border: 2px solid #ccc;"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PESTAÑA 4: Vista Previa -->
+            <div id="preview" class="tab-content">
+                <div class="card">
+                    <h2 class="text-2xl font-bold mb-4">Vista Previa HTML</h2>
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <div>
+                            <h3 class="font-semibold mb-2">Meta tags Open Graph</h3>
+                            <pre id="metaTagsPreview" class="bg-gray-100 p-4 rounded text-sm overflow-x-auto max-h-48 border border-gray-300"></pre>
+                            <button class="btn btn-secondary w-full mt-2" onclick="copyMetaTags()">📋 Copiar meta tags</button>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold mb-2">Schema.org JSON-LD</h3>
+                            <pre id="schemaPreview" class="bg-gray-100 p-4 rounded text-sm overflow-x-auto max-h-48 border border-gray-300"></pre>
+                            <button class="btn btn-secondary w-full mt-2" onclick="copySchema()">📋 Copiar Schema</button>
+                        </div>
+                    </div>
+                    <div class="mt-6 flex gap-2">
+                        <button class="btn btn-success flex-1" onclick="generatePreview()">🔄 Actualizar vista previa</button>
+                        <button class="btn btn-primary flex-1" onclick="downloadHTML()">⬇️ Descargar HTML</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PESTAÑA 5: Gestión -->
+            <div id="manage" class="tab-content">
+                <div class="card">
+                    <h2 class="text-2xl font-bold mb-4">Gestión de Artículos Guardados</h2>
+                    <div class="mb-4 flex gap-2">
+                        <button class="btn btn-secondary" onclick="loadStoredArticles()">🔄 Recargar lista</button>
+                        <button class="btn btn-secondary" onclick="exportAllJSON()">⬇️ Exportar JSON</button>
+                        <button class="btn btn-danger" onclick="clearAllArticles()">🗑️ Limpiar almacenamiento</button>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Título</th>
+                                    <th>Categoría</th>
+                                    <th>Fecha</th>
+                                    <th>Palabras</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="articlesTable">
+                                <tr>
+                                    <td colspan="5" class="text-center text-gray-500">Sin artículos guardados - Guarda uno con el botón 💾</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Variables globales
+        let storedArticles = [];
+
+        // Inicialización
+        document.addEventListener('DOMContentLoaded', function() {
+            loadStoredArticles();
+            countWords();
+        });
+
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active', 'bg-blue-600', 'text-white'));
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active', 'bg-blue-600', 'text-white');
+        }
+
+        function countWords() {
+            const content = document.getElementById('articleContent').value;
+            const words = content.trim().split(/\s+/).filter(w => w.length > 0).length;
+            const wordCountDiv = document.getElementById('wordCount');
+            const minWords = document.getElementById('articleCategory').value === 'Medicina' ? 2000 : 1200;
+            const maxWords = 1800;
+            wordCountDiv.innerHTML = `📊 <strong>${words} palabras</strong> ${words < minWords ? `<span class="text-orange-600">(Mínimo: ${minWords})</span>` : words > maxWords && document.getElementById('articleCategory').value !== 'Medicina' ? `<span class="text-orange-600">(Máximo: ${maxWords})</span>` : '<span class="text-green-600">(✓ OK)</span>'}`;
+        }
+
+        function saveArticleDraft() {
+            const title = document.getElementById('articleTitle').value;
+            const content = document.getElementById('articleContent').value;
+
+            if (!title || !content) {
+                alert('Completa título y contenido');
+                return;
+            }
+
+            const article = {
+                id: Date.now(),
+                title: title,
+                bajada: document.getElementById('articleBajada').value,
+                content: content,
+                category: document.getElementById('articleCategory').value,
+                date: document.getElementById('articleDate').value,
+                slug: document.getElementById('articleSlug').value,
+                words: content.trim().split(/\s+/).filter(w => w.length > 0).length,
+                createdAt: new Date().toISOString()
+            };
+
+            storedArticles.push(article);
+            localStorage.setItem('enigmaArticles', JSON.stringify(storedArticles));
+            alert('✓ Borrador guardado con éxito');
+            loadStoredArticles();
+        }
+
+        function verifyAllSources() {
+            const sources = ['https://ejemplo.com/comunicado-stti', 'https://ejemplo.com/articulo-tecnico'];
+            const resultsDiv = document.getElementById('verifyResults');
+            resultsDiv.innerHTML = '';
+
+            sources.forEach(url => {
+                const isValid = isValidURL(url);
+                const statusClass = isValid ? 'status-valid' : 'status-invalid';
+                const statusText = isValid ? '✓ Válida' : '✗ Inválida';
+
+                const div = document.createElement('div');
+                div.className = 'flex items-center justify-between p-4 bg-gray-50 rounded-lg border border-gray-300';
+                div.innerHTML = `
+                    <a href="${url}" target="_blank" class="text-blue-600 hover:underline truncate">${url}</a>
+                    <span class="status-badge ${statusClass} ml-2">${statusText}</span>
+                `;
+                resultsDiv.appendChild(div);
+            });
+        }
+
+        function isValidURL(string) {
+            try {
+                new URL(string);
+                return true;
+            } catch (_) {
+                return false;
+            }
+        }
+
+        function generateThumbnailFromTitle() {
+            const title = document.getElementById('articleTitle').value;
+            const canvas = document.getElementById('thumbnailCanvas');
+            const ctx = canvas.getContext('2d');
+
+            ctx.fillStyle = '#1e40af';
+            ctx.fillRect(0, 0, 1200, 630);
+
+            ctx.fillStyle = 'rgba(255,255,255,0.1)';
+            ctx.fillRect(0, 0, 400, 630);
+            ctx.fillRect(800, 0, 400, 630);
+
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 72px Arial';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            const textX = 600;
+            const textY = 315;
+            wrapText(ctx, title, textX, textY, 1000, 100);
+
+            ctx.font = '32px Arial';
+            ctx.fillStyle = '#e0f2fe';
+            ctx.fillText('ENIGMA CIENCIA', 600, 550);
+        }
+
+        function wrapText(ctx, text, x, y, maxWidth, lineHeight) {
+            const words = text.split(' ');
+            let line = '';
+            for (let i = 0; i < words.length; i++) {
+                const testLine = line + words[i] + ' ';
+                const metrics = ctx.measureText(testLine);
+                if (metrics.width > maxWidth && i > 0) {
+                    ctx.fillText(line, x, y);
+                    line = words[i] + ' ';
+                    y += lineHeight;
+                } else {
+                    line = testLine;
+                }
+            }
+            ctx.fillText(line, x, y);
+        }
+
+        function downloadThumbnail() {
+            const canvas = document.getElementById('thumbnailCanvas');
+            const link = document.createElement('a');
+            link.href = canvas.toDataURL('image/png');
+            link.download = `${document.getElementById('articleSlug').value || 'miniatura'}-1200x630.png`;
+            link.click();
+        }
+
+        function generatePreview() {
+            const title = document.getElementById('articleTitle').value;
+            const bajada = document.getElementById('articleBajada').value;
+            const category = document.getElementById('articleCategory').value;
+            const date = document.getElementById('articleDate').value;
+            const slug = document.getElementById('articleSlug').value;
+
+            const metaTags = `<!-- Meta tags Open Graph -->
+<meta property="og:title" content="${title}">
+<meta property="og:description" content="${bajada}">
+<meta property="og:url" content="https://enigmaciencia.com/articulo/${slug}">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://enigmaciencia.com/img/${slug}-1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${title}">
+<meta name="twitter:description" content="${bajada}">
+<meta name="twitter:image" content="https://enigmaciencia.com/img/${slug}-1200x630.png">
+<meta name="description" content="${bajada}">`;
+
+            const schema = {
+                "@context": "https://schema.org",
+                "@type": "NewsArticle",
+                "headline": title,
+                "description": bajada,
+                "image": `https://enigmaciencia.com/img/${slug}-1200x630.png`,
+                "datePublished": date,
+                "author": {
+                    "@type": "Organization",
+                    "name": "ENIGMA CIENCIA"
+                }
+            };
+
+            document.getElementById('metaTagsPreview').textContent = metaTags;
+            document.getElementById('schemaPreview').textContent = JSON.stringify(schema, null, 2);
+        }
+
+        function copyMetaTags() {
+            const metaTags = document.getElementById('metaTagsPreview').textContent;
+            navigator.clipboard.writeText(metaTags).then(() => alert('✓ Meta tags copiados')).catch(() => alert('Error al copiar'));
+        }
+
+        function copySchema() {
+            const schema = document.getElementById('schemaPreview').textContent;
+            navigator.clipboard.writeText(schema).then(() => alert('✓ Schema copiado')).catch(() => alert('Error al copiar'));
+        }
+
+        function downloadHTML() {
+            const title = document.getElementById('articleTitle').value;
+            const bajada = document.getElementById('articleBajada').value;
+            const content = document.getElementById('articleContent').value;
+            const category = document.getElementById('articleCategory').value;
+            const date = document.getElementById('articleDate').value;
+            const slug = document.getElementById('articleSlug').value;
+
+            const html = `<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>${title} - ENIGMA CIENCIA</title>
+    ${document.getElementById('metaTagsPreview').textContent}
+    <script type="application/ld+json">
+${JSON.stringify(JSON.parse(document.getElementById('schemaPreview').textContent), null, 2)}
+    </script>
+</head>
+<body>
+    <article>
+        <h1>${title}</h1>
+        <p class="bajada">${bajada}</p>
+        <p><small>${category} • ${date}</small></p>
+        <div class="content">
+            ${content.split('\n').map(p => p.trim() ? `<p>${p}</p>` : '').join('')}
+        </div>
+    </article>
+</body>
+</html>`;
+
+            const link = document.createElement('a');
+            link.href = 'data:text/html,' + encodeURIComponent(html);
+            link.download = `${slug}.html`;
+            link.click();
+        }
+
+        function loadStoredArticles() {
+            storedArticles = JSON.parse(localStorage.getItem('enigmaArticles') || '[]');
+            const tbody = document.getElementById('articlesTable');
+            tbody.innerHTML = '';
+
+            if (storedArticles.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" class="text-center text-gray-500">Sin artículos guardados - Guarda uno con el botón 💾</td></tr>';
+                return;
+            }
+
+            storedArticles.forEach(article => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td class="font-semibold">${article.title}</td>
+                    <td>${article.category}</td>
+                    <td>${article.date}</td>
+                    <td>${article.words}</td>
+                    <td>
+                        <button class="btn btn-danger text-sm px-2 py-1" onclick="deleteArticle(${article.id})">🗑️</button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function deleteArticle(id) {
+            if (!confirm('¿Eliminar este artículo?')) return;
+            storedArticles = storedArticles.filter(a => a.id != id);
+            localStorage.setItem('enigmaArticles', JSON.stringify(storedArticles));
+            loadStoredArticles();
+        }
+
+        function exportAllJSON() {
+            const json = JSON.stringify(storedArticles, null, 2);
+            const link = document.createElement('a');
+            link.href = 'data:application/json,' + encodeURIComponent(json);
+            link.download = `enigma-articulos-${new Date().toISOString().split('T')[0]}.json`;
+            link.click();
+        }
+
+        function clearAllArticles() {
+            if (!confirm('¿Eliminar TODOS los artículos? Esta acción no se puede deshacer.')) return;
+            localStorage.removeItem('enigmaArticles');
+            storedArticles = [];
+            loadStoredArticles();
+            alert('✓ Almacenamiento limpiado');
+        }
+
+        // Generar preview al cargar
+        window.addEventListener('load', function() {
+            generatePreview();
+            generateThumbnailFromTitle();
+        });
+    </script>
+</body>
+</html>
