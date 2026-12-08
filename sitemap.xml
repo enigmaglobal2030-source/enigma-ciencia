@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://enigmaciencia.com/</loc><lastmod>2026-12-07</lastmod><priority>1.0</priority></url>
+  <url><loc>https://enigmaciencia.com/</loc><lastmod>2026-12-08</lastmod><priority>1.0</priority></url>
+  <url><loc>https://enigmaciencia.com/articulo/vnx-101-sentry-cd19-leucemia-linfoblastica</loc><lastmod>2026-12-08</lastmod><priority>0.8</priority></url>
   <url><loc>https://enigmaciencia.com/articulo/memoria-cuantica-qram-chip-superconductor-zhejiang</loc><lastmod>2026-12-07</lastmod><priority>0.8</priority></url>
   <url><loc>https://enigmaciencia.com/articulo/tianwen2-recoge-muestra-asteroide-kamooalewa</loc><lastmod>2026-12-07</lastmod><priority>0.8</priority></url>
   <url><loc>https://enigmaciencia.com/articulo/gorilas-escalera-viviente-rama-ramat-gan</loc><lastmod>2026-12-07</lastmod><priority>0.8</priority></url>
@@ -208,10 +209,10 @@
   <url><loc>https://enigmaciencia.com/articulo/203-un-solo-pinchazo-crispr-y-dos-anos</loc><lastmod>2026-11-07</lastmod><priority>0.8</priority></url>
   <url><loc>https://enigmaciencia.com/articulo/202-china-alcanza-la-temperatura-mas-baja-jamas</loc><lastmod>2026-11-06</lastmod><priority>0.8</priority></url>
   <url><loc>https://enigmaciencia.com/articulo/201-via-wnt-al-descubierto-nueva-estrategia-de</loc><lastmod>2026-11-02</lastmod><priority>0.8</priority></url>
-  <url><loc>https://enigmaciencia.com/acerca</loc><lastmod>2026-12-07</lastmod><priority>0.3</priority></url>
-  <url><loc>https://enigmaciencia.com/criterios-editoriales</loc><lastmod>2026-12-07</lastmod><priority>0.3</priority></url>
-  <url><loc>https://enigmaciencia.com/contacto</loc><lastmod>2026-12-07</lastmod><priority>0.3</priority></url>
-  <url><loc>https://enigmaciencia.com/privacidad</loc><lastmod>2026-12-07</lastmod><priority>0.2</priority></url>
-  <url><loc>https://enigmaciencia.com/terminos-de-uso</loc><lastmod>2026-12-07</lastmod><priority>0.2</priority></url>
-  <url><loc>https://enigmaciencia.com/publicidad</loc><lastmod>2026-12-07</lastmod><priority>0.2</priority></url>
+  <url><loc>https://enigmaciencia.com/acerca</loc><lastmod>2026-12-08</lastmod><priority>0.3</priority></url>
+  <url><loc>https://enigmaciencia.com/criterios-editoriales</loc><lastmod>2026-12-08</lastmod><priority>0.3</priority></url>
+  <url><loc>https://enigmaciencia.com/contacto</loc><lastmod>2026-12-08</lastmod><priority>0.3</priority></url>
+  <url><loc>https://enigmaciencia.com/privacidad</loc><lastmod>2026-12-08</lastmod><priority>0.2</priority></url>
+  <url><loc>https://enigmaciencia.com/terminos-de-uso</loc><lastmod>2026-12-08</lastmod><priority>0.2</priority></url>
+  <url><loc>https://enigmaciencia.com/publicidad</loc><lastmod>2026-12-08</lastmod><priority>0.2</priority></url>
 </urlset>
