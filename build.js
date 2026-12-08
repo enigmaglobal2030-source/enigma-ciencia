@@ -57,6 +57,7 @@ function placeholder(category) {
 }
 
 function head({ title, description, canonical, image, type = "website", jsonld = null }) {
+  image = /^https?:/.test(image) ? image : `${SITE}/${String(image).replace(/^\/+/, "")}`;
   return `<!DOCTYPE html>
 <html lang="es">
 <head>
@@ -193,7 +194,7 @@ function mediaHtml(a, large = false, priority = false) {
       </div>
     </div>`;
   }
-  return `<img src="${esc(a.image)}" alt="${esc(a.title)}" class="w-full ${h} object-cover" width="800" height="600" loading="${large || priority ? "eager" : "lazy"}" fetchpriority="${large || priority ? "high" : "auto"}" decoding="async" onerror="this.src='${placeholder(a.category)}'">`;
+  return `<img src="${esc(/^https?:/.test(a.image) ? a.image : "/" + String(a.image).replace(/^\/+/, ""))}" alt="${esc(a.title)}" class="w-full ${h} object-cover" width="800" height="600" loading="${large || priority ? "eager" : "lazy"}" fetchpriority="${large || priority ? "high" : "auto"}" decoding="async" onerror="this.src='${placeholder(a.category)}'">`;
 }
 
 function card(a, index = 0) {
