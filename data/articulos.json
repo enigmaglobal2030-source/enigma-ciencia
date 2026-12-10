@@ -1,5 +1,21 @@
 [
   {
+    "id": 413,
+    "slug": "vacuna-malaria-pfspz-larc2-ensayo-fase-1",
+    "title": "UNA VACUNA CON PARÁSITO DE MALARIA MODIFICADO EVITÓ LA INFECCIÓN EN 13 DE 15 VOLUNTARIOS EN UN ENSAYO CON PERSONAS",
+    "category": "Medicina y Biotecnología",
+    "date": "2026-12-10",
+    "summary": "Una vacuna elaborada con un parásito de la malaria al que se le quitaron dos genes protegió a 13 de 15 voluntarios sanos en un ensayo de fase 1. La muestra es pequeña y el resultado es inicial.",
+    "content": "<p>Le quitaron dos genes al parásito de la malaria y, con ese parásito debilitado, fabricaron una vacuna. Suena contradictorio, pero en un ensayo con voluntarios sanos la mayoría quedó protegida frente a la infección.</p>\n<p>El experimento lo presentó Sanaria, la empresa que desarrolló la vacuna, junto con investigadores de la Universidad de Washington. Participaron 22 adultos sanos, de 18 a 45 años, que nunca habían tenido malaria. Quince recibieron la vacuna y siete una solución salina, sin que ellos ni el equipo supieran quién recibió cada una.</p>\n<p>La clave está en el hígado. El parásito, llamado PfSPZ-LARC2, entra en las células hepáticas, crece durante una etapa avanzada y luego se detiene y muere antes de llegar a la sangre. Así el sistema inmune aprende a reconocer muchas proteínas del parásito sin que la persona se enferme.</p>\n<p>Entre tres y cuatro meses después de la última dosis, los voluntarios fueron expuestos de forma controlada a una cepa distinta de la que se usó para fabricar la vacuna. Trece de los quince vacunados no se infectaron. Los siete que recibieron el placebo sí se infectaron. La empresa calcula una eficacia del 87 %, con un intervalo de confianza del 60 al 99 %.</p>\n<h3>Rigor científico</h3>\n<p>Fase: ensayo clínico de fase 1, con 22 personas y un resultado que el propio equipo llama inicial. La vacuna está en fase 2 en Burkina Faso y Malí. El informe clínico completo se espera en el primer trimestre de 2027.</p>\n<p>Los datos proceden de un comunicado de la empresa y de una presentación en la Sociedad Americana de Medicina Tropical e Higiene, no de una publicación revisada por pares. El intervalo de confianza es amplio y la muestra es muy pequeña. Todavía no se sabe cómo funciona en zonas donde la malaria es común ni en personas que han estado expuestas a ella durante toda la vida.</p>",
+    "sources": "Sanaria Inc., comunicado de prensa del 19 de noviembre de 2026 sobre el ensayo PfSPZ-LARC2 (NCT06735209); American Society of Tropical Medicine and Hygiene (ASTMH), presentación en su reunión anual de 2026; NIAID, Institutos Nacionales de Salud de EE. UU., patrocinador del estudio, 2026.",
+    "image": "img/413-vacuna-malaria-pfspz-larc2.webp",
+    "imageCaption": "Imagen ilustrativa generada por IA. No es una fotografía del estudio, de la vacuna ni del mosquito del ensayo.",
+    "metaTitle": "Vacuna de malaria con parásito modificado: 13 de 15 voluntarios protegidos | Enigma Ciencia",
+    "metaDescription": "Una vacuna con el parásito de la malaria debilitado protegió a 13 de 15 voluntarios sanos en un ensayo de fase 1. Qué se ha demostrado y qué falta.",
+    "publicado": true,
+    "estado": "publicado"
+  },
+  {
     "id": 412,
     "slug": "ibm-nanostack-chip-07-nanometros-transistores-apilados",
     "title": "IBM PRESENTA UNA NUEVA ARQUITECTURA DE TRANSISTORES PARA IR MÁS ALLÁ DE LOS 2 NANÓMETROS",
