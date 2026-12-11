@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Almacenamiento reversible en ADN: guardar, borrar y reescribir información</title>
+  <meta name="description" content="Investigadores en China desarrollaron una arquitectura molecular que permite almacenar, borrar y reescribir datos en ADN de forma reversible y controlada.">
+  <link rel="canonical" href="https://enigmaciencia.com/articulo/almacenamiento-adn-memoria-reversible-shanghai">
+  <meta name="google-site-verification" content="60OQwXNBe3P9nVm1IpDHfyjJXsXt2p-ibGQ8s8H_Hz8">
+  <meta property="og:title" content="Almacenamiento reversible en ADN: guardar, borrar y reescribir información">
+  <meta property="og:description" content="Investigadores en China desarrollaron una arquitectura molecular que permite almacenar, borrar y reescribir datos en ADN de forma reversible y controlada.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://enigmaciencia.com/articulo/almacenamiento-adn-memoria-reversible-shanghai">
+  <meta property="og:image" content="https://enigmaciencia.com/almacenamiento-adn-memoria-reversible-shanghai.jpg">
+  <link rel="preload" as="image" href="https://enigmaciencia.com/almacenamiento-adn-memoria-reversible-shanghai.jpg" fetchpriority="high">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Almacenamiento reversible en ADN: guardar, borrar y reescribir información">
+  <meta name="twitter:description" content="Investigadores en China desarrollaron una arquitectura molecular que permite almacenar, borrar y reescribir datos en ADN de forma reversible y controlada.">
+  <meta name="twitter:image" content="https://enigmaciencia.com/almacenamiento-adn-memoria-reversible-shanghai.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Crect x='2' y='4' width='6' height='22' rx='3' fill='%23f07150'/%3E%3Crect x='12' y='4' width='6' height='22' rx='3' fill='%2338bdf8'/%3E%3Crect x='22' y='4' width='6' height='22' rx='3' fill='%233b82f6'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Lora:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+  <script>(function(){try{if(localStorage.getItem("theme")==="dark"){document.documentElement.setAttribute("data-theme","dark")}}catch(e){}})();</script>
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    html[data-theme="dark"] body { background-color: #0b1f3a; color: #e6f0fb; }
+    html[data-theme="dark"] header { background-color: rgba(11,31,58,.95) !important; border-color: #1f3a60 !important; }
+    html[data-theme="dark"] .bg-white { background-color: #12294a !important; }
+    html[data-theme="dark"] [class*="bg-white/"] { background-color: rgba(18,41,74,.9) !important; }
+    html[data-theme="dark"] .bg-slate-50 { background-color: #0f2544 !important; }
+    html[data-theme="dark"] .bg-slate-100, html[data-theme="dark"] .bg-slate-200 { background-color: #1f3a60 !important; }
+    html[data-theme="dark"] .bg-slate-900 { background-color: #061426 !important; }
+    html[data-theme="dark"] .text-slate-900 { color: #e6f0fb !important; }
+    html[data-theme="dark"] .text-slate-700, html[data-theme="dark"] .text-slate-800 { color: #c3d3e8 !important; }
+    html[data-theme="dark"] .text-slate-600, html[data-theme="dark"] .text-slate-500 { color: #9fb4cf !important; }
+    html[data-theme="dark"] .text-slate-400 { color: #7f93ad !important; }
+    html[data-theme="dark"] .border-slate-200, html[data-theme="dark"] .border-slate-300 { border-color: #1f3a60 !important; }
+    html[data-theme="dark"] .article-body p { color: #c3d3e8; }
+    html[data-theme="dark"] .article-body h2, html[data-theme="dark"] .article-body h3, html[data-theme="dark"] .article-body strong { color: #e6f0fb; }
+    .theme-toggle { border: 1px solid #94a3b8; border-radius: 999px; padding: 4px 10px; font-size: 12px; font-weight: 700; color: #0f172a; background: transparent; cursor: pointer; white-space: nowrap; }
+    html[data-theme="dark"] .theme-toggle { color: #e6f0fb; border-color: #3b5a85; }
+    html[data-theme="dark"] [class*="text-[#0b1f3a]"], html[data-theme="dark"] [class*="text-[#0f172a]"], html[data-theme="dark"] [class*="text-[#1e1b18]"] { color: #e6f0fb !important; }
+    html[data-theme="dark"] [class*="bg-slate-200/"] { background-color: rgba(31,58,96,.75) !important; }
+    html[data-theme="dark"] .hover:bg-slate-200:hover { background-color: #2a4a75 !important; }
+    body { font-family: 'Inter', sans-serif; background-color: #f1f5f9; color: #0b1f3a; }
+    .editorial-serif { font-family: 'Lora', serif; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .article-body p { margin-bottom: 1.5rem; line-height: 1.85; font-size: 1.125rem; color: #334155; }
+    .article-body h2, .article-body h3 { font-family: 'Lora', serif; font-weight: 700; color: #0f172a; margin-top: 2.5rem; margin-bottom: 1rem; }
+    .article-body h2 { font-size: 1.75rem; }
+    .article-body h3 { font-size: 1.5rem; }
+    .article-body strong { color: #0f172a; }
+    .article-body a { color: #0284c7; text-decoration: underline; }
+    img { max-width: 100%; height: auto; display: block; }
+    .article-card { content-visibility: auto; contain-intrinsic-size: 420px; }
+    img[src*="/thumb/"], img[src*="placehold.co"], img[src*="upload.wikimedia.org"] { max-height: 280px; width: 100%; object-fit: cover; }
+    @media (min-width: 768px) { img[src*="/thumb/"], img[src*="placehold.co"], img[src*="upload.wikimedia.org"] { max-height: 420px; } }
+  </style>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6763372649272480" crossorigin="anonymous"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-VCJDRN3D3Y"></script>
+  <script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-VCJDRN3D3Y');</script>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#0284c7">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon-180.png">
+  <script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js");</script>
+  <script>document.addEventListener("DOMContentLoaded",function(){var b=document.getElementById("theme-toggle");if(!b)return;function isDark(){return document.documentElement.getAttribute("data-theme")==="dark"}function sync(){var d=isDark();b.textContent=d?"Modo claro":"Modo oscuro";b.setAttribute("aria-label",d?"Cambiar a modo claro":"Cambiar a modo oscuro")}sync();b.addEventListener("click",function(){var d=isDark();if(d){document.documentElement.removeAttribute("data-theme")}else{document.documentElement.setAttribute("data-theme","dark")}try{localStorage.setItem("theme",d?"light":"dark")}catch(e){}sync()})});</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"NewsArticle","headline":"Almacenamiento reversible en moléculas de ADN: una arquitectura que permite guardar, borrar y reescribir información","description":"Investigadores en China desarrollaron una arquitectura molecular que permite almacenar, borrar y reescribir datos en ADN de forma reversible y controlada.","image":["almacenamiento-adn-memoria-reversible-shanghai.jpg"],"datePublished":"2026-12-10","dateModified":"2026-12-10","author":{"@type":"Organization","name":"Enigma Ciencia"},"publisher":{"@type":"Organization","name":"Enigma Ciencia","email":"enigmaglobal2030@gmail.com"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://enigmaciencia.com/articulo/almacenamiento-adn-memoria-reversible-shanghai"}}</script>
+</head>
+<body class="min-h-screen flex flex-col">
+
+<header class="sticky top-0 z-50 bg-[#f1f5f9]/95 backdrop-blur border-b border-slate-200">
+  <div class="max-w-7xl mx-auto px-4 sm:px-8 py-3 sm:py-0 sm:h-20 flex flex-wrap items-center justify-between gap-y-2">
+    <a href="/" class="flex items-center space-x-3" aria-label="Enigma Ciencia, inicio">
+      <div class="flex items-center space-x-1 h-6">
+        <div class="w-1.5 h-full bg-[#f07150] rounded-full -skew-x-12"></div>
+        <div class="w-1.5 h-full bg-[#38bdf8] rounded-full -skew-x-12"></div>
+        <div class="w-1.5 h-full bg-[#3b82f6] rounded-full -skew-x-12"></div>
+      </div>
+      <span class="text-sm sm:text-xl font-black tracking-tight text-slate-900 font-mono uppercase">Enigma Ciencia</span>
+    </a>
+    <nav class="flex flex-wrap gap-y-2 w-full sm:w-auto items-center justify-between sm:justify-end gap-x-4 sm:gap-x-6 text-xs sm:text-sm font-semibold text-slate-700">
+      <a href="/#articulos" class="hover:text-[#0284c7]">Artículos</a>
+      <a href="/acerca" class="hover:text-[#0284c7]">Acerca</a>
+      <a href="/criterios-editoriales" class="hover:text-[#0284c7]">Criterios editoriales</a>
+      <a href="/contacto" class="hover:text-[#0284c7]">Contacto</a>
+      <a href="https://www.facebook.com/profile.php?id=61581561126366" target="_blank" rel="noopener noreferrer" class="text-[#1877F2] hover:underline">Facebook</a>
+      <a href="https://www.youtube.com/channel/UC3ipBC64xkxwqhT9S4ZBRfA" target="_blank" rel="noopener noreferrer" class="text-[#FF0000] hover:underline">YouTube</a>
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Cambiar a modo oscuro">Modo oscuro</button>
+    </nav>
+  </div>
+</header>
+<main class="max-w-3xl mx-auto px-4 sm:px-8 py-10 sm:py-14 w-full">
+  <nav class="text-xs text-slate-500 mb-6"><a href="/" class="hover:text-[#0284c7]">Inicio</a> / <span>Medicina y Biotecnología</span></nav>
+  <article>
+    <header class="space-y-3 mb-6">
+      <span class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-sky-100 text-[#0284c7]">Medicina y Biotecnología</span>
+      <h1 class="editorial-serif text-3xl sm:text-5xl font-bold text-slate-900 leading-tight">Almacenamiento reversible en moléculas de ADN: una arquitectura que permite guardar, borrar y reescribir información</h1>
+      <p class="flex items-center gap-2 text-sm font-semibold text-green-600"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path stroke-linecap="round" d="M12 7v5l3 2"></path></svg>5 minutos de lectura</p>
+      <p class="text-sm text-slate-500"></p>
+      <time datetime="2026-12-10" class="block text-xs font-mono text-slate-500">10 DIC 2026 · Enigma Ciencia</time>
+    </header>
+    <div class="mb-6"><button type="button" id="escuchar" class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-slate-300 bg-white text-slate-700 hover:border-[#0284c7] hover:text-[#0284c7] text-sm font-semibold">Escuchar artículo</button></div>
+    <figure class="mb-8"><div class="rounded-2xl overflow-hidden shadow-sm"><img src="/almacenamiento-adn-memoria-reversible-shanghai.jpg" alt="Almacenamiento reversible en moléculas de ADN: una arquitectura que permite guardar, borrar y reescribir información" class="w-full h-80 object-cover" width="800" height="600" loading="eager" fetchpriority="high" decoding="async" onerror="this.src='https://placehold.co/800x600/f1f5f9/334155?text=Medicina%20y%20Biotecnolog%C3%ADa'"></div></figure>
+    
+    <div class="article-body"><h1>Almacenamiento reversible en moléculas de ADN: una arquitectura que permite guardar, borrar y reescribir información</h1>
+
+<p>La capacidad de guardar datos en moléculas de ácido desoxirribonucleico ha fascinado a investigadores durante años. Una molécula de ADN, el material hereditario de la vida, posee una densidad de información extraordinaria: en un peso equivalente al de un grano de arroz cabe teóricamente la información de millones de libros. Sin embargo, existe un dilema que ha frenado la adopción práctica: los sistemas que protegen los datos durante años tienden a mantenerlos sellados y difíciles de modificar, mientras que aquellos que permiten acceso rápido ofrecen menos protección contra la degradación.</p>
+
+<p>Un equipo de investigadores en China abordó este conflicto mediante una estrategia molecular ingeniosa. En lugar de elegir entre seguridad prolongada o flexibilidad de acceso, diseñaron una arquitectura que transita entre dos estados: uno fluido que facilita la lectura y escritura, y otro estructurado que actúa como fortaleza molecular.</p>
+
+<h2>Cómo funciona el sistema de dos fases</h2>
+
+<p>La solución se basa en un principio conocido como separación de fases líquido-líquido, que ocurre naturalmente en sistemas bioquímicos. Los investigadores de Shanghai Jiao Tong University y sus colaboradores utilizaron este mecanismo para crear compartimentos moleculares controlables.</p>
+
+<p>En la configuración fluida, las cadenas de ADN que contienen la información se encuentran suspendidas en gotas líquidas. En este estado, otras moléculas pequeñas pueden acercarse, leer la información codificada y realizar operaciones de escritura o supresión de datos. Es comparable a tener un archivo de documentos sobre una mesa de trabajo: accesible, pero vulnerable.</p>
+
+<p>Cuando llega el momento de proteger la información almacenada, el sistema cambia de configuración. Las moléculas de ADN se reorganizan para formar estructuras geométricas complejas, como tetraedros tridimensionales. Estos andamios moleculares rodean y protegen la información genética, dificultando que enzimas degradantes o factores físicos dañen los datos. Es el equivalente molecular a guardar los documentos en una bóveda blindada.</p>
+
+<p>Lo notable del sistema es que esta transición entre estados es reversible y controlable. Los investigadores pueden cambiar el entorno químico para transformar la estructura protectora nuevamente en una configuración fluida, permitiendo acceso posterior o nuevas operaciones de edición.</p>
+
+<h2>¿Qué se ha logrado?</h2>
+
+<p>En los experimentos reportados, el sistema demostró capacidades concretas en tres operaciones fundamentales: almacenamiento, borrado selectivo y reescritura.</p>
+
+<p>Respecto al almacenamiento, los autores calculan una densidad teórica de aproximadamente setenta mil millones de gigabytes por gramo de ADN. Para contextualizar esta cifra: toda la información digital del mundo moderno, si fuese comprimida, entraría en unos cuantos kilogramos de este material. En las pruebas prácticas, el sistema completó la carga de datos con una tasa de éxito cercana al 84 % en un lapso de cinco minutos. Esta velocidad es significativa, pues los sistemas anteriores tendían a ser mucho más lentos.</p>
+
+<p>El borrado de información fue más desafiante. El equipo logró eliminar de manera selectiva ciertas secciones de datos, alcanzando una tasa de borrado cercana al 65 %. Esto indica que, aunque es posible, aún existen moléculas de ADN que resisten la eliminación, una limitación que requiere refinamiento.</p>
+
+<p>La reescritura y sustitución de datos mostró resultados más prometedores, superando el 99 % de éxito en las operaciones realizadas. Esto sugiere que modificar información existente es más viable que eliminarla completamente.</p>
+
+<p>El artículo incluye esquemas visuales que ilustran las transformaciones entre las fases fluida y protegida, así como las estructuras moleculares intermedias que permitirían estas operaciones reversibles.</p>
+
+<h2>RIGOR CIENTÍFICO</h2>
+
+<p><strong>Lo que está comprobado:</strong> los investigadores demostraron operaciones moleculares controladas en un sistema de laboratorio que utiliza separación de fases programable. Confirmaron que la información se puede cargar, borrar de manera selectiva y reescribir utilizando métodos químicos específicos. El trabajo fue revisado por pares y publicado en Nature Communications.</p>
+
+<p><strong>Lo que no está demostrado:</strong> la densidad expresada por masa teórica no es directamente comparable a la capacidad de un dispositivo funcional. Los cálculos no incluyen los sistemas de lectura, escritura, control de temperatura, o la infraestructura física necesaria para un aparato práctico. No está claro tampoco si estas operaciones mantendrían la misma eficacia con volúmenes mucho mayores de ADN, ni qué sucede cuando se realizan múltiples ciclos de reescritura sobre los mismos datos.</p>
+
+<p><strong>Preguntas abiertas:</strong> ¿cuántas veces se puede ciclar entre la fase fluida y la fase protegida sin que se degraden las moléculas? ¿cuál es la durabilidad real del almacenamiento bajo condiciones ambientales variables? ¿qué ocurre con la integridad de los datos después de meses o años? ¿cuáles serían los costes de operación para un sistema escalado?</p>
+
+<p><strong>Contexto del avance:</strong> este es un trabajo de investigación experimental publicado en forma de artículo científico. No representa una tecnología disponible comercialmente ni un sistema listo para almacenar datos personales o empresariales. Es un paso en la comprensión de cómo manipular molecularmente la información biológica.</p>
+
+<h2>Por qué importa</h2>
+
+<p>Los archivos digitales modernos requieren energía constante para mantener la información en dispositivos como discos duros o memorias de estado sólido. Con el tiempo, el consumo energético de preservar datos acumulados se convierte en un costo significativo para servidores, centros de datos y gobiernos. El ADN, por el contrario, es estable químicamente durante siglos, e idealmente requeriría poca o ninguna energía activa para mantener la información intacta.</p>
+
+<p>Un sistema que combina la densidad del ADN con la capacidad de modificar datos cuando sea necesario abriría posibilidades para archivos de largo plazo. Instituciones como museos, bibliotecas o gobiernos podrían almacenar registros históricos, genomas completos, o secuencias de conocimiento cultural en cantidades extraordinarias dentro de volúmenes diminutos. También resultaría relevante para la biología sintética, donde programar cambios en la información genética durante una operación es un objetivo clave.</p>
+
+<p>Sin embargo, el camino desde esta demostración de laboratorio hasta un sistema práctico implica resolver numerosas preguntas técnicas, optimizar velocidades, mejorar tasas de borrado, y validar la estabilidad a largo plazo. Los investigadores han mostrado que es posible; lo que sigue es hacer que sea confiable, escalable y económico.</p>
+
+<h2>Fuentes</h2>
+
+<p>Nature Communications. "DNA memory architecture." Publicado el 10 de diciembre de 2026. Disponible en la revista académica Nature Communications. Autores afiliados a Shanghai Jiao Tong University y colaboradores.</p></div>
+    <div class="mt-10 p-6 bg-slate-50 border border-slate-200 rounded-2xl space-y-2">
+      <h2 class="text-xs uppercase tracking-wider font-bold text-[#0284c7]">Fuentes</h2>
+      <p class="text-sm text-slate-600" style="overflow-wrap:anywhere">Nature Communications. DNA memory architecture. Publicado el 10 de diciembre de 2026.</p>
+    </div>
+    
+    <div class="mt-8 flex flex-wrap items-center gap-2">
+      <span class="text-xs font-bold uppercase tracking-wider text-slate-500 mr-1">Compartir</span>
+      <a href="https://wa.me/?text=Almacenamiento%20reversible%20en%20mol%C3%A9culas%20de%20ADN%3A%20una%20arquitectura%20que%20permite%20guardar%2C%20borrar%20y%20reescribir%20informaci%C3%B3n%20https%3A%2F%2Fenigmaciencia.com%2Farticulo%2Falmacenamiento-adn-memoria-reversible-shanghai" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-3 py-1.5 rounded-full border border-slate-300 bg-white text-slate-700 hover:border-[#0284c7] hover:text-[#0284c7] text-xs font-semibold">WhatsApp</a>
+      <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fenigmaciencia.com%2Farticulo%2Falmacenamiento-adn-memoria-reversible-shanghai" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-3 py-1.5 rounded-full border border-slate-300 bg-white text-slate-700 hover:border-[#0284c7] hover:text-[#0284c7] text-xs font-semibold">Facebook</a>
+      <a href="https://twitter.com/intent/tweet?text=Almacenamiento%20reversible%20en%20mol%C3%A9culas%20de%20ADN%3A%20una%20arquitectura%20que%20permite%20guardar%2C%20borrar%20y%20reescribir%20informaci%C3%B3n&url=https%3A%2F%2Fenigmaciencia.com%2Farticulo%2Falmacenamiento-adn-memoria-reversible-shanghai" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-3 py-1.5 rounded-full border border-slate-300 bg-white text-slate-700 hover:border-[#0284c7] hover:text-[#0284c7] text-xs font-semibold">X</a>
+      <a href="mailto:?subject=Almacenamiento%20reversible%20en%20mol%C3%A9culas%20de%20ADN%3A%20una%20arquitectura%20que%20permite%20guardar%2C%20borrar%20y%20reescribir%20informaci%C3%B3n&body=https%3A%2F%2Fenigmaciencia.com%2Farticulo%2Falmacenamiento-adn-memoria-reversible-shanghai" class="inline-flex items-center px-3 py-1.5 rounded-full border border-slate-300 bg-white text-slate-700 hover:border-[#0284c7] hover:text-[#0284c7] text-xs font-semibold">Correo</a>
+      <button type="button" data-copy="https://enigmaciencia.com/articulo/almacenamiento-adn-memoria-reversible-shanghai" class="copy-link inline-flex items-center px-3 py-1.5 rounded-full border border-slate-300 bg-white text-slate-700 hover:border-[#0284c7] hover:text-[#0284c7] text-xs font-semibold">Copiar enlace</button>
+      <button type="button" data-native="https://enigmaciencia.com/articulo/almacenamiento-adn-memoria-reversible-shanghai" data-title="Almacenamiento reversible en moléculas de ADN: una arquitectura que permite guardar, borrar y reescribir información" class="native-share hidden inline-flex items-center px-3 py-1.5 rounded-full border border-slate-300 bg-white text-slate-700 hover:border-[#0284c7] hover:text-[#0284c7] text-xs font-semibold">Compartir</button>
+    </div>
+    <script>
+      document.querySelectorAll('.copy-link').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var url = b.getAttribute('data-copy');
+          var done = function () { b.textContent = 'Enlace copiado'; };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(done, function () {});
+          }
+        });
+      });
+      var nb = document.querySelector('.native-share');
+      if (nb && navigator.share) {
+        nb.classList.remove('hidden');
+        nb.addEventListener('click', function () {
+          navigator.share({ title: nb.getAttribute('data-title'), url: nb.getAttribute('data-native') }).catch(function () {});
+        });
+      }
+    </script>
+    <script>(function(){var b=document.getElementById("escuchar");var synth=window.speechSynthesis;if(!b||!synth||!("SpeechSynthesisUtterance" in window)){if(b)b.remove();return;}var leyendo=false,cola=[],indice=0,vozActual=null,esperaVoces=null;function texto(){var c=document.querySelector(".article-body");var h=document.querySelector("article h1");return (h?h.innerText+". ":"")+(c?c.innerText:"");}function estado(listo){leyendo=listo;b.textContent=listo?"Detener lectura":"Escuchar artículo";b.setAttribute("aria-label",b.textContent);}function parar(){cola=[];indice=0;vozActual=null;if(esperaVoces){clearTimeout(esperaVoces);esperaVoces=null;}synth.cancel();estado(false);}function vozEspanol(){var voces=synth.getVoices()||[];if(!voces.length)return null;var preferidas=["es-MX","es-419","es-US","es-ES","es"];for(var i=0;i<preferidas.length;i++){var exacta=voces.find(function(x){return (x.lang||"").toLowerCase()===preferidas[i].toLowerCase();});if(exacta)return exacta;}return voces.find(function(x){return /^es([-_]|$)/i.test(x.lang||"");})||null;}function dividirLargo(s){var limpio=s.trim();if(limpio.length<=260)return [limpio];var partes=limpio.split(/(?<=[,;:])\s+/),salida=[],actual="";partes.forEach(function(p){if(actual&&(actual+" "+p).length>220){salida.push(actual.trim());actual=p;}else{actual=(actual+" "+p).trim();}});if(actual)salida.push(actual.trim());if(salida.length>1)return salida;var palabras=limpio.split(/\s+/),trozos=[],bloque="";palabras.forEach(function(p){if(bloque&&(bloque+" "+p).length>220){trozos.push(bloque.trim());bloque=p;}else{bloque=(bloque+" "+p).trim();}});if(bloque)trozos.push(bloque.trim());return trozos;}function fragmentos(t){var frases=t.replace(/\s+/g," ").trim().match(/[^.!?…]+[.!?…]+(?:["»”')\]]+)?|[^.!?…]+$/g)||[];var salida=[];frases.forEach(function(f){dividirLargo(f).forEach(function(p){if(p)salida.push(p);});});return salida;}function siguiente(){if(!leyendo||indice>=cola.length){estado(false);return;}var u=new SpeechSynthesisUtterance(cola[indice++]);vozActual=vozActual||vozEspanol();u.lang=vozActual&&vozActual.lang||"es-MX";if(vozActual)u.voice=vozActual;u.rate=0.92;u.pitch=1;u.volume=1;u.onend=function(){window.setTimeout(siguiente,90);};u.onerror=function(){if(leyendo){window.setTimeout(siguiente,120);}};synth.speak(u);window.setTimeout(function(){if(leyendo&&synth.paused)synth.resume();},180);}function iniciar(){vozActual=vozEspanol();if(!vozActual&&!synth.getVoices().length){esperaVoces=setTimeout(iniciar,250);return;}cola=fragmentos(texto());indice=0;estado(true);siguiente();}function hablar(){try{parar();iniciar();}catch(e){parar();}}b.addEventListener("click",function(){if(leyendo||synth.speaking||synth.paused){parar();}else{hablar();}});if(synth.addEventListener)synth.addEventListener("voiceschanged",function(){if(leyendo&&!vozActual){vozActual=vozEspanol();}});})();</script>
+  </article>
+  
+  <section class="max-w-3xl mx-auto mt-16 space-y-6">
+    <h2 class="editorial-serif text-2xl font-bold text-slate-900">Más sobre Medicina y Biotecnología</h2>
+    <ul class="space-y-4">
+      <li><a href="/articulo/ivonescimab-perioperatorio-cancer-pulmon-resecable-fase-ii" class="block p-5 bg-white rounded-2xl border border-slate-200 hover:border-[#0284c7]/50">
+        <span class="text-xs font-mono text-slate-400">11 DIC 2026</span>
+        <span class="block editorial-serif text-lg font-bold text-slate-900 mt-1">Ivonescimab antes de la cirugía logra respuesta patológica completa en la mitad de los pacientes evaluados en un ensayo fase II</span>
+      </a></li><li><a href="/articulo/418-spray-nasal-vesiculas-inflamacion-envejecimiento-memoria" class="block p-5 bg-white rounded-2xl border border-slate-200 hover:border-[#0284c7]/50">
+        <span class="text-xs font-mono text-slate-400">10 DIC 2026</span>
+        <span class="block editorial-serif text-lg font-bold text-slate-900 mt-1">Un spray nasal con vesículas de células madre reduce la inflamación cerebral asociada a la edad y mejora la memoria, en un estudio preclínico</span>
+      </a></li><li><a href="/articulo/416-vitamina-e-higado-graso-ensayos-personas-sin-diabetes" class="block p-5 bg-white rounded-2xl border border-slate-200 hover:border-[#0284c7]/50">
+        <span class="text-xs font-mono text-slate-400">10 DIC 2026</span>
+        <span class="block editorial-serif text-lg font-bold text-slate-900 mt-1">La vitamina E muestra beneficios en ensayos con personas sin diabetes con hígado graso, pero no es una cura</span>
+      </a></li>
+    </ul>
+  </section>
+  <p class="mt-12"><a href="/" class="text-sm font-semibold text-[#0284c7] hover:underline">← Volver a todos los artículos</a></p>
+</main>
+
+<footer class="bg-slate-900 text-slate-300 mt-20 py-12 px-4 sm:px-8 border-t border-slate-800">
+  <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
+    <div>
+      <span class="text-base font-bold text-white uppercase tracking-wider font-mono">Enigma Ciencia</span>
+      <p class="text-xs text-slate-400 mt-1">Edición oficial EnigmaGlobal.</p>
+      <p class="text-xs text-sky-400 mt-1 font-mono">enigmaglobal2030@gmail.com</p>
+    </div>
+    <div class="text-center text-sm text-slate-400">
+      <p>© 2026 Enigma Ciencia. Todos los derechos reservados.</p>
+      <p class="text-xs text-[#0284c7] mt-1">Divulgación científica rigurosa y accesible.</p>
+    </div>
+    <nav class="flex justify-center md:justify-end space-x-6 text-sm text-slate-400">
+      <a href="/acerca" class="hover:text-white">Acerca</a>
+      <a href="/criterios-editoriales" class="hover:text-white">Criterios editoriales</a>
+      <a href="/contacto" class="hover:text-white">Contacto</a>
+      <a href="/privacidad" class="hover:text-white">Privacidad</a>
+      <a href="/terminos-de-uso" class="hover:text-white">Términos de uso</a>
+      <a href="/publicidad" class="hover:text-white">Publicidad</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
