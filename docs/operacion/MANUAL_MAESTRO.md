@@ -8,7 +8,7 @@
 **Estado:** manual operativo oficial de ENIGMA CIENCIA; documento central, controlado y protegido.  
 **Repositorio:** `enigma-ciencia` (repositorio oficial del proyecto).  
 **Rama de referencia de producción:** `main`  
-**Última actualización:** 3 de diciembre de 2026.
+**Última actualización:** 11 de diciembre de 2026.
 
 Este documento es la referencia operativa del proyecto. Debe consultarse antes de investigar, redactar, modificar archivos, preparar publicaciones o ejecutar tareas técnicas. La memoria de una IA o una conversación anterior nunca sustituye la comprobación del estado real del repositorio.
 
@@ -47,6 +47,7 @@ Este documento es la referencia operativa del proyecto. Debe consultarse antes d
 - Otros temas científicos y tecnológicos: entre 1.200 y 1.800 palabras.
 - No completar la extensión con relleno: cada párrafo debe aportar información verificable, contexto o explicación.
 - Los titulares deben despertar expectativa sin presentar promesas como resultados demostrados. Las limitaciones de estudios en laboratorio o animales se explican en el cuerpo y en **RIGOR CIENTÍFICO:**. Cuando existan ensayos en seres humanos, indicar la fase clínica en el titular cuando sea relevante, sin confundirla con aprobación o disponibilidad.
+- Los titulares no se escriben íntegramente en mayúsculas: solo se usan mayúsculas en la primera letra, en nombres propios y en siglas. Regla vigente desde el 11 de diciembre de 2026 (ver sección 18).
 - No ocultar información esencial ni atribuir capacidades que no estén respaldadas por pruebas.
 
 ## 3. Imágenes y miniaturas
@@ -394,6 +395,7 @@ Se confirma el formato horizontal 16:9 y la imagen documental sin textos ni logo
 - **Extensión:** medicina y salud, mínimo 2.000 palabras; otros temas científicos y tecnológicos, entre 1.200 y 1.800 palabras. El conteo excluye título, pie de imagen y fuentes. No aplicar el límite de 200 palabras a los artículos del sitio.
 - **Miniaturas:** formato horizontal 16:9, imagen documental/fotorrealista, limpia, sin textos, sin logo y sin pie institucional. Decisión de Will Molina del 3 de diciembre de 2026.
 - **Protección:** el manual es un documento central y protegido. No se puede borrar, mover, renombrar, sustituir ni vaciar sin autorización explícita de Will Molina.
+- **Titulares y políticas de Google:** titulares sin texto íntegramente en mayúsculas; cumplimiento de las políticas de Google como condición de publicación (sección 18). Confirmado por el responsable del proyecto el 11 de diciembre de 2026, tras una revisión de AdSense.
 
 **Fin del Manual Maestro de Operación — ENIGMA CIENCIA.**
 
@@ -461,3 +463,16 @@ La autorización **PUBLICA** no obliga a fingir que una operación se completó.
 - Continuar automáticamente cuando el bloqueo quede resuelto, sin volver a pedir autorizaciones ya concedidas.
 
 El estado final debe distinguir entre PR abierto, merge realizado, despliegue exitoso y verificación efectiva en producción.
+
+## 18. Cumplimiento de las políticas de Google
+
+Regla vigente desde el 11 de diciembre de 2026. Antes de publicar cualquier artículo, o de modificar titulares, textos o metadatos ya publicados, comprobar que no contradice las políticas de Google (AdSense y Búsqueda):
+
+1. **Titulares:** no escritos íntegramente en mayúsculas. Solo se usan mayúsculas en la primera letra, nombres propios y siglas (FDA, ARN, CAR-T, ADN, etc.). Sin exageraciones ni tono sensacionalista.
+2. **Afirmaciones de salud:** no presentar en el titular resultados de estudios en animales, células o laboratorio como si fueran efectos en personas o tratamientos disponibles. Los resultados preliminares se indican como tales (ver §1.4 a §1.5 y §2.3).
+3. **Contenido sin valor añadido:** no publicar un tema ya cubierto sin aportar una actualización sustancial. Si ya existe una pieza sobre el mismo tema, se actualiza esa pieza en lugar de crear otra (ver §10.8).
+4. **Identidad del editor:** el nombre de la publicación y del responsable debe ser coherente en portada, páginas legales y datos estructurados.
+5. **Anuncios:** no colocar anuncios que se confundan con enlaces de navegación, ni con etiquetas engañosas, ni en páginas creadas solo para mostrar anuncios.
+6. **Incumplimiento:** si una pieza incumple alguno de estos puntos, no se publica ni se fusiona hasta corregirla. La corrección se registra en el PR correspondiente.
+
+Referencias oficiales: Políticas del Editor de Google (support.google.com/publisherpolicies/answer/10502938) y Políticas del programa de AdSense (support.google.com/adsense/answer/48182).
