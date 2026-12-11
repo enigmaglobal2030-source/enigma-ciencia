@@ -20,6 +20,16 @@
       "source": "/articulo/210-lonvo-z-edicion-genica-dentro-del-cuerpo-para-la-angioedema",
       "destination": "/articulo/lonvo-z-edicion-genetica-angioedema-hereditario",
       "permanent": true
+    },
+    {
+      "source": "/articulo/vacuna-galinpepimut-leucemia-mieloide-aguda-ensayo-regal-fase-iii",
+      "destination": "/articulo/vacuna-gps-galinpepimut-s-leucemia-mieloide-aguda",
+      "permanent": true
+    },
+    {
+      "source": "/articulo/vacuna-malaria-pfspz-larc2-ensayo-fase-1",
+      "destination": "/articulo/vacuna-experimental-malaria-pfspz-larc2-fase-1",
+      "permanent": true
     }
   ]
 }
