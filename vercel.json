@@ -45,6 +45,11 @@
       "source": "/articulo/fda-aprueba-nuevo-tratamiento-hormonal-recaidas-cancer-mama-temprano",
       "destination": "/articulo/fda-giredestrant-wilserdly-cancer-mama-temprano",
       "permanent": true
+    },
+    {
+      "source": "/articulo/memoria-cuantica-qram-chip-superconductor-zhejiang",
+      "destination": "/articulo/china-demuestra-qram-tianmu-2-chip-superconductor",
+      "permanent": true
     }
   ]
 }
