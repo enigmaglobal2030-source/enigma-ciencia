@@ -40,6 +40,11 @@
       "source": "/articulo/253-psilocibina-reorganiza-conexiones-cerebrales-ratones-24-horas",
       "destination": "/articulo/253-psilocibina-reorganiza-conexiones-cerebrales-estudio-preclinico-24-horas",
       "permanent": true
+    },
+    {
+      "source": "/articulo/fda-aprueba-nuevo-tratamiento-hormonal-recaidas-cancer-mama-temprano",
+      "destination": "/articulo/fda-giredestrant-wilserdly-cancer-mama-temprano",
+      "permanent": true
     }
   ]
 }
