@@ -30,6 +30,16 @@
       "source": "/articulo/vacuna-malaria-pfspz-larc2-ensayo-fase-1",
       "destination": "/articulo/vacuna-experimental-malaria-pfspz-larc2-fase-1",
       "permanent": true
+    },
+    {
+      "source": "/articulo/celulas-gammadelta-ipsc-tumores-colorrectales-ratones",
+      "destination": "/articulo/celulas-gammadelta-ipsc-tumores-colorrectales-estudio-preclinico",
+      "permanent": true
+    },
+    {
+      "source": "/articulo/253-psilocibina-reorganiza-conexiones-cerebrales-ratones-24-horas",
+      "destination": "/articulo/253-psilocibina-reorganiza-conexiones-cerebrales-estudio-preclinico-24-horas",
+      "permanent": true
     }
   ]
 }
