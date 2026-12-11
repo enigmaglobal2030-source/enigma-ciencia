@@ -50,6 +50,23 @@ Este documento es la referencia operativa del proyecto. Debe consultarse antes d
 - Los titulares no se escriben íntegramente en mayúsculas: solo se usan mayúsculas en la primera letra, en nombres propios y en siglas. Regla vigente desde el 11 de diciembre de 2026 (ver sección 18).
 - No ocultar información esencial ni atribuir capacidades que no estén respaldadas por pruebas.
 
+### 2.4 Originalidad del contenido — ADVERTENCIA OBLIGATORIA
+
+> [!WARNING]
+> **ADVERTENCIA: ORIGINALIDAD OBLIGATORIA DEL CONTENIDO**
+> 
+> Todos los artículos publicados en ENIGMA CIENCIA deben ser redactados al 100 % con textos originales. Se prohíbe explícitamente:
+> 
+> - Copiar párrafos completos o parciales directamente de las fuentes consultadas tal cual aparecen en ellas.
+> - Transcribir frases de artículos científicos, comunicados institucionales, blogs, medios o cualquier otra fuente sin reelaborarlas con palabras propias.
+> - Parafrasear superficialmente una fuente sin aportar una compresión y redacción original propia de ENIGMA CIENCIA.
+> 
+> **REQUISITO:** Todo el contenido editorial debe proceder de la propia redacción de ENIGMA CIENCIA. Las fuentes se consultan para comprender el tema, extraer datos verificables y contextualizar; nunca para copiar su lenguaje ni su estructura de presentación.
+> 
+> **PROHIBICIÓN DE REDIRECCIONES:** No se permitirá incluir hipervínculos, redirecciones ni enlaces internos a otras páginas dentro del cuerpo de los artículos. Las referencias a fuentes externas y sus créditos figurarán en la sección **Fuentes** al pie del artículo, no como enlaces incrustados en el texto editorial.
+> 
+> **Incumplimiento:** los artículos que reproduzcan contenido copiado de fuentes, que presenten párrafos no originales o que incluyan redirecciones no autorizadas no serán publicados hasta su corrección integral. Esta regla aplica a todos los artículos nuevos y a cualquier revisión o actualización de artículos existentes.
+
 ## 3. Imágenes y miniaturas
 
 ### Regla técnica confirmada para la portada
