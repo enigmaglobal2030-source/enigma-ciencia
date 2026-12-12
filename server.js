@@ -15,7 +15,7 @@ app.use(
 
 // Fallback for unknown routes
 app.use((req, res) => {
-  res.status(404).sendFile(path.join(__dirname, "index.html"));
+  res.status(404).sendFile(path.join(__dirname, "404.html"));
 });
 
 app.listen(PORT, HOST, () => {

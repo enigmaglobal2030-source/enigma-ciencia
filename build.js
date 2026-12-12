@@ -48,6 +48,10 @@ function fmtDate(iso) {
   return `${Number(d)} ${MONTHS[Number(m) - 1]} ${y}`;
 }
 
+function absUrl(u) {
+  return /^https?:/.test(u) ? u : `${SITE}/${String(u).replace(/^\/+/, "")}`;
+}
+
 function articleUrl(a) {
   return `/articulo/${a.slug}`;
 }
@@ -56,7 +60,7 @@ function placeholder(category) {
   return `https://placehold.co/800x600/f1f5f9/334155?text=${encodeURIComponent(category)}`;
 }
 
-function head({ title, description, canonical, image, type = "website", jsonld = null }) {
+function head({ title, description, canonical, image, type = "website", jsonld = null, noindex = false }) {
   image = /^https?:/.test(image) ? image : `${SITE}/${String(image).replace(/^\/+/, "")}`;
   return `<!DOCTYPE html>
 <html lang="es">
@@ -66,7 +70,7 @@ function head({ title, description, canonical, image, type = "website", jsonld =
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}">
   <link rel="canonical" href="${esc(canonical)}">
-  <meta name="google-site-verification" content="${GOOGLE_VERIFICATION}">
+${noindex ? '  <meta name="robots" content="noindex">\n' : ""}  <meta name="google-site-verification" content="${GOOGLE_VERIFICATION}">
   <meta property="og:title" content="${esc(title)}">
   <meta property="og:description" content="${esc(description)}">
   <meta property="og:type" content="${type}">
@@ -168,7 +172,7 @@ function footer() {
       <p>© 2026 Enigma Ciencia. Todos los derechos reservados.</p>
       <p class="text-xs text-[#0284c7] mt-1">Divulgación científica rigurosa y accesible.</p>
     </div>
-    <nav class="flex justify-center md:justify-end space-x-6 text-sm text-slate-400">
+    <nav class="flex flex-wrap justify-center md:justify-end gap-x-6 gap-y-2 text-sm text-slate-400">
       <a href="/acerca" class="hover:text-white">Acerca</a>
       <a href="/criterios-editoriales" class="hover:text-white">Criterios editoriales</a>
       <a href="/contacto" class="hover:text-white">Contacto</a>
@@ -249,8 +253,8 @@ function indexPage() {
 ${header()}
 <div class="border-b border-slate-200 bg-white/60">
   <div class="max-w-7xl mx-auto px-4 sm:px-8 h-11 flex items-center gap-4">
-    <span class="flex items-center gap-2 text-[11px] font-bold tracking-widest text-[#0284c7] whitespace-nowrap"><span class="w-2 h-2 rounded-full bg-[#f07150]"></span>EN DIRECTO</span>
-    <div class="flex items-center gap-6 overflow-x-auto no-scrollbar font-mono text-[11px] uppercase text-slate-700 whitespace-nowrap">${articles.slice(0, 5).map((a) => `<span>${esc(a.title)}</span>`).join('<span class="text-[#0284c7]">•</span>')}</div>
+    <span class="flex items-center gap-2 text-[11px] font-bold tracking-widest text-[#0284c7] whitespace-nowrap"><span class="w-2 h-2 rounded-full bg-[#f07150]"></span>LO ÚLTIMO</span>
+    <div class="flex items-center gap-6 overflow-x-auto no-scrollbar font-mono text-[11px] text-slate-700 whitespace-nowrap">${articles.slice(0, 5).map((a) => `<span>${esc(a.title)}</span>`).join('<span class="text-[#0284c7]">•</span>')}</div>
   </div>
 </div>
 <main class="max-w-7xl mx-auto px-4 sm:px-8 py-8 sm:py-12 w-full space-y-12">
@@ -393,6 +397,14 @@ function readingMinutes(a) {
   return Math.max(1, Math.round(words / 200));
 }
 
+const HEALTH_CATEGORY = /medicina|salud|oncolog|diabetes|neuro|autoinmun/i;
+const HAS_HEALTH_NOTICE = /no sustituye|no constituye|consejo médico|no ofrece diagnóstico/i;
+
+function healthNotice(a) {
+  if (!HEALTH_CATEGORY.test(a.category || "") || HAS_HEALTH_NOTICE.test(a.content || "")) return "";
+  return `<p class="mt-8 text-sm text-slate-600 border-l-4 border-sky-200 pl-4"><strong>Aviso sanitario:</strong> este artículo es informativo y divulgativo. No constituye diagnóstico, consejo médico ni recomendación de tratamiento. Consulta cualquier decisión de salud con un profesional sanitario.</p>`;
+}
+
 function articlePage(a) {
   const url = `${SITE}${articleUrl(a)}`;
   const jsonld = {
@@ -400,7 +412,7 @@ function articlePage(a) {
     "@type": "NewsArticle",
     headline: a.title,
     description: a.metaDescription || a.summary,
-    image: [a.isMontage && a.montage ? a.montage.left : a.image],
+    image: [absUrl(a.isMontage && a.montage ? a.montage.left : a.image)],
     datePublished: a.date,
     dateModified: a.date,
     author: { "@type": "Organization", name: "Enigma Ciencia" },
@@ -428,9 +440,10 @@ ${header()}
       <time datetime="${a.date}" class="block text-xs font-mono text-slate-500">${fmtDate(a.date)} · Enigma Ciencia</time>
     </header>
     <div class="mb-6"><button type="button" id="escuchar" class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-slate-300 bg-white text-slate-700 hover:border-[#0284c7] hover:text-[#0284c7] text-sm font-semibold">Escuchar artículo</button></div>
-    <figure class="mb-8"><div class="rounded-2xl overflow-hidden shadow-sm">${mediaHtml(a, true)}</div>${a.imageCaption ? `<figcaption class="text-slate-500 mt-2" style="font-size:9px;line-height:1.3">${esc(a.imageCaption)}</figcaption>` : ""}</figure>
+    <figure class="mb-8"><div class="rounded-2xl overflow-hidden shadow-sm">${mediaHtml(a, true)}</div>${a.imageCaption ? `<figcaption class="text-slate-500 mt-2" style="font-size:12px;line-height:1.4">${esc(a.imageCaption)}</figcaption>` : ""}</figure>
     ${a.audio || a.script ? `<section class="mb-8 p-6 bg-sky-50 border border-sky-100 rounded-2xl space-y-4"><h2 class="text-xs uppercase tracking-wider font-bold text-[#0284c7]">Materiales asociados</h2>${a.audio ? `<div><p class="text-sm font-semibold text-slate-700 mb-2">Narración en español latinoamericano</p><audio controls preload="metadata" class="w-full"><source src="${esc(a.audio)}" type="audio/wav">Tu navegador no admite audio HTML5.</audio><a href="${esc(a.audio)}" download class="inline-block mt-2 text-sm font-semibold text-[#0284c7] hover:underline">Descargar audio WAV</a></div>` : ""}${a.script ? `<p><a href="${esc(a.script)}" download class="text-sm font-semibold text-[#0284c7] hover:underline">Descargar guion de narración</a></p>` : ""}</section>` : ""}
     <div class="article-body">${a.content}</div>
+    ${healthNotice(a)}
     <div class="mt-10 p-6 bg-slate-50 border border-slate-200 rounded-2xl space-y-2">
       <h2 class="text-xs uppercase tracking-wider font-bold text-[#0284c7]">Fuentes</h2>
       <p class="text-sm text-slate-600" style="overflow-wrap:anywhere">${esc(a.sources)}</p>
@@ -447,8 +460,8 @@ ${footer()}
 `;
 }
 
-function simplePage({ slug, title, description, body }) {
-  return `${head({ title: `${title} | Enigma Ciencia`, description, canonical: `${SITE}/${slug}`, image: articles[0].image })}
+function simplePage({ slug, title, description, body, noindex = false }) {
+  return `${head({ title: `${title} | Enigma Ciencia`, description, canonical: `${SITE}/${slug}`, image: articles[0].image, noindex })}
 <body class="min-h-screen flex flex-col">
 ${header()}
 <main class="max-w-3xl mx-auto px-4 sm:px-8 py-10 sm:py-14 w-full article-body">
@@ -619,7 +632,18 @@ write("contacto.html", pages.contacto);
 write("privacidad.html", pages.privacidad);
 write("terminos-de-uso.html", pages.terminosUso);
 write("publicidad.html", pages.publicidad);
+write(
+  "404.html",
+  simplePage({
+    slug: "404",
+    title: "Página no encontrada",
+    description: "La página que buscas no existe o cambió de dirección.",
+    noindex: true,
+    body: `<p>La página que buscas no existe o cambió de dirección.</p>
+<p>Puedes volver a la <a href="/">portada de Enigma Ciencia</a> y buscar el artículo por su título, o escribirnos a ${esc(EMAIL)} si llegaste aquí desde un enlace roto.</p>`,
+  })
+);
 write("sitemap.xml", sitemap());
 write("robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 
-console.log(`OK: index + ${articles.length} artículos + 6 páginas + sitemap + robots`);
+console.log(`OK: index + ${articles.length} artículos + 6 páginas + 404 + sitemap + robots`);
