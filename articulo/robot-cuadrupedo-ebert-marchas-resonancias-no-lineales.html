@@ -106,39 +106,39 @@
     
     <div class="article-body"><p>Los robots cuadrúpedos suelen caminar porque un controlador les dice con precisión cómo mover cada articulación en cada instante. Los animales hacen algo distinto: aprovechan la elasticidad de su propio cuerpo. A ciertas velocidades, la mecánica hace buena parte del trabajo y el sistema nervioso solo tiene que ajustar detalles. Un equipo de investigación ha aplicado esa idea a un robot cuadrúpedo y ha mostrado que sus marchas pueden surgir de las oscilaciones naturales de su propio cuerpo. El trabajo se publicó el 27 de noviembre de 2026 en <em>Nature Machine Intelligence</em>, y una versión preprint está disponible en arXiv desde septiembre.</p>
 <p>La propuesta no elimina el control, pero cambia su papel. En lugar de dictar cada paso, el controlador excita los modos de vibración del robot y deja que la dinámica del cuerpo produzca la marcha. Ese enfoque tiene implicaciones para la eficiencia energética y para la forma de diseñar robots que se muevan en entornos reales.</p>
-<h2>El robot de prueba</h2>
+<h3>El robot de prueba</h3>
 <p>Según el preprint, la plataforma es un cuadrúpedo muy compatible, con 12 grados de libertad y actuadores elásticos en serie. Esos actuadores incorporan un resorte entre el motor y la articulación, lo que almacena y devuelve energía en cada paso, como un tendón. El robot pesa unos 4,56 kilogramos, o unos 5,2 kilogramos con la batería, según los métodos del artículo.</p>
 <p>La elasticidad es la clave del diseño. Un robot rígido responde de forma muy predecible, pero tiene que pagar con energía cada movimiento. Uno elástico puede aprovechar oscilaciones naturales, aunque su comportamiento es más difícil de controlar y de modelar.</p>
-<h2>Modos normales no lineales</h2>
+<h3>Modos normales no lineales</h3>
 <p>El método central es el análisis de modos normales no lineales, o NNM. Un modo normal describe una forma de oscilación en la que todas las partes del sistema se mueven de manera coordinada a una frecuencia determinada. En sistemas lineales, esos modos son simples. En sistemas no lineales, como un cuerpo con resortes y articulaciones, son más complejos, pero siguen describiendo patrones de vibración estables.</p>
 <p>Los autores usaron esta teoría para predecir las oscilaciones naturales del robot. Después excitaron esos modos con un controlador sencillo que cambia de estado en el momento adecuado, y añadieron un patrón de apoyo de los pies por pares binarios. Así consiguieron que el cuerpo se moviera de forma periódica, lo que se traduce en pasos.</p>
-<h2>Seis modos, cuatro marchas en hardware</h2>
+<h3>Seis modos, cuatro marchas en hardware</h3>
 <p>En el análisis, el equipo identificó seis modos normales no lineales. En la simulación, cada uno produjo una marcha distinta. Al llevar el método al robot real, cuatro de las seis marchas se realizaron en hardware, las correspondientes a los modos M1, M3, M4 y M6. Los modos M2 y M5 no llegaron a desarrollarse por completo, porque la correa de transmisión de las patas traseras patinaba.</p>
 <p>Ese resultado es un ejemplo de la distancia entre la simulación y la práctica. Los problemas de transmisión, la fricción y la dinámica de los motores introdujeron diferencias que la simulación no reproducía del todo. Según el preprint, las frecuencias del robot real fueron algo más bajas que en la simulación, y las velocidades de paso también.</p>
-<h2>Optimización del paso</h2>
+<h3>Optimización del paso</h3>
 <p>Para ajustar la longitud del paso, los investigadores usaron una optimización de caja negra, un método que busca los parámetros de mejor rendimiento sin necesidad de conocer en detalle el modelo interno del sistema. En concreto, emplearon un algoritmo de estrategia evolutiva conocido como CMA-ES, con entre 100 y 200 simulaciones por modo.</p>
 <p>Esta estrategia permite reducir el trabajo de diseño manual. En lugar de programar cada marcha a mano, el sistema busca automáticamente combinaciones que produzcan movimientos estables.</p>
-<h2>Velocidad y eficiencia</h2>
+<h3>Velocidad y eficiencia</h3>
 <p>El preprint indica que cada modo produce una marcha con velocidad diferente. Según el texto, la velocidad hacia delante parece correlacionarse con la frecuencia del modo. Las cifras absolutas de velocidad aparecen en una tabla que no es legible en la versión consultada, por lo que este artículo no las reproduce.</p>
 <p>En cuanto a la eficiencia, el abstract no da cifras. El cuerpo del artículo menciona que algunos modos alcanzan una fracción de trabajo pasivo de hasta el 80 %, lo que indica que una parte importante del movimiento proviene de la dinámica del cuerpo y no del control activo. Sin embargo, el preprint señala que la eficiencia energética de las marchas no fue evaluada de forma completa.</p>
-<h2>Las limitaciones que reconocen los autores</h2>
+<h3>Las limitaciones que reconocen los autores</h3>
 <p>Los propios autores detallan varias limitaciones. La fricción y la dinámica de los motores requieren control activo, y las frecuencias de hardware fueron alrededor de un 20 % más bajas en algunos modos. En los modos M1 y M2 apareció histéresis, un efecto por el cual el comportamiento depende de la historia previa del sistema, porque las aproximaciones lineales solo son válidas cerca del equilibrio.</p>
 <p>Además, la teoría de modos normales no lineales se aplica estrictamente a sistemas conservativos, sin pérdidas de energía. Las marchas híbridas del robot no son sistemas conservativos, por lo que no existe una equivalencia formal entre ambos. Las pruebas se limitaron a suelo plano, sin evaluar perturbaciones ni terrenos irregulares, y no se exploraron patas rígidas.</p>
-<h2>Por qué esto puede importar</h2>
+<h3>Por qué esto puede importar</h3>
 <p>Un robot que aprovecha su propia dinámica puede ahorrar energía, algo crítico en aplicaciones de larga duración, como inspección, rescate o exploración. También puede ser más natural en su movimiento, lo que facilita interacciones con personas y con entornos diseñados para animales.</p>
 <p>Sin embargo, el mayor valor del trabajo puede estar en el método. Al mostrar que los modos normales no lineales pueden guiar la generación de marchas, el estudio abre una vía para diseñar robots en los que la forma del cuerpo y el control se optimicen juntos.</p>
-<h2>Lo que falta para llegar a aplicaciones reales</h2>
+<h3>Lo que falta para llegar a aplicaciones reales</h3>
 <p>Para que este enfoque se use fuera del laboratorio, habría que probarlo en terrenos irregulares, con empujones, cambios de carga y pendientes. También habría que mejorar la eficiencia de los actuadores, resolver los problemas de transmisión y comparar el rendimiento con controladores convencionales en tareas concretas. El preprint menciona que la comparación con controladores está en curso.</p>
-<h2>Qué es una marcha en un cuadrúpedo</h2>
+<h3>Qué es una marcha en un cuadrúpedo</h3>
 <p>Una marcha es un patrón rítmico en el que las patas se mueven en una secuencia determinada. Los caballos, los perros y otros cuadrúpedos cambian de marcha según la velocidad: el paso es lento y estable, el trote coordina pares de patas y el galope introduce una fase de suspensión en el aire. Esas transiciones no se deciden de forma consciente. Surgen de la interacción entre el cuerpo, los músculos y el sistema nervioso.</p>
 <p>Por eso reproducir marchas en un robot no consiste solo en copiar un movimiento, sino en encontrar la dinámica que hace que el movimiento sea estable y eficiente. El trabajo busca esa dinámica en las oscilaciones del propio cuerpo.</p>
-<h2>El papel de la elasticidad</h2>
+<h3>El papel de la elasticidad</h3>
 <p>Los actuadores elásticos en serie funcionan como resortes entre el motor y la articulación. Cuando la pata baja y choca con el suelo, el resorte se comprime y guarda energía. Luego la devuelve en la fase de empuje. Ese mecanismo imita el comportamiento de los tendones y reduce el trabajo que debe hacer el motor en cada paso.</p>
 <p>La contrapartida es que el sistema es más difícil de controlar. Un resorte introduce retardos y oscilaciones que hay que tener en cuenta. Por eso el método de modos normales no lineales es útil: describe precisamente esas oscilaciones y permite aprovecharlas en lugar de luchar contra ellas.</p>
-<h2>Por qué el suelo plano es solo un primer paso</h2>
+<h3>Por qué el suelo plano es solo un primer paso</h3>
 <p>Caminar sobre suelo plano es una prueba razonable para validar un método, pero no refleja la vida real de un robot. Las superficies irregulares, las pendientes, los escalones y las perturbaciones cambian la dinámica del sistema. Un controlador que funciona bien en condiciones ideales puede perder estabilidad al primer tropiezo.</p>
 <p>Los autores reconocen esta limitación. Por eso las pruebas futuras deberían incluir terrenos variados y empujones controlados, además de comparaciones con controladores que ya se usan en robots comerciales.</p>
-<h2>Rigor técnico y estado de la investigación</h2>
+<h3>Rigor técnico y estado de la investigación</h3>
 <p>Este es un resultado de robótica experimental, con un prototipo de laboratorio y pruebas en suelo plano. No hay aplicaciones comerciales ni ensayos fuera del laboratorio. Los resultados se basan en simulaciones y en un robot de un solo diseño, por lo que su generalización requiere más pruebas.</p>
 <p><strong>Nota sobre las fuentes:</strong> los datos técnicos proceden del preprint de arXiv (2609.00539), que describe la plataforma, el método y las limitaciones. La versión publicada en <em>Nature Machine Intelligence</em>, con fecha del 27 de noviembre de 2026, no estuvo accesible para su revisión durante la redacción, por lo que las cifras deben contrastarse con ella.</p></div>
     
