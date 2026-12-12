@@ -15,6 +15,9 @@ const YT = "https://www.youtube.com/channel/UC3ipBC64xkxwqhT9S4ZBRfA";
 const articles = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "articulos.json"), "utf8"));
 // Orden de publicación: más reciente primero; a igual fecha, el id más alto.
 articles.sort((p, q) => (q.date || "").localeCompare(p.date || "") || q.id - p.id);
+// Artículos retirados de la portada («oculto»: true): su página se sigue generando
+// con noindex, pero no salen en la portada, en los relacionados ni en el sitemap.
+const listed = articles.filter((a) => !a.oculto);
 const CATEGORIES = [
   "Astronomía y Espacio",
   "Física Cuántica",
@@ -221,9 +224,9 @@ function card(a, index = 0) {
 }
 
 function indexPage() {
-  const latest = articles[0].date;
-  const counts = { Todas: articles.length };
-  CATEGORIES.forEach((c) => (counts[c] = articles.filter((a) => a.category === c).length));
+  const latest = listed[0].date;
+  const counts = { Todas: listed.length };
+  CATEGORIES.forEach((c) => (counts[c] = listed.filter((a) => a.category === c).length));
   const pills = ["Todas", ...CATEGORIES]
     .map(
       (c, i) => `<button type="button" data-filter="${esc(c)}" class="filter-btn px-4 py-2.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all ${
@@ -254,7 +257,7 @@ ${header()}
 <div class="border-b border-slate-200 bg-white/60">
   <div class="max-w-7xl mx-auto px-4 sm:px-8 h-11 flex items-center gap-4">
     <span class="flex items-center gap-2 text-[11px] font-bold tracking-widest text-[#0284c7] whitespace-nowrap"><span class="w-2 h-2 rounded-full bg-[#f07150]"></span>LO ÚLTIMO</span>
-    <div class="flex items-center gap-6 overflow-x-auto no-scrollbar font-mono text-[11px] text-slate-700 whitespace-nowrap">${articles.slice(0, 5).map((a) => `<span>${esc(a.title)}</span>`).join('<span class="text-[#0284c7]">•</span>')}</div>
+    <div class="flex items-center gap-6 overflow-x-auto no-scrollbar font-mono text-[11px] text-slate-700 whitespace-nowrap">${listed.slice(0, 5).map((a) => `<span>${esc(a.title)}</span>`).join('<span class="text-[#0284c7]">•</span>')}</div>
   </div>
 </div>
 <main class="max-w-7xl mx-auto px-4 sm:px-8 py-8 sm:py-12 w-full space-y-12">
@@ -280,9 +283,9 @@ ${header()}
   <section id="articulos" class="space-y-6 pt-4 border-t border-slate-200">
     <div class="text-xs font-bold uppercase tracking-widest text-slate-500">Explorar</div>
     <div id="category-filters" class="flex flex-wrap items-center gap-3 pb-2 pt-1">${pills}</div>
-    <p id="articles-count" class="text-xs font-mono text-slate-500">Mostrando ${articles.length} artículos</p>
+    <p id="articles-count" class="text-xs font-mono text-slate-500">Mostrando ${listed.length} artículos</p>
     <div id="articles-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-      ${articles.map((a, i) => card(a, i)).join("")}
+      ${listed.map((a, i) => card(a, i)).join("")}
     </div>
     <p id="no-results" class="hidden text-center text-slate-500 py-12">No se encontraron artículos con ese criterio.</p>
   </section>
@@ -340,7 +343,7 @@ ${footer()}
 }
 
 function relatedHtml(a) {
-  const related = articles.filter((x) => x.id !== a.id && x.category === a.category).slice(0, 3);
+  const related = listed.filter((x) => x.id !== a.id && x.category === a.category).slice(0, 3);
   if (related.length === 0) return "";
   return `
   <section class="max-w-3xl mx-auto mt-16 space-y-6">
@@ -428,6 +431,7 @@ function articlePage(a) {
     image: a.isMontage && a.montage ? a.montage.left : a.image,
     type: "article",
     jsonld,
+    noindex: !!a.oculto,
   })}
 <body class="min-h-screen flex flex-col">
 ${header()}
@@ -601,7 +605,7 @@ function sitemap() {
   const today = articles[0].date;
   const urls = [
     { loc: `${SITE}/`, lastmod: today, priority: "1.0" },
-    ...articles.map((a) => ({ loc: `${SITE}${articleUrl(a)}`, lastmod: a.date, priority: "0.8" })),
+    ...listed.map((a) => ({ loc: `${SITE}${articleUrl(a)}`, lastmod: a.date, priority: "0.8" })),
     { loc: `${SITE}/acerca`, lastmod: today, priority: "0.3" },
     { loc: `${SITE}/criterios-editoriales`, lastmod: today, priority: "0.3" },
     { loc: `${SITE}/contacto`, lastmod: today, priority: "0.3" },
