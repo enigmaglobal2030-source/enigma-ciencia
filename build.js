@@ -398,10 +398,12 @@ function readingMinutes(a) {
 }
 
 const HEALTH_CATEGORY = /medicina|salud|oncolog|diabetes|neuro|autoinmun/i;
-const HAS_HEALTH_NOTICE = /no sustituye|no constituye|consejo médico|no ofrece diagnóstico/i;
+// Detecta un aviso sanitario ya escrito en el texto. Frases sueltas como
+// «no sustituye a un resultado clínico» no cuentan como aviso.
+const HAS_HEALTH_NOTICE = /nota (médica|sanitaria)|aviso sanitario|(informativ|divulgativ)[^.]{0,80}(no sustituye|no constituye|no ofrece)|no (sustituye|constituye|ofrece)[^.]{0,40}(consulta|consejo médico|diagnóstico|atención médica|valoración médica|evaluación médica|profesional)/i;
 
 function healthNotice(a) {
-  if (!HEALTH_CATEGORY.test(a.category || "") || HAS_HEALTH_NOTICE.test(a.content || "")) return "";
+  if (!HEALTH_CATEGORY.test(a.category || "") || HAS_HEALTH_NOTICE.test(String(a.content || "").replace(/<[^>]+>/g, " "))) return "";
   return `<p class="mt-8 text-sm text-slate-600 border-l-4 border-sky-200 pl-4"><strong>Aviso sanitario:</strong> este artículo es informativo y divulgativo. No constituye diagnóstico, consejo médico ni recomendación de tratamiento. Consulta cualquier decisión de salud con un profesional sanitario.</p>`;
 }
 
