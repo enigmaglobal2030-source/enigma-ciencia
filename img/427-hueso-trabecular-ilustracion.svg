@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" role="img" aria-label="Ilustración de una sección de hueso con la capa cortical externa y el entramado trabecular interno">
+  <rect width="960" height="600" fill="#0f172a"/>
+  <defs>
+    <radialGradient id="g427" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="480" cy="250" r="260" fill="url(#g427)"/>
+  <rect x="150" y="110" width="660" height="300" rx="150" fill="#1e293b" stroke="#e2e8f0" stroke-width="14" stroke-opacity="0.85"/>
+  <g stroke="#f07150" stroke-width="7" stroke-linecap="round" stroke-opacity="0.9" fill="none">
+    <path d="M250 200 L 310 265 L 255 330"/>
+    <path d="M310 265 L 385 215"/>
+    <path d="M310 265 L 390 320"/>
+    <path d="M385 215 L 445 270 L 390 320"/>
+    <path d="M445 270 L 420 185"/>
+    <path d="M445 270 L 430 355"/>
+  </g>
+  <g stroke="#94a3b8" stroke-width="4" stroke-linecap="round" stroke-opacity="0.55" fill="none">
+    <path d="M560 215 L 620 275"/>
+    <path d="M620 275 L 580 340"/>
+    <path d="M660 205 L 690 265"/>
+    <path d="M690 265 L 650 330"/>
+    <path d="M720 240 L 745 300"/>
+  </g>
+  <text x="300" y="455" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="700" fill="#f07150">Entramado denso</text>
+  <text x="660" y="455" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="700" fill="#94a3b8">Entramado adelgazado</text>
+  <text x="480" y="530" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="30" font-weight="700" fill="#f8fafc">Hueso cortical y hueso trabecular</text>
+  <text x="480" y="570" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="22" fill="#cbd5e1">Ilustración original con fines explicativos</text>
+</svg>
