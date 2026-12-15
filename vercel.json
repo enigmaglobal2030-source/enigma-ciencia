@@ -68,6 +68,20 @@
       }
     },
     {
+      "src": "^/articulo/mar-sube-suelo-baja-ciudades-costeras-africa-inundacion/?$",
+      "status": 308,
+      "headers": {
+        "Location": "/articulo/ciudades-costeras-africa-se-hunden-satelites-inundacion"
+      }
+    },
+    {
+      "src": "^/articulo/252-bepicolombo-llega-mercurio-21-noviembre-casi-ocho-anos-viaje/?$",
+      "status": 308,
+      "headers": {
+        "Location": "/articulo/213-bepicolombo-intentara-entrar-en-orbita-de-mercurio"
+      }
+    },
+    {
       "src": "^/index(?:\\.html)?$",
       "status": 308,
       "headers": {
