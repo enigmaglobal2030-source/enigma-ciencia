@@ -21,6 +21,7 @@ const listed = articles.filter((a) => !a.oculto);
 const CATEGORIES = [
   "Astronomía y Espacio",
   "Física Cuántica",
+  "Física y Energía",
   "Oncología",
   "Diabetes y metabolismo",
   "Enfermedades autoinmunes",
