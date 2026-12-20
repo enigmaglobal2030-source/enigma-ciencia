@@ -538,14 +538,25 @@ const pages = {
   contacto: simplePage({
     slug: "contacto",
     title: "Contacto",
-    description: "Escríbenos a Enigma Ciencia.",
-    body: `<p>Para correcciones, colaboraciones o consultas, escribe a <a href="mailto:${EMAIL}">${EMAIL}</a>.</p>`,
+    description: "Cómo contactar a Enigma Ciencia: correcciones, colaboraciones, publicidad y privacidad.",
+    body: `<p>Enigma Ciencia es una edición de divulgación científica de EnigmaGlobal, con sede en Colombia. La forma de contactarnos es por correo electrónico: <a href="mailto:${EMAIL}">${EMAIL}</a>. Respondemos en un plazo máximo de un día.</p>
+<h2>Para qué puedes escribirnos</h2>
+<ul class="list-disc pl-6 space-y-2 mb-6 text-slate-700">
+<li><strong>Correcciones:</strong> si encuentras un dato, una cifra, una fecha o una fuente que deba revisarse, indícanos el artículo y el punto concreto. Revisamos cada aviso contra las fuentes primarias y, si corresponde, corregimos el artículo.</li>
+<li><strong>Colaboraciones y propuestas de temas:</strong> investigaciones, ensayos clínicos o avances que creas que deberíamos explicar.</li>
+<li><strong>Publicidad y transparencia:</strong> consultas sobre anuncios o sobre la separación entre publicidad y contenido editorial.</li>
+<li><strong>Privacidad:</strong> solicitudes para conocer, actualizar o suprimir datos personales, como explica nuestra <a href="/privacidad">política de privacidad</a>.</li>
+</ul>
+<p>Los artículos de Enigma Ciencia son informativos. No respondemos consultas médicas personales: ante una duda de salud, consulta a un profesional sanitario.</p>`,
   }),
   privacidad: simplePage({
     slug: "privacidad",
     title: "Política de privacidad",
     description: "Cómo Enigma Ciencia trata los datos de sus lectores.",
     body: `<p>Esta política explica de forma general cómo Enigma Ciencia trata la información técnica y de navegación de las personas que visitan el sitio. Enigma Ciencia es una edición de divulgación científica de EnigmaGlobal.</p>
+<p><em>Última actualización: 19 de diciembre de 2026.</em></p>
+<h2>Responsable</h2>
+<p>El responsable del tratamiento de los datos de este sitio es EnigmaGlobal, editor de Enigma Ciencia, con sede en Colombia. Puedes escribir sobre cualquier asunto de privacidad a <a href="mailto:${EMAIL}">${EMAIL}</a>.</p>
 <h2>Datos que se recopilan</h2>
 <p>Enigma Ciencia no exige crear una cuenta ni solicita datos personales para leer los artículos. El sitio puede recibir información técnica básica asociada a la navegación, como páginas visitadas, fecha y hora aproximada de acceso, tipo de dispositivo, navegador, sistema operativo, país o región aproximada, fuente de procedencia y datos técnicos necesarios para entregar las páginas.</p>
 <p>No utilizamos el sitio para solicitar datos médicos, información financiera ni información sensible de los lectores.</p>
@@ -559,10 +570,18 @@ const pages = {
 <p>Enigma Ciencia puede mostrar anuncios proporcionados por Google AdSense y otros proveedores publicitarios autorizados. Google y sus partners pueden utilizar cookies, identificadores u otras tecnologías para mostrar anuncios basados en la visita actual, visitas anteriores o intereses inferidos, de acuerdo con la configuración del usuario y la normativa aplicable.</p>
 <p>Los usuarios pueden gestionar sus preferencias de publicidad en la <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer">Configuración de anuncios de Google</a> y consultar opciones adicionales para controlar la publicidad personalizada en <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer">About Ads</a>.</p>
 <p>Cuando corresponda por la ubicación del usuario o por la normativa aplicable, Enigma Ciencia podrá mostrar mensajes de consentimiento o preferencias de privacidad mediante las herramientas proporcionadas por Google.</p>
+<p>Puedes consultar cómo usa Google la información de los sitios que utilizan sus servicios en <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">Cómo utiliza Google la información de sitios o aplicaciones</a>.</p>
 <h2>Enlaces externos</h2>
 <p>Los artículos pueden incluir enlaces a revistas científicas, universidades, organismos públicos, empresas, registros de ensayos clínicos y otros sitios externos. Enigma Ciencia no controla las políticas de privacidad, cookies, seguridad o tratamiento de datos de esos sitios.</p>
 <h2>Comunicación por correo electrónico</h2>
 <p>Si una persona escribe al correo oficial de Enigma Ciencia, la dirección y el contenido del mensaje podrán utilizarse únicamente para responder a la consulta, revisar una posible corrección, atender una colaboración o gestionar una comunicación editorial. No vendemos ni cedemos las direcciones recibidas por correo electrónico para fines publicitarios.</p>
+<h2>Cuánto tiempo conservamos los datos</h2>
+<p>Los correos que recibimos se conservan mientras se atiende la consulta y el tiempo necesario para dar seguimiento a una corrección o colaboración. Los datos de medición de Google Analytics se conservan durante el plazo configurado en ese servicio.</p>
+<h2>Tus derechos</h2>
+<p>Puedes pedir en cualquier momento conocer, actualizar, rectificar o suprimir los datos personales que tengamos sobre ti, y revocar la autorización que hayas dado para tratarlos. Escríbenos a <a href="mailto:${EMAIL}">${EMAIL}</a> indicando tu solicitud; respondemos en un plazo máximo de un día.</p>
+<p>Como el responsable está en Colombia, este tratamiento se rige por la Ley 1581 de 2012 de protección de datos personales. Si consideras que no atendimos tu solicitud, puedes acudir a la Superintendencia de Industria y Comercio. Si vives en otro país, también puedes dirigirte a la autoridad de protección de datos de tu país.</p>
+<h2>Menores de edad</h2>
+<p>Enigma Ciencia no está dirigido a menores de edad y no recoge a sabiendas datos personales de menores.</p>
 <h2>Seguridad y cambios</h2>
 <p>Enigma Ciencia procura aplicar medidas razonables para proteger la información recibida. Sin embargo, ningún sistema de transmisión o almacenamiento por Internet puede garantizar seguridad absoluta.</p>
 <p>Esta política puede actualizarse cuando cambien las herramientas utilizadas, la normativa aplicable o la estructura del sitio. La versión vigente estará disponible en esta página.</p>
