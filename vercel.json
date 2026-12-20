@@ -82,6 +82,13 @@
       }
     },
     {
+      "src": "^/articulo/216-alba-mons-cloruro-de-hidrogeno-fisuras-magma-marte/?$",
+      "status": 308,
+      "headers": {
+        "Location": "/articulo/216-gas-volcanico-grietas-recientes-alba-mons-marte"
+      }
+    },
+    {
       "src": "^/index(?:\\.html)?$",
       "status": 308,
       "headers": {
