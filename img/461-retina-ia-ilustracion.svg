@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <defs>
+    <radialGradient id="fondo" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#e2723a"/>
+      <stop offset="60%" stop-color="#b8441f"/>
+      <stop offset="100%" stop-color="#5a1a0b"/>
+    </radialGradient>
+    <radialGradient id="disco" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff3c4"/>
+      <stop offset="70%" stop-color="#f4c56f"/>
+      <stop offset="100%" stop-color="#e09a4a"/>
+    </radialGradient>
+    <radialGradient id="macula" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#6e200c" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#b8441f" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="900" fill="#0b0b0f"/>
+  <circle cx="800" cy="450" r="420" fill="url(#fondo)"/>
+  <circle cx="900" cy="460" r="90" fill="url(#macula)"/>
+  <g fill="none" stroke="#8a1c10" stroke-linecap="round" opacity="0.85">
+    <path d="M620 430 C 700 300, 820 230, 1020 190" stroke-width="12"/>
+    <path d="M620 470 C 700 600, 820 670, 1020 710" stroke-width="12"/>
+    <path d="M620 420 C 560 300, 520 230, 470 160" stroke-width="9"/>
+    <path d="M620 480 C 560 600, 520 670, 470 740" stroke-width="9"/>
+    <path d="M760 330 C 850 360, 920 380, 1080 330" stroke-width="5"/>
+    <path d="M760 570 C 850 540, 920 520, 1080 570" stroke-width="5"/>
+  </g>
+  <g fill="none" stroke="#c0392b" stroke-linecap="round" opacity="0.8">
+    <path d="M630 440 C 720 330, 860 270, 1050 250" stroke-width="7"/>
+    <path d="M630 460 C 720 570, 860 630, 1050 650" stroke-width="7"/>
+    <path d="M610 430 C 540 330, 500 260, 430 210" stroke-width="6"/>
+    <path d="M610 470 C 540 570, 500 640, 430 690" stroke-width="6"/>
+  </g>
+  <circle cx="620" cy="450" r="62" fill="url(#disco)"/>
+</svg>
