@@ -36,6 +36,38 @@ const CATEGORIES = [
   "Antropología y Paleontología",
 ];
 
+// Páginas de sección: una por categoría, rastreables, con su presentación propia.
+// Las secciones con menos de MIN_CAT artículos se generan con noindex y fuera del sitemap.
+const MIN_CAT = 3;
+function catSlug(c) {
+  return c
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+}
+function catUrl(c) {
+  return `/categoria/${catSlug(c)}`;
+}
+const CAT_INTRO = {
+  "Astronomía y Espacio": "Misiones espaciales, telescopios y descubrimientos sobre planetas, estrellas y galaxias, explicados a partir de los artículos científicos y de los anuncios de las agencias que los publican.",
+  "Física Cuántica": "Computación cuántica, memorias y sensores cuánticos: qué se demostró en cada experimento, en qué condiciones y qué falta para que llegue a un uso práctico.",
+  "Física y Energía": "Fusión, baterías, materiales y nuevas formas de producir o guardar energía, con el estado real de cada tecnología.",
+  "Oncología": "Ensayos clínicos, aprobaciones y nuevas terapias contra el cáncer. En cada artículo indicamos la fase del estudio, el tipo de paciente y lo que aún no se sabe.",
+  "Diabetes y metabolismo": "Diabetes, obesidad e insulinas: nuevos medicamentos, resultados de ensayos y decisiones de las agencias reguladoras, con su alcance real.",
+  "Enfermedades autoinmunes": "Lupus, artritis, colitis y otras enfermedades en las que el sistema inmune ataca al propio cuerpo: terapias en estudio y aprobaciones recientes.",
+  "Medicina y Biotecnología": "Terapias génicas y celulares, vacunas, fármacos y dispositivos médicos. Separamos lo que ya está en personas de lo que solo se ha visto en laboratorio o en animales.",
+  "Robótica y Automatización": "Robots industriales, humanoides y sistemas autónomos: qué hacen hoy, dónde se prueban y qué límites tienen.",
+  "Tecnología": "Chips, comunicaciones, infraestructura y otros avances tecnológicos, con la fuente original de cada anuncio.",
+  "Agricultura y Sostenibilidad": "Cultivos, alimentación y técnicas para producir con menos impacto, a partir de estudios y pruebas de campo.",
+  "Medioambiente": "Clima, océanos, biodiversidad y contaminación: lo que miden los científicos y lo que significa para las personas.",
+  "Neurociencia": "Cerebro, memoria, enfermedades neurodegenerativas e interfaces cerebro máquina, con el estado de cada investigación.",
+  "Inteligencia Artificial": "Modelos de inteligencia artificial y sus usos en ciencia y medicina: qué se publicó, cómo se evaluó y qué falta comprobar.",
+  "Economía": "Ciencia y tecnología vistas desde su impacto económico.",
+  "Antropología y Paleontología": "Fósiles, yacimientos y estudios genéticos sobre el pasado humano y la vida antigua.",
+};
+
 const MONTHS = ["ENE", "FEB", "MAR", "ABR", "MAY", "JUN", "JUL", "AGO", "SEP", "OCT", "NOV", "DIC"];
 
 function esc(s = "") {
@@ -151,7 +183,8 @@ function header() {
       <span class="text-sm sm:text-xl font-black tracking-tight text-slate-900 font-mono uppercase">Enigma Ciencia</span>
     </a>
     <nav class="flex flex-wrap gap-y-2 w-full sm:w-auto items-center justify-between sm:justify-end gap-x-4 sm:gap-x-6 text-xs sm:text-sm font-semibold text-slate-700">
-      <a href="/#articulos" class="hover:text-[#0284c7]">Artículos</a>
+      <a href="/articulos" class="hover:text-[#0284c7]">Artículos</a>
+      <a href="/#secciones" class="hover:text-[#0284c7]">Secciones</a>
       <a href="/acerca" class="hover:text-[#0284c7]">Acerca</a>
       <a href="/criterios-editoriales" class="hover:text-[#0284c7]">Criterios editoriales</a>
       <a href="/contacto" class="hover:text-[#0284c7]">Contacto</a>
@@ -224,7 +257,7 @@ function card(a, index = 0) {
   </article>`;
 }
 
-function indexPage() {
+function archivePage() {
   const latest = listed[0].date;
   const counts = { Todas: listed.length };
   CATEGORIES.forEach((c) => (counts[c] = listed.filter((a) => a.category === c).length));
@@ -247,9 +280,9 @@ function indexPage() {
   };
 
   return `${head({
-    title: "Enigma Ciencia | La ciencia en contexto",
-    description: "Te mantenemos informado de los avances científicos que están cambiando el mundo con rigor y claridad.",
-    canonical: `${SITE}/`,
+    title: "Todos los artículos | Enigma Ciencia",
+    description: "Archivo completo de Enigma Ciencia: busca por título o filtra por sección entre todos los artículos publicados.",
+    canonical: `${SITE}/articulos`,
     image: articles[0].image,
     jsonld,
   })}
@@ -258,25 +291,20 @@ ${header()}
 <div class="border-b border-slate-200 bg-white/60">
   <div class="max-w-7xl mx-auto px-4 sm:px-8 h-11 flex items-center gap-4">
     <span class="flex items-center gap-2 text-[11px] font-bold tracking-widest text-[#0284c7] whitespace-nowrap"><span class="w-2 h-2 rounded-full bg-[#f07150]"></span>LO ÚLTIMO</span>
-    <div class="flex items-center gap-6 overflow-x-auto no-scrollbar font-mono text-[11px] text-slate-700 whitespace-nowrap">${listed.slice(0, 5).map((a) => `<span>${esc(a.title)}</span>`).join('<span class="text-[#0284c7]">•</span>')}</div>
+    <div class="flex items-center gap-6 overflow-x-auto no-scrollbar font-mono text-[11px] text-slate-700 whitespace-nowrap">${listed.slice(0, 5).map((a) => `<a href="${articleUrl(a)}" class="hover:text-[#0284c7]">${esc(a.title)}</a>`).join('<span class="text-[#0284c7]">•</span>')}</div>
   </div>
 </div>
 <main class="max-w-7xl mx-auto px-4 sm:px-8 py-8 sm:py-12 w-full space-y-12">
-  <div class="max-w-2xl mx-auto w-full">
+  <section class="space-y-4">
+    <nav class="text-xs text-slate-500"><a href="/" class="hover:text-[#0284c7]">Inicio</a> / <span>Todos los artículos</span></nav>
+    <h1 class="editorial-serif text-4xl sm:text-5xl font-bold text-slate-900">Todos los artículos</h1>
+    <p class="text-slate-600 max-w-2xl">Busca por título o filtra por sección. Cada sección tiene además su propia página con todos sus artículos.</p>
+    <p class="text-xs text-slate-500">Última publicación: ${fmtDate(latest)}</p>
+  </section>
+  <div class="max-w-2xl w-full">
       <label for="search-input" class="sr-only">Buscar artículos</label>
       <input type="search" id="search-input" placeholder="Buscar historias..." class="w-full px-4 py-3.5 bg-transparent border-b-2 border-slate-300 focus:border-[#0284c7] text-slate-900 placeholder-slate-400 focus:outline-none text-base">
   </div>
-
-  <section class="space-y-6">
-    <p class="font-mono text-xs tracking-widest text-[#0284c7] uppercase">Curiosidad con método · Edición oficial EnigmaGlobal</p>
-    <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
-      <h1 class="text-5xl sm:text-7xl lg:text-8xl font-black tracking-[-0.04em] leading-[0.95] text-[#0b1f3a]">La ciencia,<br><span class="italic font-normal editorial-serif tracking-normal" style="background:linear-gradient(90deg,#0284c7,#3b82f6);-webkit-background-clip:text;background-clip:text;color:transparent">en contexto.</span></h1>
-      <div class="max-w-md space-y-3 lg:pb-3">
-        <p class="text-slate-600 text-lg leading-relaxed">Te mantenemos informado de los avances científicos que están cambiando el mundo, con rigor y claridad.</p>
-        <p class="text-xs text-slate-500">Última publicación: ${fmtDate(latest)}</p>
-      </div>
-    </div>
-  </section>
 
   <!-- AdSense: colocar aquí el bloque superior cuando la cuenta esté aprobada -->
   <div class="ad-slot" data-ad="top"></div>
@@ -336,6 +364,11 @@ ${footer()}
     state.q = input.value.trim().toLowerCase();
     apply();
   });
+
+  try {
+    var q = new URLSearchParams(window.location.search).get('q');
+    if (q) { input.value = q; state.q = q.trim().toLowerCase(); apply(); }
+  } catch (e) {}
 })();
 </script>
 </body>
@@ -343,12 +376,155 @@ ${footer()}
 `;
 }
 
+function catCount(c) {
+  return listed.filter((a) => a.category === c).length;
+}
+
+function sectionsHtml() {
+  return CATEGORIES.filter((c) => catCount(c) > 0)
+    .map((c) => {
+      const items = listed.filter((a) => a.category === c).slice(0, 3);
+      return `<div class="p-6 bg-white rounded-2xl border border-slate-200 space-y-3">
+        <h3 class="editorial-serif text-xl font-bold text-slate-900"><a href="${catUrl(c)}" class="hover:text-[#0284c7]">${esc(c)}</a> <span class="font-mono text-xs text-slate-400">${catCount(c)}</span></h3>
+        <ul class="space-y-2 text-sm">${items
+          .map((a) => `<li><a href="${articleUrl(a)}" class="text-slate-700 hover:text-[#0284c7]">${esc(a.title)}</a></li>`)
+          .join("")}</ul>
+        <a href="${catUrl(c)}" class="inline-block text-sm font-semibold text-[#0284c7] hover:underline">Ver la sección →</a>
+      </div>`;
+    })
+    .join("");
+}
+
+function indexPage() {
+  const latest = listed[0].date;
+  const jsonld = {
+    "@context": "https://schema.org",
+    "@type": "NewsMediaOrganization",
+    name: "Enigma Ciencia",
+    legalName: "EnigmaGlobal",
+    url: SITE,
+    email: EMAIL,
+    sameAs: [FB, YT],
+  };
+  const HOME_N = 12;
+  return `${head({
+    title: "Enigma Ciencia | La ciencia en contexto",
+    description: "Te mantenemos informado de los avances científicos que están cambiando el mundo con rigor y claridad.",
+    canonical: `${SITE}/`,
+    image: articles[0].image,
+    jsonld,
+  })}
+<body class="min-h-screen flex flex-col">
+${header()}
+<div class="border-b border-slate-200 bg-white/60">
+  <div class="max-w-7xl mx-auto px-4 sm:px-8 h-11 flex items-center gap-4">
+    <span class="flex items-center gap-2 text-[11px] font-bold tracking-widest text-[#0284c7] whitespace-nowrap"><span class="w-2 h-2 rounded-full bg-[#f07150]"></span>LO ÚLTIMO</span>
+    <div class="flex items-center gap-6 overflow-x-auto no-scrollbar font-mono text-[11px] text-slate-700 whitespace-nowrap">${listed.slice(0, 5).map((a) => `<a href="${articleUrl(a)}" class="hover:text-[#0284c7]">${esc(a.title)}</a>`).join('<span class="text-[#0284c7]">•</span>')}</div>
+  </div>
+</div>
+<main class="max-w-7xl mx-auto px-4 sm:px-8 py-8 sm:py-12 w-full space-y-12">
+  <form action="/articulos" method="get" class="max-w-2xl mx-auto w-full" role="search">
+      <label for="search-input" class="sr-only">Buscar artículos</label>
+      <input type="search" name="q" id="search-input" placeholder="Buscar historias..." class="w-full px-4 py-3.5 bg-transparent border-b-2 border-slate-300 focus:border-[#0284c7] text-slate-900 placeholder-slate-400 focus:outline-none text-base">
+  </form>
+
+  <section class="space-y-6">
+    <p class="font-mono text-xs tracking-widest text-[#0284c7] uppercase">Curiosidad con método · Edición oficial EnigmaGlobal</p>
+    <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
+      <h1 class="text-5xl sm:text-7xl lg:text-8xl font-black tracking-[-0.04em] leading-[0.95] text-[#0b1f3a]">La ciencia,<br><span class="italic font-normal editorial-serif tracking-normal" style="background:linear-gradient(90deg,#0284c7,#3b82f6);-webkit-background-clip:text;background-clip:text;color:transparent">en contexto.</span></h1>
+      <div class="max-w-md space-y-3 lg:pb-3">
+        <p class="text-slate-600 text-lg leading-relaxed">Te mantenemos informado de los avances científicos que están cambiando el mundo, con rigor y claridad.</p>
+        <p class="text-xs text-slate-500">Última publicación: ${fmtDate(latest)}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- AdSense: colocar aquí el bloque superior cuando la cuenta esté aprobada -->
+  <div class="ad-slot" data-ad="top"></div>
+
+  <section id="articulos" class="space-y-6 pt-4 border-t border-slate-200">
+    <div class="flex items-end justify-between gap-4">
+      <h2 class="text-xs font-bold uppercase tracking-widest text-slate-500">Lo más reciente</h2>
+      <a href="/articulos" class="text-sm font-semibold text-[#0284c7] hover:underline">Ver todos los artículos (${listed.length}) →</a>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      ${listed.slice(0, HOME_N).map((a, i) => card(a, i)).join("")}
+    </div>
+  </section>
+
+  <!-- AdSense: colocar aquí el bloque intermedio cuando la cuenta esté aprobada -->
+  <div class="ad-slot" data-ad="middle"></div>
+
+  <section id="secciones" class="space-y-6 pt-4 border-t border-slate-200">
+    <h2 class="text-xs font-bold uppercase tracking-widest text-slate-500">Secciones</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">${sectionsHtml()}</div>
+  </section>
+</main>
+${footer()}
+</body>
+</html>
+`;
+}
+
+function categoryPage(c) {
+  const items = listed.filter((a) => a.category === c);
+  const intro = CAT_INTRO[c] || "";
+  const url = `${SITE}${catUrl(c)}`;
+  const jsonld = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: `${c} | Enigma Ciencia`,
+    description: intro,
+    url,
+    isPartOf: { "@type": "WebSite", name: "Enigma Ciencia", url: SITE },
+  };
+  return `${head({
+    title: `${c}: noticias y avances | Enigma Ciencia`,
+    description: intro || `Artículos de Enigma Ciencia sobre ${c}.`,
+    canonical: url,
+    image: items[0] ? items[0].image : articles[0].image,
+    jsonld,
+    noindex: items.length < MIN_CAT,
+  })}
+<body class="min-h-screen flex flex-col">
+${header()}
+<main class="max-w-7xl mx-auto px-4 sm:px-8 py-10 sm:py-14 w-full space-y-10">
+  <section class="space-y-4 max-w-3xl">
+    <nav class="text-xs text-slate-500"><a href="/" class="hover:text-[#0284c7]">Inicio</a> / <a href="/articulos" class="hover:text-[#0284c7]">Artículos</a> / <span>${esc(c)}</span></nav>
+    <h1 class="editorial-serif text-4xl sm:text-5xl font-bold text-slate-900">${esc(c)}</h1>
+    <p class="text-slate-600 text-lg leading-relaxed">${esc(intro)}</p>
+    <p class="text-xs font-mono text-slate-500">${items.length} ${items.length === 1 ? "artículo" : "artículos"} · Última publicación: ${items[0] ? fmtDate(items[0].date) : ""}</p>
+  </section>
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+    ${items.map((a, i) => card(a, i)).join("")}
+  </div>
+  <section class="pt-6 border-t border-slate-200 space-y-3">
+    <h2 class="text-xs font-bold uppercase tracking-widest text-slate-500">Otras secciones</h2>
+    <p class="flex flex-wrap gap-x-5 gap-y-2 text-sm">${CATEGORIES.filter((x) => x !== c && catCount(x) > 0)
+      .map((x) => `<a href="${catUrl(x)}" class="text-slate-700 hover:text-[#0284c7]">${esc(x)}</a>`)
+      .join("")}</p>
+  </section>
+</main>
+${footer()}
+</body>
+</html>
+`;
+}
+
 function relatedHtml(a) {
-  const related = listed.filter((x) => x.id !== a.id && x.category === a.category).slice(0, 3);
+  // Los más cercanos en fecha dentro de la sección (antes y después), para que los
+  // artículos antiguos también reciban enlaces internos y no solo los más nuevos.
+  const t = Date.parse(a.date) || 0;
+  const related = listed
+    .filter((x) => x.id !== a.id && x.category === a.category)
+    .map((x) => ({ x, d: Math.abs((Date.parse(x.date) || 0) - t) }))
+    .sort((p, q) => p.d - q.d || q.x.id - p.x.id)
+    .slice(0, 4)
+    .map((r) => r.x);
   if (related.length === 0) return "";
   return `
   <section class="max-w-3xl mx-auto mt-16 space-y-6">
-    <h2 class="editorial-serif text-2xl font-bold text-slate-900">Más sobre ${esc(a.category)}</h2>
+    <h2 class="editorial-serif text-2xl font-bold text-slate-900">Más sobre <a href="${catUrl(a.category)}" class="hover:text-[#0284c7]">${esc(a.category)}</a></h2>
     <ul class="space-y-4">
       ${related
         .map(
@@ -396,6 +572,15 @@ function shareHtml(a, url) {
     </script>`;
 }
 
+// Fuentes: el texto se escapa y las direcciones web se vuelven enlaces verificables.
+function sourcesHtml(src = "") {
+  return esc(src).replace(/https?:\/\/[^\s<>"']+/g, (m) => {
+    const trail = (m.match(/[.,;:)»]+$/) || [""])[0];
+    const u = trail ? m.slice(0, -trail.length) : m;
+    return `<a href="${u}" target="_blank" rel="noopener nofollow" class="text-[#0284c7] hover:underline">${u}</a>${trail}`;
+  });
+}
+
 function readingMinutes(a) {
   const words = String(a.content || "").replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length;
   return Math.max(1, Math.round(words / 200));
@@ -437,10 +622,10 @@ function articlePage(a) {
 <body class="min-h-screen flex flex-col">
 ${header()}
 <main class="max-w-3xl mx-auto px-4 sm:px-8 py-10 sm:py-14 w-full">
-  <nav class="text-xs text-slate-500 mb-6"><a href="/" class="hover:text-[#0284c7]">Inicio</a> / <span>${esc(a.category)}</span></nav>
+  <nav class="text-xs text-slate-500 mb-6"><a href="/" class="hover:text-[#0284c7]">Inicio</a> / <a href="${catUrl(a.category)}" class="hover:text-[#0284c7]">${esc(a.category)}</a></nav>
   <article>
     <header class="space-y-3 mb-6">
-      <span class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-sky-100 text-[#0284c7]">${esc(a.category)}</span>
+      <a href="${catUrl(a.category)}" class="inline-block text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-sky-100 text-[#0284c7] hover:bg-sky-200">${esc(a.category)}</a>
       <h1 class="editorial-serif text-3xl sm:text-5xl font-bold text-slate-900 leading-tight">${esc(a.title)}</h1>
       <p class="flex items-center gap-2 text-sm font-semibold text-green-600"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path stroke-linecap="round" d="M12 7v5l3 2"></path></svg>${readingMinutes(a)} ${readingMinutes(a) === 1 ? "minuto" : "minutos"} de lectura</p>
       <p class="text-sm text-slate-500">${esc(a.summary)}</p>
@@ -453,7 +638,7 @@ ${header()}
     ${healthNotice(a)}
     <div class="mt-10 p-6 bg-slate-50 border border-slate-200 rounded-2xl space-y-2">
       <h2 class="text-xs uppercase tracking-wider font-bold text-[#0284c7]">Fuentes</h2>
-      <p class="text-sm text-slate-600" style="overflow-wrap:anywhere">${esc(a.sources)}</p>
+      <p class="text-sm text-slate-600" style="overflow-wrap:anywhere">${sourcesHtml(a.sources)}</p>
     </div>
     ${shareHtml(a, url)}
     <script>(function(){var b=document.getElementById("escuchar");var synth=window.speechSynthesis;if(!b||!synth||!("SpeechSynthesisUtterance" in window)){if(b)b.remove();return;}var leyendo=false,cola=[],indice=0,vozActual=null,esperaVoces=null;function texto(){var c=document.querySelector(".article-body");var h=document.querySelector("article h1");return (h?h.innerText+". ":"")+(c?c.innerText:"");}function estado(listo){leyendo=listo;b.textContent=listo?"Detener lectura":"Escuchar artículo";b.setAttribute("aria-label",b.textContent);}function parar(){cola=[];indice=0;vozActual=null;if(esperaVoces){clearTimeout(esperaVoces);esperaVoces=null;}synth.cancel();estado(false);}function vozEspanol(){var voces=synth.getVoices()||[];if(!voces.length)return null;var preferidas=["es-MX","es-419","es-US","es-ES","es"];for(var i=0;i<preferidas.length;i++){var exacta=voces.find(function(x){return (x.lang||"").toLowerCase()===preferidas[i].toLowerCase();});if(exacta)return exacta;}return voces.find(function(x){return /^es([-_]|$)/i.test(x.lang||"");})||null;}function dividirLargo(s){var limpio=s.trim();if(limpio.length<=260)return [limpio];var partes=limpio.split(/(?<=[,;:])\\s+/),salida=[],actual="";partes.forEach(function(p){if(actual&&(actual+" "+p).length>220){salida.push(actual.trim());actual=p;}else{actual=(actual+" "+p).trim();}});if(actual)salida.push(actual.trim());if(salida.length>1)return salida;var palabras=limpio.split(/\\s+/),trozos=[],bloque="";palabras.forEach(function(p){if(bloque&&(bloque+" "+p).length>220){trozos.push(bloque.trim());bloque=p;}else{bloque=(bloque+" "+p).trim();}});if(bloque)trozos.push(bloque.trim());return trozos;}function fragmentos(t){var frases=t.replace(/\\s+/g," ").trim().match(/[^.!?…]+[.!?…]+(?:["»”')\\]]+)?|[^.!?…]+$/g)||[];var salida=[];frases.forEach(function(f){dividirLargo(f).forEach(function(p){if(p)salida.push(p);});});return salida;}function siguiente(){if(!leyendo||indice>=cola.length){estado(false);return;}var u=new SpeechSynthesisUtterance(cola[indice++]);vozActual=vozActual||vozEspanol();u.lang=vozActual&&vozActual.lang||"es-MX";if(vozActual)u.voice=vozActual;u.rate=0.92;u.pitch=1;u.volume=1;u.onend=function(){window.setTimeout(siguiente,90);};u.onerror=function(){if(leyendo){window.setTimeout(siguiente,120);}};synth.speak(u);window.setTimeout(function(){if(leyendo&&synth.paused)synth.resume();},180);}function iniciar(){vozActual=vozEspanol();if(!vozActual&&!synth.getVoices().length){esperaVoces=setTimeout(iniciar,250);return;}cola=fragmentos(texto());indice=0;estado(true);siguiente();}function hablar(){try{parar();iniciar();}catch(e){parar();}}b.addEventListener("click",function(){if(leyendo||synth.speaking||synth.paused){parar();}else{hablar();}});if(synth.addEventListener)synth.addEventListener("voiceschanged",function(){if(leyendo&&!vozActual){vozActual=vozEspanol();}});})();</script>
@@ -625,6 +810,12 @@ function sitemap() {
   const today = articles[0].date;
   const urls = [
     { loc: `${SITE}/`, lastmod: today, priority: "1.0" },
+    { loc: `${SITE}/articulos`, lastmod: today, priority: "0.6" },
+    ...CATEGORIES.filter((c) => catCount(c) >= MIN_CAT).map((c) => ({
+      loc: `${SITE}${catUrl(c)}`,
+      lastmod: listed.find((a) => a.category === c).date,
+      priority: "0.6",
+    })),
     ...listed.map((a) => ({ loc: `${SITE}${articleUrl(a)}`, lastmod: a.date, priority: "0.8" })),
     { loc: `${SITE}/acerca`, lastmod: today, priority: "0.3" },
     { loc: `${SITE}/criterios-editoriales`, lastmod: today, priority: "0.3" },
@@ -651,6 +842,9 @@ const artDir = path.join(ROOT, "articulo");
 fs.rmSync(artDir, { recursive: true, force: true });
 
 write("index.html", indexPage());
+write("articulos.html", archivePage());
+fs.rmSync(path.join(ROOT, "categoria"), { recursive: true, force: true });
+CATEGORIES.filter((c) => catCount(c) > 0).forEach((c) => write(`categoria/${catSlug(c)}.html`, categoryPage(c)));
 articles.forEach((a) => write(`articulo/${a.slug}.html`, articlePage(a)));
 write("acerca.html", pages.acerca);
 write("criterios-editoriales.html", pages.criteriosEditoriales);
