@@ -81,7 +81,8 @@
       <span class="text-sm sm:text-xl font-black tracking-tight text-slate-900 font-mono uppercase">Enigma Ciencia</span>
     </a>
     <nav class="flex flex-wrap gap-y-2 w-full sm:w-auto items-center justify-between sm:justify-end gap-x-4 sm:gap-x-6 text-xs sm:text-sm font-semibold text-slate-700">
-      <a href="/#articulos" class="hover:text-[#0284c7]">Artículos</a>
+      <a href="/articulos" class="hover:text-[#0284c7]">Artículos</a>
+      <a href="/#secciones" class="hover:text-[#0284c7]">Secciones</a>
       <a href="/acerca" class="hover:text-[#0284c7]">Acerca</a>
       <a href="/criterios-editoriales" class="hover:text-[#0284c7]">Criterios editoriales</a>
       <a href="/contacto" class="hover:text-[#0284c7]">Contacto</a>
@@ -92,10 +93,10 @@
   </div>
 </header>
 <main class="max-w-3xl mx-auto px-4 sm:px-8 py-10 sm:py-14 w-full">
-  <nav class="text-xs text-slate-500 mb-6"><a href="/" class="hover:text-[#0284c7]">Inicio</a> / <span>Oncología</span></nav>
+  <nav class="text-xs text-slate-500 mb-6"><a href="/" class="hover:text-[#0284c7]">Inicio</a> / <a href="/categoria/oncologia" class="hover:text-[#0284c7]">Oncología</a></nav>
   <article>
     <header class="space-y-3 mb-6">
-      <span class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-sky-100 text-[#0284c7]">Oncología</span>
+      <a href="/categoria/oncologia" class="inline-block text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-sky-100 text-[#0284c7] hover:bg-sky-200">Oncología</a>
       <h1 class="editorial-serif text-3xl sm:text-5xl font-bold text-slate-900 leading-tight">Una vacuna de ARNm para prevenir cáncer en personas con síndrome de Lynch empieza sus primeras pruebas en Oxford</h1>
       <p class="flex items-center gap-2 text-sm font-semibold text-green-600"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path stroke-linecap="round" d="M12 7v5l3 2"></path></svg>10 minutos de lectura</p>
       <p class="text-sm text-slate-500">Moderna y la Universidad de Oxford iniciaron un ensayo de fase 1/2 con mRNA-4194. El objetivo es entrenar al sistema inmune contra células precancerosas; aún no hay datos de eficacia.</p>
@@ -170,8 +171,8 @@
     
     <div class="mt-10 p-6 bg-slate-50 border border-slate-200 rounded-2xl space-y-2">
       <h2 class="text-xs uppercase tracking-wider font-bold text-[#0284c7]">Fuentes</h2>
-      <p class="text-sm text-slate-600" style="overflow-wrap:anywhere">Universidad de Oxford, «First trial of vaccine to prevent Lynch syndrome-associated cancers approved to start in Oxford», 10 de junio de 2026: https://www.ox.ac.uk/news/2026-06-10-first-trial-of-vaccine-to-prevent-lynch-syndrome-associated-cancers-approved-to; Centro de Genética Humana de Oxford, nota sobre el equipo que dirige el ensayo: https://www.chg.ox.ac.uk/news/professor-david-church-leads-first-trial-of-vaccine-to-prevent-lynch-syndrome-associated-cancers; Registro del ensayo ISRCTN78380445: https://www.isrctn.com/ISRCTN78380445; Moderna y Merck, comunicado de resultados de INTerpath-001, 22 de octubre de 2026
-NIHR Oxford Biomedical Research Centre, «First patient receives trial vaccine to prevent Lynch syndrome-associated cancers», noviembre de 2026, de donde proceden la vacunación de los primeros participantes y los datos del primer participante: https://oxfordbrc.nihr.ac.uk/first-patient-receives-trial-vaccine-to-prevent-lynch-syndrome-associated-cancers/</p>
+      <p class="text-sm text-slate-600" style="overflow-wrap:anywhere">Universidad de Oxford, «First trial of vaccine to prevent Lynch syndrome-associated cancers approved to start in Oxford», 10 de junio de 2026: <a href="https://www.ox.ac.uk/news/2026-06-10-first-trial-of-vaccine-to-prevent-lynch-syndrome-associated-cancers-approved-to" target="_blank" rel="noopener nofollow" class="text-[#0284c7] hover:underline">https://www.ox.ac.uk/news/2026-06-10-first-trial-of-vaccine-to-prevent-lynch-syndrome-associated-cancers-approved-to</a>; Centro de Genética Humana de Oxford, nota sobre el equipo que dirige el ensayo: <a href="https://www.chg.ox.ac.uk/news/professor-david-church-leads-first-trial-of-vaccine-to-prevent-lynch-syndrome-associated-cancers" target="_blank" rel="noopener nofollow" class="text-[#0284c7] hover:underline">https://www.chg.ox.ac.uk/news/professor-david-church-leads-first-trial-of-vaccine-to-prevent-lynch-syndrome-associated-cancers</a>; Registro del ensayo ISRCTN78380445: <a href="https://www.isrctn.com/ISRCTN78380445" target="_blank" rel="noopener nofollow" class="text-[#0284c7] hover:underline">https://www.isrctn.com/ISRCTN78380445</a>; Moderna y Merck, comunicado de resultados de INTerpath-001, 22 de octubre de 2026
+NIHR Oxford Biomedical Research Centre, «First patient receives trial vaccine to prevent Lynch syndrome-associated cancers», noviembre de 2026, de donde proceden la vacunación de los primeros participantes y los datos del primer participante: <a href="https://oxfordbrc.nihr.ac.uk/first-patient-receives-trial-vaccine-to-prevent-lynch-syndrome-associated-cancers/" target="_blank" rel="noopener nofollow" class="text-[#0284c7] hover:underline">https://oxfordbrc.nihr.ac.uk/first-patient-receives-trial-vaccine-to-prevent-lynch-syndrome-associated-cancers/</a></p>
     </div>
     
     <div class="mt-8 flex flex-wrap items-center gap-2">
@@ -205,17 +206,20 @@ NIHR Oxford Biomedical Research Centre, «First patient receives trial vaccine t
   </article>
   
   <section class="max-w-3xl mx-auto mt-16 space-y-6">
-    <h2 class="editorial-serif text-2xl font-bold text-slate-900">Más sobre Oncología</h2>
+    <h2 class="editorial-serif text-2xl font-bold text-slate-900">Más sobre <a href="/categoria/oncologia" class="hover:text-[#0284c7]">Oncología</a></h2>
     <ul class="space-y-4">
-      <li><a href="/articulo/neuronas-inhibidoras-frenan-glioma-senales-calcio" class="block p-5 bg-white rounded-2xl border border-slate-200 hover:border-[#0284c7]/50">
-        <span class="text-xs font-mono text-slate-400">19 DIC 2026</span>
-        <span class="block editorial-serif text-lg font-bold text-slate-900 mt-1">El propio cerebro tiene un freno contra el glioma: neuronas inhibidoras que apagan las señales de calcio del tumor</span>
-      </a></li><li><a href="/articulo/sac-tmt-trofuse-005-cancer-endometrio-supervivencia" class="block p-5 bg-white rounded-2xl border border-slate-200 hover:border-[#0284c7]/50">
-        <span class="text-xs font-mono text-slate-400">16 DIC 2026</span>
-        <span class="block editorial-serif text-lg font-bold text-slate-900 mt-1">Sac-TMT prolonga la supervivencia en cáncer de endometrio avanzado tras quimioterapia e inmunoterapia</span>
-      </a></li><li><a href="/articulo/analisis-sangre-multiples-canceres-ensayo-nhs-galleri" class="block p-5 bg-white rounded-2xl border border-slate-200 hover:border-[#0284c7]/50">
-        <span class="text-xs font-mono text-slate-400">16 DIC 2026</span>
-        <span class="block editorial-serif text-lg font-bold text-slate-900 mt-1">La FDA aprueba Galleri, el primer análisis de sangre autorizado en Estados Unidos para detectar señales de varios cánceres</span>
+      <li><a href="/articulo/217-vacuna-arnm-personalizada-melanoma-fase-iib" class="block p-5 bg-white rounded-2xl border border-slate-200 hover:border-[#0284c7]/50">
+        <span class="text-xs font-mono text-slate-400">14 NOV 2026</span>
+        <span class="block editorial-serif text-lg font-bold text-slate-900 mt-1">Cinco años después, la vacuna personalizada de ARNm contra el melanoma mantiene un 49 % menos de recaídas en un ensayo de fase IIb</span>
+      </a></li><li><a href="/articulo/101-ensayo-camoral-la-combinacion-de-inmunoterapia-y" class="block p-5 bg-white rounded-2xl border border-slate-200 hover:border-[#0284c7]/50">
+        <span class="text-xs font-mono text-slate-400">12 NOV 2026</span>
+        <span class="block editorial-serif text-lg font-bold text-slate-900 mt-1">Con inmunoterapia antes de operar un cáncer de cabeza y cuello, el 78 % seguía vivo y sin recaída a dos años, frente al 46 % con cirugía directa</span>
+      </a></li><li><a href="/articulo/235-camupepimut-vacuna-kras-cancer-pancreas-ensayo-fase-2" class="block p-5 bg-white rounded-2xl border border-slate-200 hover:border-[#0284c7]/50">
+        <span class="text-xs font-mono text-slate-400">15 NOV 2026</span>
+        <span class="block editorial-serif text-lg font-bold text-slate-900 mt-1">Una vacuna contra mutaciones de KRAS no mejoró la supervivencia libre de enfermedad en cáncer de páncreas, aunque sí provocó respuesta inmunitaria</span>
+      </a></li><li><a href="/articulo/224-vacuna-personalizada-melanoma-fase-3-recaida-42-por-ciento" class="block p-5 bg-white rounded-2xl border border-slate-200 hover:border-[#0284c7]/50">
+        <span class="text-xs font-mono text-slate-400">15 NOV 2026</span>
+        <span class="block editorial-serif text-lg font-bold text-slate-900 mt-1">Una vacuna personalizada contra el melanoma reduce 42 % el riesgo de recaída en un ensayo de fase 3</span>
       </a></li>
     </ul>
   </section>

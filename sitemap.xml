@@ -1,6 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://enigmaciencia.com/</loc><lastmod>2026-12-22</lastmod><priority>1.0</priority></url>
+  <url><loc>https://enigmaciencia.com/articulos</loc><lastmod>2026-12-22</lastmod><priority>0.6</priority></url>
+  <url><loc>https://enigmaciencia.com/categoria/astronomia-y-espacio</loc><lastmod>2026-12-21</lastmod><priority>0.6</priority></url>
+  <url><loc>https://enigmaciencia.com/categoria/fisica-cuantica</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://enigmaciencia.com/categoria/oncologia</loc><lastmod>2026-12-19</lastmod><priority>0.6</priority></url>
+  <url><loc>https://enigmaciencia.com/categoria/diabetes-y-metabolismo</loc><lastmod>2026-12-18</lastmod><priority>0.6</priority></url>
+  <url><loc>https://enigmaciencia.com/categoria/enfermedades-autoinmunes</loc><lastmod>2026-12-06</lastmod><priority>0.6</priority></url>
+  <url><loc>https://enigmaciencia.com/categoria/medicina-y-biotecnologia</loc><lastmod>2026-12-22</lastmod><priority>0.6</priority></url>
+  <url><loc>https://enigmaciencia.com/categoria/robotica-y-automatizacion</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://enigmaciencia.com/categoria/tecnologia</loc><lastmod>2026-12-19</lastmod><priority>0.6</priority></url>
+  <url><loc>https://enigmaciencia.com/categoria/agricultura-y-sostenibilidad</loc><lastmod>2026-12-07</lastmod><priority>0.6</priority></url>
+  <url><loc>https://enigmaciencia.com/categoria/medioambiente</loc><lastmod>2026-12-21</lastmod><priority>0.6</priority></url>
+  <url><loc>https://enigmaciencia.com/categoria/neurociencia</loc><lastmod>2026-12-21</lastmod><priority>0.6</priority></url>
+  <url><loc>https://enigmaciencia.com/categoria/inteligencia-artificial</loc><lastmod>2026-12-22</lastmod><priority>0.6</priority></url>
+  <url><loc>https://enigmaciencia.com/categoria/antropologia-y-paleontologia</loc><lastmod>2026-12-07</lastmod><priority>0.6</priority></url>
   <url><loc>https://enigmaciencia.com/articulo/airdoc-inteligencia-artificial-retina-diabetes-china</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
   <url><loc>https://enigmaciencia.com/articulo/tulisokibart-colitis-ulcerosa-fase-3-atlas-uc</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
   <url><loc>https://enigmaciencia.com/articulo/459-31-posibles-especies-nuevas-frente-a-brasil-expedicion-falkor-too</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
