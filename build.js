@@ -64,9 +64,16 @@ const CAT_INTRO = {
   "Medioambiente": "Clima, océanos, biodiversidad y contaminación: lo que miden los científicos y lo que significa para las personas.",
   "Neurociencia": "Cerebro, memoria, enfermedades neurodegenerativas e interfaces cerebro máquina, con el estado de cada investigación.",
   "Inteligencia Artificial": "Modelos de inteligencia artificial y sus usos en ciencia y medicina: qué se publicó, cómo se evaluó y qué falta comprobar.",
+  "Salud": "Salud mental, hábitos y estudios en personas sobre cómo vivimos y enfermamos, con el alcance real de cada hallazgo.",
   "Economía": "Ciencia y tecnología vistas desde su impacto económico.",
   "Antropología y Paleontología": "Fósiles, yacimientos y estudios genéticos sobre el pasado humano y la vida antigua.",
 };
+
+// Una categoría usada en los datos que no esté en la lista de arriba se añade al final,
+// para que su página exista y los enlaces de sección de sus artículos no den 404.
+listed.forEach((a) => {
+  if (a.category && !CATEGORIES.includes(a.category)) CATEGORIES.push(a.category);
+});
 
 const MONTHS = ["ENE", "FEB", "MAR", "ABR", "MAY", "JUN", "JUL", "AGO", "SEP", "OCT", "NOV", "DIC"];
 
