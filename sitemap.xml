@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://enigmaciencia.com/</loc><lastmod>2026-12-29</lastmod><priority>1.0</priority></url>
-  <url><loc>https://enigmaciencia.com/articulos</loc><lastmod>2026-12-29</lastmod><priority>0.6</priority></url>
+  <url><loc>https://enigmaciencia.com/</loc><lastmod>2026-12-30</lastmod><priority>1.0</priority></url>
+  <url><loc>https://enigmaciencia.com/articulos</loc><lastmod>2026-12-30</lastmod><priority>0.6</priority></url>
   <url><loc>https://enigmaciencia.com/categoria/astronomia-y-espacio</loc><lastmod>2026-12-28</lastmod><priority>0.6</priority></url>
   <url><loc>https://enigmaciencia.com/categoria/fisica-cuantica</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
-  <url><loc>https://enigmaciencia.com/categoria/oncologia</loc><lastmod>2026-12-19</lastmod><priority>0.6</priority></url>
+  <url><loc>https://enigmaciencia.com/categoria/oncologia</loc><lastmod>2026-12-30</lastmod><priority>0.6</priority></url>
   <url><loc>https://enigmaciencia.com/categoria/diabetes-y-metabolismo</loc><lastmod>2026-12-29</lastmod><priority>0.6</priority></url>
   <url><loc>https://enigmaciencia.com/categoria/enfermedades-autoinmunes</loc><lastmod>2026-12-06</lastmod><priority>0.6</priority></url>
   <url><loc>https://enigmaciencia.com/categoria/medicina-y-biotecnologia</loc><lastmod>2026-12-29</lastmod><priority>0.6</priority></url>
@@ -16,6 +16,8 @@
   <url><loc>https://enigmaciencia.com/categoria/inteligencia-artificial</loc><lastmod>2026-12-22</lastmod><priority>0.6</priority></url>
   <url><loc>https://enigmaciencia.com/categoria/antropologia-y-paleontologia</loc><lastmod>2026-12-07</lastmod><priority>0.6</priority></url>
   <url><loc>https://enigmaciencia.com/categoria/salud</loc><lastmod>2026-12-26</lastmod><priority>0.6</priority></url>
+  <url><loc>https://enigmaciencia.com/articulo/anito-cel-mieloma-multiple-recaida-refractario</loc><lastmod>2026-12-30</lastmod><priority>0.8</priority></url>
+  <url><loc>https://enigmaciencia.com/articulo/talquetamab-talvey-mieloma-multiple-indicaciones-fda</loc><lastmod>2026-12-30</lastmod><priority>0.8</priority></url>
   <url><loc>https://enigmaciencia.com/articulo/478-terapia-genetica-personalizada-epilepsia-scn2a-oligonucleotidos-antisentido-adolescente-camina</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://enigmaciencia.com/articulo/477-bofanglutida-obesidad-corea-del-sur-ensayo-fase-3-inyeccion-cada-dos-semanas</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://enigmaciencia.com/articulo/476-prima-implante-retina-atrofia-geografica-aprobado-europa</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
@@ -65,11 +67,9 @@
   <url><loc>https://enigmaciencia.com/articulo/fgf-oligodendrocitos-mielina-esclerosis-multiple</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority></url>
   <url><loc>https://enigmaciencia.com/articulo/corea-sur-ai-for-all-servicio-publico-inteligencia-artificial</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority></url>
   <url><loc>https://enigmaciencia.com/articulo/hh70-tokamak-record-descarga-plasma-19835-segundos</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
-  <url><loc>https://enigmaciencia.com/articulo/anito-cel-mieloma-multiple-recaida-refractario</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
   <url><loc>https://enigmaciencia.com/articulo/telecirugia-robotica-transcontinental-angola</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
   <url><loc>https://enigmaciencia.com/articulo/implante-echo-eth-glucosa-ratones</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
   <url><loc>https://enigmaciencia.com/articulo/radiologos-inteligencia-artificial-resonancia-tumores-cerebrales</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
-  <url><loc>https://enigmaciencia.com/articulo/talquetamab-talvey-mieloma-multiple-indicaciones-fda</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
   <url><loc>https://enigmaciencia.com/articulo/orforglipron-foundayo-aprobado-diabetes-tipo-2</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
   <url><loc>https://enigmaciencia.com/articulo/429-robot-luca-membrana-epirretiniana-pelado-completo</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
   <url><loc>https://enigmaciencia.com/articulo/428-nemolizumab-picor-pacientes-cancer-monte-sinai</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
@@ -285,10 +285,10 @@
   <url><loc>https://enigmaciencia.com/articulo/203-un-solo-pinchazo-crispr-y-dos-anos</loc><lastmod>2026-11-07</lastmod><priority>0.8</priority></url>
   <url><loc>https://enigmaciencia.com/articulo/202-china-alcanza-la-temperatura-mas-baja-jamas</loc><lastmod>2026-11-06</lastmod><priority>0.8</priority></url>
   <url><loc>https://enigmaciencia.com/articulo/201-via-wnt-al-descubierto-nueva-estrategia-de</loc><lastmod>2026-11-02</lastmod><priority>0.8</priority></url>
-  <url><loc>https://enigmaciencia.com/acerca</loc><lastmod>2026-12-29</lastmod><priority>0.3</priority></url>
-  <url><loc>https://enigmaciencia.com/criterios-editoriales</loc><lastmod>2026-12-29</lastmod><priority>0.3</priority></url>
-  <url><loc>https://enigmaciencia.com/contacto</loc><lastmod>2026-12-29</lastmod><priority>0.3</priority></url>
-  <url><loc>https://enigmaciencia.com/privacidad</loc><lastmod>2026-12-29</lastmod><priority>0.2</priority></url>
-  <url><loc>https://enigmaciencia.com/terminos-de-uso</loc><lastmod>2026-12-29</lastmod><priority>0.2</priority></url>
-  <url><loc>https://enigmaciencia.com/publicidad</loc><lastmod>2026-12-29</lastmod><priority>0.2</priority></url>
+  <url><loc>https://enigmaciencia.com/acerca</loc><lastmod>2026-12-30</lastmod><priority>0.3</priority></url>
+  <url><loc>https://enigmaciencia.com/criterios-editoriales</loc><lastmod>2026-12-30</lastmod><priority>0.3</priority></url>
+  <url><loc>https://enigmaciencia.com/contacto</loc><lastmod>2026-12-30</lastmod><priority>0.3</priority></url>
+  <url><loc>https://enigmaciencia.com/privacidad</loc><lastmod>2026-12-30</lastmod><priority>0.2</priority></url>
+  <url><loc>https://enigmaciencia.com/terminos-de-uso</loc><lastmod>2026-12-30</lastmod><priority>0.2</priority></url>
+  <url><loc>https://enigmaciencia.com/publicidad</loc><lastmod>2026-12-30</lastmod><priority>0.2</priority></url>
 </urlset>
